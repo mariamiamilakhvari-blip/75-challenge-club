@@ -38,4 +38,9 @@ export const bonusRepository = {
     await mongo.connect();
     return BonusPhotoModel.findById(id).lean<BonusPhotoDocument>().exec();
   },
+
+  async deleteByUser(userId: string): Promise<void> {
+    await mongo.connect();
+    await Promise.all([BonusCompletionModel.deleteMany({ userId }), BonusPhotoModel.deleteMany({ userId })]);
+  },
 };

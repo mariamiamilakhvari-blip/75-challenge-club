@@ -2,6 +2,7 @@ import { UserDocument } from '@/features/auth/schema/user.schema';
 import { buildTeamBonuses } from '@/features/bonus/service/bonus.service';
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
+import { publicJourneysFor } from '@/features/journey/service/journey.service';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { dayProposalRepository } from '@/features/team/repository/day-proposal.repository';
@@ -125,12 +126,13 @@ export async function getTeamBoardService(userId: string, now: Date = new Date()
 
   const memberDays = members.map((m) => ({ user: m, today: todayInTimezone(m.timezone, now) }));
   const viewerDay = memberDays.find((m) => m.user._id.toString() === userId) ?? { user: viewer, today };
-  const [checkIns, proposals, comments, plans, bonuses] = await Promise.all([
+  const [checkIns, proposals, comments, plans, bonuses, journeys] = await Promise.all([
     checkInRepository.findByUsersBetween(memberIds, firstOfMonth(weekDates[0]), to),
     dayProposalRepository.findByTeam(teamId),
     buildComments(userId, members, addDays(today, -2)),
     buildPlans(userId, teamId, members, now),
     buildTeamBonuses(viewerDay, memberDays),
+    publicJourneysFor(memberIds),
   ]);
   const doneByMember = buildDoneByMember(memberIds, checkIns);
   const commentMap = new Map(
@@ -145,6 +147,7 @@ export async function getTeamBoardService(userId: string, now: Date = new Date()
       day: s.day,
       isMe: s.user._id.toString() === userId,
       ...memberProgress(s.user, doneByMember),
+      journey: journeys.get(s.user._id.toString()) ?? [],
     })),
     memberChallenges: members.map((m) => ({ userId: m._id.toString(), name: m.name, challenges: toUserChallenges(m) })),
     grid: buildGrid({ viewer, members, weekDates, today, doneByMember, comments: commentMap, proposals }),

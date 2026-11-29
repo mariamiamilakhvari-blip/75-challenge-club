@@ -1,0 +1,54 @@
+'use client';
+import { Button } from '@/shared/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/components/ui/dialog';
+
+type ConfirmDialogProps = {
+  open: boolean;
+  title: string;
+  description: string;
+  confirmLabel: string;
+  cancelLabel?: string;
+  destructive?: boolean;
+  busy?: boolean;
+  onCancel: () => void;
+  onConfirm: () => void;
+  // closing via overlay / Escape; defaults to onCancel
+  onDismiss?: () => void;
+};
+
+export const ConfirmDialog = ({
+  open,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel = 'Cancel',
+  destructive = false,
+  busy = false,
+  onCancel,
+  onConfirm,
+  onDismiss,
+}: ConfirmDialogProps) => (
+  <Dialog open={open} onOpenChange={(next) => !next && (onDismiss ?? onCancel)()}>
+    <DialogContent className="rounded-2xl">
+      <DialogHeader>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogDescription>{description}</DialogDescription>
+      </DialogHeader>
+      <DialogFooter className="gap-2">
+        <Button variant="outline" className="rounded-full" onClick={onCancel}>
+          {cancelLabel}
+        </Button>
+        <Button variant={destructive ? 'destructive' : 'default'} className="rounded-full" disabled={busy} onClick={onConfirm}>
+          {confirmLabel}
+        </Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+);

@@ -1,4 +1,5 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
+import { publicJourneysFor } from '@/features/journey/service/journey.service';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { teamRepository } from '@/features/team/repository/team.repository';
@@ -76,6 +77,7 @@ export async function getDiscoverDeckService(userId: string): Promise<ServiceRes
     })
     .filter((entry) => entry.teamSize < MAX_TEAM_SIZE)
     .sort((a, b) => b.overlap.score - a.overlap.score || createdAtMs(b.candidate) - createdAtMs(a.candidate));
+  const journeys = await publicJourneysFor(ranked.map(({ candidate }) => candidate._id.toString()));
 
   const cards: DiscoverCard[] = ranked.map(({ candidate, teamSize, overlap }) => ({
     id: candidate._id.toString(),
@@ -88,6 +90,7 @@ export async function getDiscoverDeckService(userId: string): Promise<ServiceRes
     sharedChallenges: overlap.sharedChallengeKeys.length,
     sharedDays: overlap.sharedDays,
     teamSize,
+    journey: journeys.get(candidate._id.toString()) ?? [],
   }));
 
   return { data: cards, status: 200 };

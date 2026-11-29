@@ -4,6 +4,7 @@ import { checkInRepository } from '@/features/checkin/repository/checkin.reposit
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
 import { TeammateProgress, TodayItem, TodayView } from '@/features/checkin/types/checkin.types';
 import { CreateCheckInType } from '@/features/checkin/validations/checkin.validation';
+import { buildTodayJourney } from '@/features/journey/service/journey.service';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { teamRepository } from '@/features/team/repository/team.repository';
@@ -93,10 +94,11 @@ export async function getTodayService(userId: string): Promise<ServiceResult<Tod
   if ('error' in loaded) return loaded.error;
 
   const { user, today, day } = await syncStreak(loaded.user);
-  const [monthCheckIns, teammates, bonus] = await Promise.all([
+  const [monthCheckIns, teammates, bonus, journey] = await Promise.all([
     checkInRepository.findByUserBetween(userId, firstOfMonth(today), today),
     buildTeammates(user),
     buildTodayBonus(user, today),
+    buildTodayJourney(userId, user.streakStart ?? '', day),
   ]);
 
   return {
@@ -108,6 +110,7 @@ export async function getTodayService(userId: string): Promise<ServiceResult<Tod
       items: buildItems(user, today, monthCheckIns),
       teammates,
       bonus,
+      journey,
     },
     status: 200,
   };

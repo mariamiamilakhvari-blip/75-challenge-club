@@ -1,5 +1,6 @@
 import { Check, MapPin, Users } from 'lucide-react';
 
+import { PublicJourneyStrip } from '@/features/journey/components/public-journey-strip';
 import { DiscoverCard } from '@/features/team/types/team.types';
 import { Badge } from '@/shared/components/ui/badge';
 import { WEEKDAY_LETTERS } from '@/shared/const/challenge.const';
@@ -50,6 +51,8 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
           ))}
         </ul>
       )}
+
+      <PublicJourneyStrip name={card.name} photos={card.journey} />
 
       <ul className="flex flex-col gap-2" aria-label="Challenges">
         {challenges.map((c) => {

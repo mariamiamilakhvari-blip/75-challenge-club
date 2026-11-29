@@ -1,4 +1,5 @@
 import { TodayBonus } from '@/features/bonus/types/bonus.types';
+import { TodayJourney } from '@/features/journey/types/journey.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 
 export type TodayItemKind = ChallengeKind | 'custom';
@@ -32,4 +33,6 @@ export type TodayView = {
   items: TodayItem[];
   teammates: TeammateProgress[];
   bonus: TodayBonus;
+  // optional before/after photo step + the attempt's photos (owner view)
+  journey: TodayJourney;
 };

@@ -6,7 +6,9 @@ import { useLogout } from '@/features/auth/hooks/use-logout';
 import { BillingStatusLine } from '@/features/billing/components/billing-status-line';
 import { BonusBadges } from '@/features/bonus/components/bonus-badges';
 import { useBonusBadges } from '@/features/bonus/hooks/use-bonus-badges';
+import { JourneySection } from '@/features/journey/components/journey-section';
 import { DayLetters } from '@/features/profile/components/day-letters';
+import { DeleteAccountButton } from '@/features/profile/components/delete-account-button';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
 import { Button } from '@/shared/components/ui/button';
 import { PLANS_ROUTE } from '@/shared/const/billing.const';
@@ -64,6 +66,8 @@ export const ProfileView = () => {
           </div>
         )}
       </section>
+
+      {profile.published && <JourneySection />}
 
       <section className="animate-rise animate-rise-2 rounded-2xl border border-border bg-card p-5 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
@@ -125,6 +129,7 @@ export const ProfileView = () => {
         <LogOut className="size-4" />
         Sign out
       </Button>
+      <DeleteAccountButton />
     </div>
   );
 };

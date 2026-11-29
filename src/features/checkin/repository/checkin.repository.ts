@@ -69,4 +69,9 @@ export const checkInRepository = {
     await mongo.connect();
     await CheckInModel.updateOne({ _id: id }, { $pull: { joiners: userId } });
   },
+
+  async deleteByUser(userId: string): Promise<void> {
+    await mongo.connect();
+    await CheckInModel.deleteMany({ userId });
+  },
 };

@@ -134,9 +134,9 @@ describe('getTeamBoardService', () => {
     expect(board.weekDates[0]).toBe('2026-11-23');
     expect(board.todayIndex).toBe(2);
     expect(board.members).toEqual([
-      { id: 'me', name: 'me', day: 7, isMe: true, todayDone: 1, todayTotal: 4 },
+      { id: 'me', name: 'me', day: 7, isMe: true, todayDone: 1, todayTotal: 4, journey: [] },
       // the second no-junk exception still counts: it's the first one this month
-      { id: 'mate', name: 'mate', day: 7, isMe: false, todayDone: 2, todayTotal: 3 },
+      { id: 'mate', name: 'mate', day: 7, isMe: false, todayDone: 2, todayTotal: 3, journey: [] },
     ]);
     expect(board.grid.map((row) => row.key)).toEqual(['water', 'workout', 'no-junk', 'my-own']);
 

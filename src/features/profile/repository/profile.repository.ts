@@ -59,4 +59,9 @@ export const profileRepository = {
     await mongo.connect();
     await UserModel.updateOne({ _id: id }, { $set: { skipped: [] } });
   },
+
+  async deleteById(id: string): Promise<void> {
+    await mongo.connect();
+    await UserModel.findByIdAndDelete(id);
+  },
 };

@@ -42,4 +42,9 @@ export const planRepository = {
     await mongo.connect();
     await PlanModel.findByIdAndDelete(id);
   },
+
+  async deleteByUser(userId: string): Promise<void> {
+    await mongo.connect();
+    await PlanModel.deleteMany({ userId });
+  },
 };

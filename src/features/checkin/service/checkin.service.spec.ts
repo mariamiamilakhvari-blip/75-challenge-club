@@ -21,6 +21,9 @@ vi.mock('@/features/profile/service/streak.service');
 vi.mock('@/features/bonus/repository/bonus.repository', () => ({
   bonusRepository: { findByUser: vi.fn().mockResolvedValue([]) },
 }));
+vi.mock('@/features/journey/repository/journey.repository', () => ({
+  journeyRepository: { findByUserAndAttempt: vi.fn().mockResolvedValue([]) },
+}));
 
 // 2026-11-27 is a Friday (weekday index 4)
 const TODAY = '2026-11-27';

@@ -13,6 +13,7 @@ import { TodayList } from '@/features/checkin/components/today-list';
 import { useCheckIn } from '@/features/checkin/hooks/use-check-in';
 import { useToday } from '@/features/checkin/hooks/use-today';
 import { useUncheck } from '@/features/checkin/hooks/use-uncheck';
+import { JourneyPromptCard } from '@/features/journey/components/journey-prompt-card';
 import { Button } from '@/shared/components/ui/button';
 
 export const TodayScreen = () => {
@@ -58,7 +59,21 @@ export const TodayScreen = () => {
           onCheckIn={checkInBonus}
         />
       ))}
-      <DayCounter day={view.day} completed={view.completed} badges={view.bonus.badges} />
+      {view.journey.prompt && (
+        <JourneyPromptCard
+          key={`${view.journey.attemptId}:${view.journey.prompt}`}
+          kind={view.journey.prompt}
+          attemptId={view.journey.attemptId}
+          onUploaded={() => void reload()}
+        />
+      )}
+      <DayCounter
+        day={view.day}
+        completed={view.completed}
+        badges={view.bonus.badges}
+        startPhoto={view.journey.start}
+        finishPhoto={view.journey.finish}
+      />
       {view.bonus.open.length === 0 && view.bonus.nextInDays !== null && <BonusTeaser days={view.bonus.nextInDays} />}
       {actionError && <p className="text-sm font-medium text-destructive">{actionError}</p>}
       <TodayList

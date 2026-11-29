@@ -24,6 +24,7 @@ Required env vars (see `.env.example`):
 - `NEXTAUTH_URL`, `NEXTAUTH_SECRET` — NextAuth
 - `MONGO_URI` — MongoDB connection string
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google OAuth
+- `CLOUDINARY_URL` — Cloudinary (journey photos; server-side signed uploads)
 
 ## Request Flow
 

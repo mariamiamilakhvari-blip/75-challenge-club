@@ -1,4 +1,5 @@
 import { TeamBonus } from '@/features/bonus/types/bonus.types';
+import { PublicJourneyPhoto } from '@/features/journey/types/journey.types';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 import { PlanDetails } from '@/shared/utils/plan-rules';
@@ -14,6 +15,8 @@ export type DiscoverCard = {
   sharedChallenges: number;
   sharedDays: number;
   teamSize: number;
+  // public before/after photos only
+  journey: PublicJourneyPhoto[];
 };
 
 export type TeamMember = {
@@ -24,6 +27,8 @@ export type TeamMember = {
   // today's progress in the member's own timezone
   todayDone: number;
   todayTotal: number;
+  // public before/after photos only
+  journey: PublicJourneyPhoto[];
 };
 
 // done: checked in · pending: today, not yet · missed: past day, not done · upcoming: later this week
