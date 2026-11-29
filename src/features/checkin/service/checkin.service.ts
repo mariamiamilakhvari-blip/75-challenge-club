@@ -1,4 +1,5 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
+import { buildTodayBonus } from '@/features/bonus/service/bonus.service';
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
 import { TeammateProgress, TodayItem, TodayView } from '@/features/checkin/types/checkin.types';
@@ -92,9 +93,10 @@ export async function getTodayService(userId: string): Promise<ServiceResult<Tod
   if ('error' in loaded) return loaded.error;
 
   const { user, today, day } = await syncStreak(loaded.user);
-  const [monthCheckIns, teammates] = await Promise.all([
+  const [monthCheckIns, teammates, bonus] = await Promise.all([
     checkInRepository.findByUserBetween(userId, firstOfMonth(today), today),
     buildTeammates(user),
+    buildTodayBonus(user, today),
   ]);
 
   return {
@@ -105,6 +107,7 @@ export async function getTodayService(userId: string): Promise<ServiceResult<Tod
       completed: day >= CHALLENGE_LENGTH_DAYS,
       items: buildItems(user, today, monthCheckIns),
       teammates,
+      bonus,
     },
     status: 200,
   };

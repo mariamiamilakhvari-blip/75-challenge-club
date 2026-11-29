@@ -1,3 +1,4 @@
+import { TeamBonus } from '@/features/bonus/types/bonus.types';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 import { PlanDetails } from '@/shared/utils/plan-rules';
@@ -111,4 +112,6 @@ export type TeamBoard = {
   weekDates: string[];
   comments: TeamComment[];
   plans: TeamPlan[];
+  // bonuses open for the viewer only; teammates who haven't reached one show as locked
+  bonuses: TeamBonus[];
 };

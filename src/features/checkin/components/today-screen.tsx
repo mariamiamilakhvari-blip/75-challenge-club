@@ -3,6 +3,9 @@ import { Loader2 } from 'lucide-react';
 
 import { SubscribeWall } from '@/features/billing/components/subscribe-wall';
 import { TrialBanner } from '@/features/billing/components/trial-banner';
+import { BonusCard } from '@/features/bonus/components/bonus-card';
+import { BonusTeaser } from '@/features/bonus/components/bonus-teaser';
+import { useBonusCheckIn } from '@/features/bonus/hooks/use-bonus-check-in';
 import { DayCounter } from '@/features/checkin/components/day-counter';
 import { TeammatesStrip } from '@/features/checkin/components/teammates-strip';
 import { TodayHeader } from '@/features/checkin/components/today-header';
@@ -16,6 +19,7 @@ export const TodayScreen = () => {
   const { view, loading, error, locked, reload, update } = useToday();
   const { checkIn, error: checkInError } = useCheckIn(update, reload);
   const { uncheck, error: uncheckError } = useUncheck(update, reload);
+  const { checkIn: checkInBonus, pendingKey: bonusPending, error: bonusError } = useBonusCheckIn(reload);
 
   if (locked) return <SubscribeWall />;
 
@@ -38,13 +42,24 @@ export const TodayScreen = () => {
     );
   }
 
-  const actionError = checkInError ?? uncheckError;
+  const actionError = checkInError ?? uncheckError ?? bonusError;
 
   return (
     <div className="space-y-6">
       <TodayHeader date={view.date} />
       <TrialBanner />
-      <DayCounter day={view.day} completed={view.completed} />
+      {view.bonus.open.map((bonus) => (
+        <BonusCard
+          key={bonus.key}
+          bonus={bonus}
+          attemptId={view.bonus.attemptId}
+          today={view.date}
+          busy={bonusPending === bonus.key}
+          onCheckIn={checkInBonus}
+        />
+      ))}
+      <DayCounter day={view.day} completed={view.completed} badges={view.bonus.badges} />
+      {view.bonus.open.length === 0 && view.bonus.nextInDays !== null && <BonusTeaser days={view.bonus.nextInDays} />}
       {actionError && <p className="text-sm font-medium text-destructive">{actionError}</p>}
       <TodayList
         items={view.items}

@@ -1,5 +1,7 @@
 import { Trophy } from 'lucide-react';
 
+import { BonusBadges } from '@/features/bonus/components/bonus-badges';
+import { BonusBadge } from '@/features/bonus/types/bonus.types';
 import { Card } from '@/shared/components/ui/card';
 import { Progress } from '@/shared/components/ui/progress';
 import { CHALLENGE_LENGTH_DAYS } from '@/shared/const/challenge.const';
@@ -7,9 +9,10 @@ import { CHALLENGE_LENGTH_DAYS } from '@/shared/const/challenge.const';
 type DayCounterProps = {
   day: number;
   completed: boolean;
+  badges?: BonusBadge[];
 };
 
-export const DayCounter = ({ day, completed }: DayCounterProps) => {
+export const DayCounter = ({ day, completed, badges = [] }: DayCounterProps) => {
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
   return (
@@ -28,6 +31,12 @@ export const DayCounter = ({ day, completed }: DayCounterProps) => {
         <div className="flex items-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-bold text-success-foreground">
           <Trophy className="size-4" />
           Challenge complete 🏆
+        </div>
+      )}
+      {completed && badges.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Bonus badges</p>
+          <BonusBadges badges={badges} />
         </div>
       )}
     </Card>

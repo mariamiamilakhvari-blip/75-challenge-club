@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 
+import { TeamBonusSection } from '@/features/bonus/components/team-bonus-section';
 import { CellSheet } from '@/features/team/components/cell-sheet';
 import { ChallengeSheet } from '@/features/team/components/challenge-sheet';
 import { LeaveTeamButton } from '@/features/team/components/leave-team-button';
@@ -57,6 +58,7 @@ export const TeamScreen = () => {
       <PageHeader title="Team" subtitle={`${board.members.length} of ${MAX_TEAM_SIZE} members`} />
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} />
+        {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}
         <section aria-labelledby="week-heading" className="flex flex-col gap-3 animate-rise animate-rise-2">
           <h2 id="week-heading" className="text-lg font-bold">This week together</h2>
           {board.grid.length > 0 ? (

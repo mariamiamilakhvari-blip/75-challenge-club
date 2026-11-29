@@ -1,3 +1,4 @@
+import { TodayBonus } from '@/features/bonus/types/bonus.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 
 export type TodayItemKind = ChallengeKind | 'custom';
@@ -30,4 +31,5 @@ export type TodayView = {
   completed: boolean;
   items: TodayItem[];
   teammates: TeammateProgress[];
+  bonus: TodayBonus;
 };

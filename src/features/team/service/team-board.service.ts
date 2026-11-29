@@ -1,4 +1,5 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
+import { buildTeamBonuses } from '@/features/bonus/service/bonus.service';
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
@@ -122,11 +123,14 @@ export async function getTeamBoardService(userId: string, now: Date = new Date()
   // members can be a day ahead of the viewer; month start keeps monthly allowances right
   const to = [weekDates[6], ...members.map((m) => todayInTimezone(m.timezone, now))].sort().at(-1) ?? today;
 
-  const [checkIns, proposals, comments, plans] = await Promise.all([
+  const memberDays = members.map((m) => ({ user: m, today: todayInTimezone(m.timezone, now) }));
+  const viewerDay = memberDays.find((m) => m.user._id.toString() === userId) ?? { user: viewer, today };
+  const [checkIns, proposals, comments, plans, bonuses] = await Promise.all([
     checkInRepository.findByUsersBetween(memberIds, firstOfMonth(weekDates[0]), to),
     dayProposalRepository.findByTeam(teamId),
     buildComments(userId, members, addDays(today, -2)),
     buildPlans(userId, teamId, members, now),
+    buildTeamBonuses(viewerDay, memberDays),
   ]);
   const doneByMember = buildDoneByMember(memberIds, checkIns);
   const commentMap = new Map(
@@ -149,6 +153,7 @@ export async function getTeamBoardService(userId: string, now: Date = new Date()
     weekDates,
     comments,
     plans,
+    bonuses,
   };
   return { data: board, status: 200 };
 }

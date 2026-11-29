@@ -4,6 +4,8 @@ import Link from 'next/link';
 
 import { useLogout } from '@/features/auth/hooks/use-logout';
 import { BillingStatusLine } from '@/features/billing/components/billing-status-line';
+import { BonusBadges } from '@/features/bonus/components/bonus-badges';
+import { useBonusBadges } from '@/features/bonus/hooks/use-bonus-badges';
 import { DayLetters } from '@/features/profile/components/day-letters';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
 import { Button } from '@/shared/components/ui/button';
@@ -14,6 +16,7 @@ import { ONBOARDING_ROUTE } from '@/shared/const/routes.const';
 export const ProfileView = () => {
   const { profile, loading, error } = useMyProfile();
   const { logout } = useLogout();
+  const badges = useBonusBadges();
 
   if (!profile) {
     return (
@@ -54,6 +57,12 @@ export const ProfileView = () => {
           Day {profile.published ? profile.day : 0}
           <span className="text-lg font-semibold opacity-80"> of {CHALLENGE_LENGTH_DAYS}</span>
         </p>
+        {badges.length > 0 && (
+          <div className="mt-3 space-y-2">
+            <p className="text-xs font-semibold uppercase opacity-90">Bonus badges</p>
+            <BonusBadges badges={badges} className="text-foreground" />
+          </div>
+        )}
       </section>
 
       <section className="animate-rise animate-rise-2 rounded-2xl border border-border bg-card p-5 shadow-sm">

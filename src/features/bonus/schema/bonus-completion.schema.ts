@@ -1,0 +1,25 @@
+import mongoose, { Schema, InferSchemaType } from 'mongoose';
+
+// One row per user, attempt (streakStart) and bonus. A restart starts a new attempt.
+const BonusCompletionSchema = new Schema(
+  {
+    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+    attemptStart: { type: String, required: true },
+    bonusKey: { type: String, required: true },
+    // streak bonuses: each date checked off (YYYY-MM-DD, user timezone)
+    dates: { type: [String], required: true, default: [] },
+    completedAt: { type: Date, required: false, default: null },
+    comment: { type: String, required: false, default: '' },
+    photoId: { type: Schema.Types.ObjectId, ref: 'BonusPhoto', required: false, default: null },
+  },
+  { timestamps: true }
+);
+
+BonusCompletionSchema.index({ userId: 1, attemptStart: 1, bonusKey: 1 }, { unique: true });
+
+export type BonusCompletionDocument = InferSchemaType<typeof BonusCompletionSchema> & {
+  _id: mongoose.Types.ObjectId;
+};
+
+export const BonusCompletionModel =
+  mongoose.models.BonusCompletion || mongoose.model('BonusCompletion', BonusCompletionSchema);
