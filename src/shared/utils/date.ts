@@ -27,3 +27,17 @@ export function weekdayIndex(date: string): number {
   const jsDay = new Date(`${date}T00:00:00Z`).getUTCDay();
   return (jsDay + 6) % 7;
 }
+
+/** A YYYY-MM-DD calendar day as a Date at UTC midnight (format it with timeZone: 'UTC'). */
+export function utcDate(date: string): Date {
+  return new Date(`${date}T00:00:00Z`);
+}
+
+/** The device's IANA time zone (for formatting real moments like "posted at"), UTC when unknown. */
+export function deviceTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+}

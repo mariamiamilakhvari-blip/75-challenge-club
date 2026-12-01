@@ -6,18 +6,18 @@ import { HOME_AFTER_LOGIN } from '@/shared/const/routes.const';
 
 export const useGoogleSignIn = () => {
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const signInWithGoogle = async () => {
     setPending(true);
-    setError(null);
+    setFailed(false);
     try {
       await signIn('google', { callbackUrl: HOME_AFTER_LOGIN });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in failed');
+    } catch {
+      setFailed(true);
       setPending(false);
     }
   };
 
-  return { signInWithGoogle, pending, error };
+  return { signInWithGoogle, pending, failed };
 };

@@ -1,8 +1,9 @@
 import { Hand } from 'lucide-react';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { TeamComment } from '@/features/team/types/team.types';
 import { Button } from '@/shared/components/ui/button';
-import { addDays } from '@/shared/utils/date';
+import { addDays, utcDate } from '@/shared/utils/date';
 
 type CheckInCommentCardProps = {
   comment: TeamComment;
@@ -11,21 +12,23 @@ type CheckInCommentCardProps = {
   onToggle: (id: string) => void;
 };
 
-function dateLabel(date: string, today: string): string {
-  if (date === today) return 'Today';
-  if (date === addDays(today, -1)) return 'Yesterday';
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
-}
-
 export const CheckInCommentCard = ({ comment: c, today, pending, onToggle }: CheckInCommentCardProps) => {
+  const t = useTranslations();
+  const format = useFormatter();
+  const dateLabel = (date: string): string => {
+    if (date === today) return t('team.comment.today');
+    if (date === addDays(today, -1)) return t('team.comment.yesterday');
+    return format.dateTime(utcDate(date), { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+  };
+
   return (
     <li className="rounded-2xl border bg-card p-4">
       <p className="text-xs text-muted-foreground">
-        <span className="font-semibold text-foreground">{c.isMine ? 'You' : c.userName}</span>
-        {' · checked in · '}
-        {dateLabel(c.date, today)}
+        <span className="font-semibold text-foreground">{c.isMine ? t('common.you') : c.userName}</span>
+        {` · ${t('team.comment.checkedIn')} · `}
+        {dateLabel(c.date)}
       </p>
-      <p className="mt-1.5 text-base">“{c.comment}”</p>
+      <p className="mt-1.5 text-base">{t('common.quoted', { text: c.comment })}</p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {!c.isMine && (
           <Button
@@ -37,10 +40,14 @@ export const CheckInCommentCard = ({ comment: c, today, pending, onToggle }: Che
             onClick={() => onToggle(c.id)}
           >
             <Hand aria-hidden />
-            {c.joinedByMe ? "I'm in ✓" : "I'm in"}
+            {c.joinedByMe ? t('common.imInDone') : t('common.imIn')}
           </Button>
         )}
-        {c.joiners.length > 0 && <span className="text-xs text-muted-foreground">Joining: {c.joiners.map((j) => j.name).join(', ')}</span>}
+        {c.joiners.length > 0 && (
+          <span className="text-xs text-muted-foreground">
+            {t('common.joining', { names: c.joiners.map((j) => j.name).join(t('common.listSeparator')) })}
+          </span>
+        )}
       </div>
     </li>
   );

@@ -24,6 +24,8 @@ import {
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { BONUS_CHALLENGES } from '@/shared/const/bonus.const';
+import { LOCALES } from '@/shared/const/locale.const';
+import { i18n } from '@/shared/lib/i18n';
 
 const START = '2026-11-01';
 const NOW = new Date('2026-11-15T09:00:00Z');
@@ -51,7 +53,8 @@ function sync(today: string, overrides: Record<string, unknown> = {}) {
   vi.mocked(syncStreak).mockResolvedValueOnce({ user: u, today, day: 1 });
 }
 
-const ALL_TITLES = BONUS_CHALLENGES.map((b) => b.title);
+// every bonus title in every language: none may reach the client before it unlocks
+const ALL_TITLES = LOCALES.flatMap((locale) => BONUS_CHALLENGES.map((b) => i18n.bonusText(locale, b.key)?.title ?? b.key));
 const leaked = (value: unknown, allowed: string[] = []) =>
   ALL_TITLES.filter((title) => !allowed.includes(title) && JSON.stringify(value).includes(title));
 
@@ -60,14 +63,14 @@ describe('buildTodayBonus', () => {
 
   it('sends nothing about locked bonuses, only a nameless countdown', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([]);
-    const result = await buildTodayBonus(user(), '2026-11-11'); // day 11
+    const result = await buildTodayBonus(user(), '2026-11-11', 'en'); // day 11
     expect(result).toEqual({ attemptId: START, open: [], nextInDays: 4, badges: [] });
     expect(leaked(result)).toEqual([]);
   });
 
   it('reveals the Day 15 bonus on day 15 and nothing beyond it', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([]);
-    const result = await buildTodayBonus(user(), '2026-11-15');
+    const result = await buildTodayBonus(user(), '2026-11-15', 'en');
     expect(result.open).toHaveLength(1);
     expect(result.open[0]).toMatchObject({
       key: 'digital-detox',
@@ -83,14 +86,14 @@ describe('buildTodayBonus', () => {
 
   it('drops the card after its 48 hours and keeps the badge when completed', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([doc({ completedAt: NOW })]);
-    const result = await buildTodayBonus(user(), '2026-11-17');
+    const result = await buildTodayBonus(user(), '2026-11-17', 'en');
     expect(result.open).toEqual([]);
     expect(result.badges).toEqual([{ key: 'digital-detox', emoji: '📵', title: '24-hour digital detox' }]);
   });
 
   it('hides bonuses again after a restart but keeps earned badges', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([doc({ completedAt: NOW })]);
-    const result = await buildTodayBonus(user({ streakStart: '2026-11-20' }), '2026-11-22');
+    const result = await buildTodayBonus(user({ streakStart: '2026-11-20' }), '2026-11-22', 'en');
     expect(result.open).toEqual([]);
     expect(result.nextInDays).toBe(12);
     expect(result.badges.map((b) => b.key)).toEqual(['digital-detox']);
@@ -100,7 +103,7 @@ describe('buildTodayBonus', () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([
       doc({ bonusKey: 'early-riser', dates: ['2026-12-15', '2026-12-16'] }),
     ]);
-    const result = await buildTodayBonus(user(), '2026-12-17');
+    const result = await buildTodayBonus(user(), '2026-12-17', 'en');
     const early = result.open.find((b) => b.key === 'early-riser');
     expect(early).toMatchObject({ state: 'active', checkedToday: false, tracker: [true, true, false, false, false, false, false] });
     expect(early?.tip).toContain('22:00');
@@ -112,14 +115,14 @@ describe('checkInBonusService', () => {
 
   it('returns 404 for a bonus not unlocked yet (no hint it exists)', async () => {
     sync('2026-11-14');
-    expect(await checkInBonusService(USER, 'digital-detox', {}, NOW)).toEqual({ data: { error: 'NOT_FOUND' }, status: 404 });
+    expect(await checkInBonusService(USER, 'digital-detox', {}, 'en', NOW)).toEqual({ data: { error: 'NOT_FOUND' }, status: 404 });
     sync('2026-11-14');
-    expect((await checkInBonusService(USER, 'made-up', {}, NOW)).status).toBe(404);
+    expect((await checkInBonusService(USER, 'made-up', {}, 'en', NOW)).status).toBe(404);
   });
 
   it('returns 404 once the 48-hour window has closed', async () => {
     sync('2026-11-17');
-    expect((await checkInBonusService(USER, 'digital-detox', {}, NOW)).status).toBe(404);
+    expect((await checkInBonusService(USER, 'digital-detox', {}, 'en', NOW)).status).toBe(404);
   });
 
   it('completes a one-day bonus with a comment and photo', async () => {
@@ -127,7 +130,7 @@ describe('checkInBonusService', () => {
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(null);
     vi.mocked(bonusRepository.createPhoto).mockResolvedValueOnce('b'.repeat(24));
     const photo = `data:image/jpeg;base64,${Buffer.from('jpegbytes').toString('base64')}`;
-    const result = await checkInBonusService(USER, 'digital-detox', { comment: ' Phone in a drawer ', photo }, NOW);
+    const result = await checkInBonusService(USER, 'digital-detox', { comment: ' Phone in a drawer ', photo }, 'en', NOW);
     expect(result.status).toBe(200);
     expect(result.data).toMatchObject({ state: 'completed', comment: 'Phone in a drawer', photoUrl: `/api/bonuses/photos/${'b'.repeat(24)}` });
     expect(bonusRepository.createPhoto).toHaveBeenCalledWith(USER, 'image/jpeg', Buffer.from('jpegbytes'));
@@ -142,36 +145,36 @@ describe('checkInBonusService', () => {
   it('rejects a second completion', async () => {
     sync('2026-11-16');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ completedAt: NOW }));
-    expect((await checkInBonusService(USER, 'digital-detox', {}, NOW)).data).toEqual({ error: 'ALREADY_DONE' });
+    expect((await checkInBonusService(USER, 'digital-detox', {}, 'en', NOW)).data).toEqual({ error: 'ALREADY_DONE' });
   });
 
   it('checks off one morning per day and completes on the 7th', async () => {
     const dates = ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
     sync('2026-12-17');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ bonusKey: 'early-riser', dates: dates.slice(0, 2) }));
-    const third = await checkInBonusService(USER, 'early-riser', {}, NOW);
+    const third = await checkInBonusService(USER, 'early-riser', {}, 'en', NOW);
     expect(third.data).toMatchObject({ state: 'active', checkedToday: true, tracker: [true, true, true, false, false, false, false] });
     expect(bonusRepository.upsert).toHaveBeenLastCalledWith(USER, START, 'early-riser', expect.objectContaining({ completedAt: null }));
 
     sync('2026-12-17');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ bonusKey: 'early-riser', dates: dates.slice(0, 3) }));
-    expect((await checkInBonusService(USER, 'early-riser', {}, NOW)).data).toEqual({ error: 'ALREADY_DONE' });
+    expect((await checkInBonusService(USER, 'early-riser', {}, 'en', NOW)).data).toEqual({ error: 'ALREADY_DONE' });
 
     sync('2026-12-21');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ bonusKey: 'early-riser', dates }));
-    const seventh = await checkInBonusService(USER, 'early-riser', {}, NOW);
+    const seventh = await checkInBonusService(USER, 'early-riser', {}, 'en', NOW);
     expect(seventh.data).toMatchObject({ state: 'completed' });
   });
 
   it('refuses the 5 AM bonus after a skipped morning', async () => {
     sync('2026-12-18');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ bonusKey: 'early-riser', dates: ['2026-12-15'] }));
-    expect((await checkInBonusService(USER, 'early-riser', {}, NOW)).data).toEqual({ error: 'BONUS_MISSED' });
+    expect((await checkInBonusService(USER, 'early-riser', {}, 'en', NOW)).data).toEqual({ error: 'BONUS_MISSED' });
   });
 
   it('is behind the paywall like other check-ins', async () => {
     vi.mocked(profileRepository.findById).mockResolvedValueOnce(user({ createdAt: new Date('2026-01-01'), subscriptionStatus: 'none' }));
-    expect((await checkInBonusService(USER, 'digital-detox', {}, NOW)).status).toBe(402);
+    expect((await checkInBonusService(USER, 'digital-detox', {}, 'en', NOW)).status).toBe(402);
   });
 });
 
@@ -181,7 +184,7 @@ describe('buildTeamBonuses', () => {
   const member = (id: string, streakStart: string, today: string) => ({ user: user({ _id: oid(id), streakStart }), today });
 
   it('returns nothing when the viewer has no open bonus', async () => {
-    expect(await buildTeamBonuses(member('me', START, '2026-11-10'), [])).toEqual([]);
+    expect(await buildTeamBonuses(member('me', START, '2026-11-10'), [], 'en')).toEqual([]);
     expect(bonusRepository.findByUsers).not.toHaveBeenCalled();
   });
 
@@ -192,7 +195,7 @@ describe('buildTeamBonuses', () => {
     vi.mocked(bonusRepository.findByUsers).mockResolvedValueOnce([
       doc({ userId: oid('mate'), completedAt: NOW, comment: 'Lake day', photoId: oid('c'.repeat(24)) }),
     ]);
-    const result = await buildTeamBonuses(me, [me, mate, late]);
+    const result = await buildTeamBonuses(me, [me, mate, late], 'en');
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({ key: 'digital-detox', requiredCount: 1 });
     expect(result[0].members).toEqual([
@@ -230,7 +233,24 @@ describe('badgesFrom', () => {
       doc({ bonusKey: 'digital-detox', completedAt: NOW }),
       doc({ bonusKey: 'digital-detox', attemptStart: '2026-12-01', completedAt: NOW }),
       doc({ bonusKey: 'family-dinner' }),
-    ]);
+    ], 'en');
     expect(badges.map((b) => b.key)).toEqual(['digital-detox', 'deep-work']);
+  });
+
+  it('names badges in the requested language', () => {
+    const [badge] = badgesFrom([doc({ completedAt: NOW })], 'ka');
+    expect(badge.title).toBe(i18n.bonusText('ka', 'digital-detox')?.title);
+  });
+});
+
+describe('bonus language', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('sends the unlocked bonus in Georgian and nothing else', async () => {
+    vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([]);
+    const result = await buildTodayBonus(user(), '2026-11-15', 'ka');
+    const ka = i18n.bonusText('ka', 'digital-detox');
+    expect(result.open[0]).toMatchObject({ title: ka?.title, description: ka?.description });
+    expect(leaked(result, [ka?.title ?? ''])).toEqual([]);
   });
 });

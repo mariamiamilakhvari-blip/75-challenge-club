@@ -1,11 +1,26 @@
 'use client'
 
 import { XIcon } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import * as React from 'react'
 
 import { Button } from '@/shared/components/ui/button'
 import { cn } from '@/shared/lib/utils'
+
+// "Close" in the current language (corner button: screen readers only)
+function CloseText() {
+  const t = useTranslations('common')
+  return <>{t('close')}</>
+}
+
+function CloseLabel() {
+  return (
+    <span className="sr-only">
+      <CloseText />
+    </span>
+  )
+}
 
 function Dialog({
   ...props
@@ -84,7 +99,7 @@ function DialogContent({
             )}
           >
             <XIcon />
-            <span className="sr-only">Close</span>
+            <CloseLabel />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
@@ -122,7 +137,9 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">Close</Button>
+          <Button variant="outline">
+            <CloseText />
+          </Button>
         </DialogPrimitive.Close>
       )}
     </div>

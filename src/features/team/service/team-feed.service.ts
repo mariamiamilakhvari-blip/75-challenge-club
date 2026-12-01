@@ -3,16 +3,15 @@ import { checkInRepository } from '@/features/checkin/repository/checkin.reposit
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { planRepository } from '@/features/team/repository/plan.repository';
 import { TeamComment, TeamPlan } from '@/features/team/types/team.types';
+import { Locale } from '@/shared/const/locale.const';
 import { PLAN_FEED_DAYS } from '@/shared/const/plan.const';
-import { getPreset } from '@/shared/utils/challenge-rules';
+import { i18n } from '@/shared/lib/i18n';
 import { isJoinablePlan } from '@/shared/utils/plan-rules';
 
 const MS_PER_DAY = 86_400_000;
 
-const FORMER_TEAMMATE = 'Former teammate';
-
+// stored title (presets are re-translated by key on the client); the key when nobody has it anymore
 export function challengeTitle(members: UserDocument[], key: string): string {
-  if (getPreset(key)) return getPreset(key)?.title ?? key;
   for (const member of members) {
     const found = member.challenges.find((c) => c.key === key);
     if (found) return found.title;
@@ -51,11 +50,11 @@ export async function buildComments(viewerId: string, members: UserDocument[], s
     });
 }
 
-export async function buildPlans(viewerId: string, teamId: string, members: UserDocument[], now: Date): Promise<TeamPlan[]> {
+export async function buildPlans(viewerId: string, teamId: string, members: UserDocument[], now: Date, locale: Locale): Promise<TeamPlan[]> {
   const since = new Date(now.getTime() - PLAN_FEED_DAYS * MS_PER_DAY);
   const plans = await planRepository.findByTeamSince(teamId, since);
   const nameById = new Map(members.map((m) => [m._id.toString(), m.name]));
-  const nameOf = (id: string) => nameById.get(id) ?? FORMER_TEAMMATE;
+  const nameOf = (id: string) => nameById.get(id) ?? i18n.text(locale, 'team.formerTeammate');
 
   return plans.map((plan) => {
     const ownerId = plan.userId.toString();

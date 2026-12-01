@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { JourneyPhoto, MyJourney } from '@/features/journey/types/journey.types';
@@ -6,6 +7,7 @@ import { JourneyVisibility } from '@/shared/const/journey.const';
 import { http } from '@/shared/lib/http';
 
 export const useMyJourney = () => {
+  const t = useTranslations('journey.errors');
   const [journey, setJourney] = useState<MyJourney | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
@@ -14,9 +16,9 @@ export const useMyJourney = () => {
     () =>
       http.get<MyJourney>('/journey').then(
         (data) => ({ data, error: null }),
-        (err: Error) => ({ data: null, error: err.message === 'NOT_PUBLISHED' ? null : 'Could not load your photos.' })
+        (err: Error) => ({ data: null, error: err.message === 'NOT_PUBLISHED' ? null : t('loadFailed') })
       ),
-    []
+    [t]
   );
 
   const reload = useCallback(async () => {
@@ -44,7 +46,7 @@ export const useMyJourney = () => {
       await action();
       await reload();
     } catch {
-      setError('Could not save. Try again.');
+      setError(t('saveFailed'));
     } finally {
       setPendingId(null);
     }

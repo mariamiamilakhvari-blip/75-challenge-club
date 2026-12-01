@@ -82,7 +82,7 @@ describe('checkin.service', () => {
   describe('getTodayService', () => {
     it('returns 403 when user is not published', async () => {
       vi.mocked(profileRepository.findById).mockResolvedValue({ ...user, published: false } as UserDocument);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       expect(res.status).toBe(403);
       expect(res.data).toEqual({ error: 'NOT_PUBLISHED' });
     });
@@ -91,7 +91,7 @@ describe('checkin.service', () => {
       vi.mocked(profileRepository.findById).mockResolvedValue(user);
       const done = checkIn({ challengeKey: 'water', comment: 'Gym' });
       vi.mocked(checkInRepository.findByUserBetween).mockResolvedValue([done]);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       expect(res.status).toBe(200);
       expect(res.data).toMatchObject({
         day: 8,
@@ -101,7 +101,7 @@ describe('checkin.service', () => {
         items: [
           { key: 'water', kind: 'daily', done: true, exception: false, checkInId: done._id.toString(), comment: 'Gym' },
           { key: 'read', kind: 'daily', done: false, checkInId: null, comment: '' },
-          { key: 'no-junk', title: 'No junk food', kind: 'monthly', done: false, exceptionsUsed: 0, exceptionsAllowed: 1 },
+          { key: 'no-junk', title: 'Old junk title', kind: 'monthly', done: false, exceptionsUsed: 0, exceptionsAllowed: 1 },
           { key: 'yoga-x', title: 'Yoga', kind: 'custom', done: false },
         ],
       });
@@ -115,7 +115,7 @@ describe('checkin.service', () => {
         checkIn({ challengeKey: 'no-junk', exception: true }),
         checkIn({ challengeKey: 'water', date: '2026-11-03' }),
       ]);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       const items = 'items' in res.data ? res.data.items : [];
       expect(items.find((i) => i.key === 'no-junk')).toMatchObject({
         done: true,
@@ -131,7 +131,7 @@ describe('checkin.service', () => {
       vi.mocked(profileRepository.findById).mockResolvedValue(user);
       vi.mocked(syncStreak).mockResolvedValue({ user, today: TODAY, day: 75 });
       vi.mocked(checkInRepository.findByUserBetween).mockResolvedValue([]);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       expect(res.data).toMatchObject({ completed: true });
     });
 
@@ -148,7 +148,7 @@ describe('checkin.service', () => {
         checkIn({ userId: mateId, challengeKey: 'water' }),
         checkIn({ userId: mateId, challengeKey: 'water', date: '2026-11-26' }),
       ]);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       expect(profileRepository.findByIds).toHaveBeenCalledWith([mateId.toString()]);
       expect(checkInRepository.findByUsersBetween).toHaveBeenCalledWith([mateId.toString()], '2026-11-01', TODAY);
       expect(res.data).toMatchObject({
@@ -176,7 +176,7 @@ describe('checkin.service', () => {
         // no-alcohol: first drink this month → counts as done
         checkIn({ userId: mateId, challengeKey: 'no-alcohol', exception: true }),
       ]);
-      const res = await getTodayService(userId.toString());
+      const res = await getTodayService(userId.toString(), 'en');
       expect(res.data).toMatchObject({
         teammates: [{ id: mateId.toString(), done: 1, total: 2 }],
       });

@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { TodayUpdater } from '@/features/checkin/hooks/use-today';
@@ -6,6 +7,7 @@ import { TodayItem } from '@/features/checkin/types/checkin.types';
 import { http } from '@/shared/lib/http';
 
 export const useUncheck = (update: TodayUpdater, reload: () => Promise<void>) => {
+  const t = useTranslations('today');
   const [error, setError] = useState<string | null>(null);
 
   const uncheck = async (item: TodayItem) => {
@@ -30,7 +32,7 @@ export const useUncheck = (update: TodayUpdater, reload: () => Promise<void>) =>
     try {
       await http.delete(`/checkins/${id}`);
     } catch {
-      setError('Could not undo that check-in. Try again.');
+      setError(t('uncheckFailed'));
       await reload();
     }
   };

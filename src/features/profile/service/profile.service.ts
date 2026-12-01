@@ -4,6 +4,7 @@ import { profileRepository } from '@/features/profile/repository/profile.reposit
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { Profile, UserChallenge } from '@/features/profile/types/profile.types';
 import { AboutYouType, UpdateChallengesType } from '@/features/profile/validations/profile.validation';
+import { i18n } from '@/shared/lib/i18n';
 import { ServiceResult } from '@/shared/types/common';
 import { getPreset, missingRequired, normalizeDays } from '@/shared/utils/challenge-rules';
 import { todayInTimezone } from '@/shared/utils/date';
@@ -71,7 +72,9 @@ function normalizeChallenges(input: UpdateChallengesType): NormalizeResult {
     const days = normalizeDays(challenge.key, challenge.days);
     if (!days) return { ok: false, error: 'INVALID_DAYS' };
 
-    challenges.push({ key: challenge.key, title: preset?.title ?? challenge.title, custom: !preset, days });
+    // presets keep a canonical English title in the DB (the UI shows them by key, in the viewer's language)
+    const title = preset ? (i18n.challengeTitle('en', challenge.key) ?? challenge.title) : challenge.title;
+    challenges.push({ key: challenge.key, title, custom: !preset, days });
     seen.add(challenge.key);
   }
 

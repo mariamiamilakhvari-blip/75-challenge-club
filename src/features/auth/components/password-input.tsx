@@ -1,5 +1,6 @@
 'use client';
 import { Eye, EyeOff } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { ComponentProps, useState } from 'react';
 
 import { Input } from '@/shared/components/ui/input';
@@ -9,6 +10,7 @@ type PasswordInputProps = Omit<ComponentProps<typeof Input>, 'type'>;
 
 // Props (incl. id/aria-* from FormControl) go to the <input>, so labels and errors stay linked.
 export const PasswordInput = ({ className, ...props }: PasswordInputProps) => {
+  const t = useTranslations('auth.password');
   const [visible, setVisible] = useState(false);
 
   return (
@@ -17,7 +19,7 @@ export const PasswordInput = ({ className, ...props }: PasswordInputProps) => {
       <button
         type="button"
         onClick={() => setVisible((value) => !value)}
-        aria-label={visible ? 'Hide password' : 'Show password'}
+        aria-label={visible ? t('hide') : t('show')}
         aria-pressed={visible}
         className={cn(
           'absolute inset-y-0 right-1 my-auto flex size-10 items-center justify-center rounded-full',

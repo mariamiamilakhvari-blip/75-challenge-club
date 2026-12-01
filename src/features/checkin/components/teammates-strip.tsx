@@ -1,5 +1,6 @@
 import { Users } from 'lucide-react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 
 import { TeammateProgress } from '@/features/checkin/types/checkin.types';
 import { Avatar, AvatarFallback } from '@/shared/components/ui/avatar';
@@ -21,6 +22,8 @@ function initials(name: string): string {
 }
 
 export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
+  const t = useTranslations('today');
+
   if (teammates.length === 0) {
     return (
       <Link href="/discover" className="block animate-rise animate-rise-3">
@@ -29,8 +32,8 @@ export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
             <Users className="size-5" />
           </span>
           <span className="flex-1">
-            <span className="block font-semibold">Join a team to see their progress</span>
-            <span className="block text-sm text-muted-foreground">Find challenge buddies in Discover</span>
+            <span className="block font-semibold">{t('joinTeam')}</span>
+            <span className="block text-sm text-muted-foreground">{t('joinTeamHint')}</span>
           </span>
         </Card>
       </Link>
@@ -39,7 +42,7 @@ export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
 
   return (
     <section className="space-y-3 animate-rise animate-rise-3">
-      <h2 className="text-lg font-extrabold">Team today</h2>
+      <h2 className="text-lg font-extrabold">{t('teamToday')}</h2>
       <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2">
         {teammates.map((mate) => {
           const percent = mate.total === 0 ? 100 : Math.round((mate.done / mate.total) * 100);
@@ -54,7 +57,7 @@ export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
                 </Avatar>
                 <span className="w-full truncate text-sm font-semibold">{mate.name}</span>
                 <span className="font-mono text-xs text-muted-foreground">
-                  {mate.total === 0 ? 'Rest day' : `${mate.done}/${mate.total}`}
+                  {mate.total === 0 ? t('restDay') : `${mate.done}/${mate.total}`}
                 </span>
                 <Progress value={percent} className="h-1.5" />
               </Card>

@@ -33,6 +33,6 @@ describe('POST /api/billing/checkout', () => {
     vi.mocked(createCheckoutService).mockResolvedValueOnce({ data: { checkoutUrl: 'https://checkout' }, status: 200 });
     const res = await POST(req());
     expect(await res.json()).toEqual({ checkoutUrl: 'https://checkout' });
-    expect(createCheckoutService).toHaveBeenCalledWith('me', { plan: 'yearly' });
+    expect(createCheckoutService).toHaveBeenCalledWith('me', { plan: 'yearly' }, 'ka');
   });
 });

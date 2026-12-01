@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { cn } from '@/shared/lib/utils';
 
@@ -8,17 +9,18 @@ type MorningTrackerProps = {
 };
 
 export const MorningTracker = ({ tracker, required }: MorningTrackerProps) => {
+  const t = useTranslations('bonus');
   const done = tracker.filter(Boolean).length;
 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-xs font-semibold">
-        <span>Mornings</span>
+        <span>{t('mornings')}</span>
         <span className="font-mono text-primary">
           {done}/{required}
         </span>
       </div>
-      <ol className="grid grid-cols-7 gap-1.5" aria-label={`${done} of ${required} mornings done`}>
+      <ol className="grid grid-cols-7 gap-1.5" aria-label={t('morningsDone', { done, required })}>
         {tracker.map((checked, i) => (
           <li
             key={i}
@@ -27,7 +29,7 @@ export const MorningTracker = ({ tracker, required }: MorningTrackerProps) => {
               checked ? 'bg-success text-white' : 'border-2 border-dashed border-primary/40 text-muted-foreground'
             )}
           >
-            {checked ? <Check className="size-4" strokeWidth={3} aria-label={`Morning ${i + 1} done`} /> : i + 1}
+            {checked ? <Check className="size-4" strokeWidth={3} aria-label={t('morningDone', { n: i + 1 })} /> : i + 1}
           </li>
         ))}
       </ol>

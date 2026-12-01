@@ -21,6 +21,8 @@ const UserSchema = new Schema(
     city: { type: String, required: false, default: '' },
     interests: { type: [String], required: true, default: [] },
     timezone: { type: String, required: true, default: 'UTC' },
+    // UI language (ka | en); empty until the first signed-in visit saves the current one
+    language: { type: String, enum: ['', 'ka', 'en'], required: false, default: '' },
     challenges: { type: [UserChallengeSchema], required: true, default: [] },
     published: { type: Boolean, required: true, default: false },
     teamId: { type: Schema.Types.ObjectId, ref: 'Team', required: false, default: null },

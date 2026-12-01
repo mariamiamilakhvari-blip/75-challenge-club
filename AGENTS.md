@@ -24,6 +24,7 @@ Required env vars (see `.env.example`):
 - `NEXTAUTH_URL`, `NEXTAUTH_SECRET` — NextAuth
 - `MONGO_URI` — MongoDB connection string
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google OAuth
+- Translations: `messages/ka.json`, `messages/en.json` (see §20)
 
 ## Request Flow
 
@@ -266,3 +267,16 @@ NextAuth uses JWT strategy with Google OAuth + Credentials providers. The `jwt` 
 Never create `next-auth.d.ts` or any global NextAuth type augmentation files. Use inline local `type SessionUser = { ... }` casts wherever session user properties like `id` or `role` are needed.
 
 OAuth users are persisted via `userRepository.upsertOAuthUser()`. `passwordHash` is optional (empty string for OAuth users).
+
+## 20. Internationalization (Georgian + English)
+
+Full spec: `docs/prds/10-i18n.md`.
+
+- **No hard-coded UI text.** Every user-facing string lives in `messages/ka.json` and `messages/en.json` (same keys — `messages/messages.spec.ts` fails otherwise). Add a key to both files in the same change. Write Georgian naturally, informal "შენ".
+- Client/shared components: `useTranslations('<namespace>')` / `useFormatter()` from `next-intl`. Server components and metadata: `getTranslations`. Page metadata: `export const generateMetadata = () => pageMetadata('<page>')` (`src/shared/utils/page-metadata.ts`).
+- Constants hold ids and numbers only (no text). Preset challenges: `useChallengeText().title(key, storedTitle)`; weekdays: `useWeekdays()`; preset interests: `useInterestLabel()`.
+- Forms: `zodResolver(Schema, useZodErrors())`. Do not put English messages in Zod schemas.
+- Hooks map API error codes to message keys (`ERROR_KEYS`), never to English strings.
+- Server text (bonuses, AI, fallback names): `i18n` from `@/shared/lib/i18n` with the request locale from `localeFromRequest(req)` (`@/shared/utils/locale`). Namespaces `bonuses`, `meta`, `ai` are server-only and never sent to the browser.
+- Locale: no URL prefix. `src/i18n/request.ts` (next-intl request config) reads cookie `NEXT_LOCALE`, else Accept-Language (Georgian unless the browser asks for another language). `PUT /api/profile/language` saves cookie + profile.
+- User-generated content is never translated.

@@ -61,8 +61,6 @@ export type TeamGridRow = {
   key: string;
   title: string;
   kind: ChallengeKind | 'custom';
-  // daily / monthly rows: fixed every-day label shown under the title
-  label: string | null;
   // scheduled presets: exact day count a shared-days proposal must have
   requiredDays: number | null;
   cells: TeamCell[];

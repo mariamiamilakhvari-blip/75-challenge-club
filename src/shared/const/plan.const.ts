@@ -2,13 +2,14 @@ export type PlanFieldName = 'place' | 'when' | 'activity' | 'book' | 'author' | 
 
 export type PlanField = {
   name: PlanFieldName;
-  label: string;
-  placeholder: string;
   required?: boolean;
 };
 
+// texts: messages/*.json → team.planPrompts.<id> (the note field: team.planPrompts.note)
+export type PlanPromptId = 'social' | 'workout' | 'read' | 'default';
+
 export type PlanPrompt = {
-  question: string;
+  id: PlanPromptId;
   fields: PlanField[];
   // teammates can tap "I'm in" on these plans
   joinable: boolean;
@@ -25,41 +26,28 @@ export const MAX_REPLY_LENGTH = 140;
 // plans older than this drop out of the team board
 export const PLAN_FEED_DAYS = 7;
 
-const NOTE_FIELD: PlanField = { name: 'note', label: 'Note', placeholder: 'Anything teammates should know' };
+const NOTE_FIELD: PlanField = { name: 'note' };
 
 export const PLAN_PROMPTS: Record<string, PlanPrompt> = {
   social: {
-    question: 'Where are you planning to go?',
+    id: 'social',
     joinable: true,
-    fields: [
-      { name: 'place', label: 'Place', placeholder: 'Café, cinema, hike, dinner…', required: true },
-      { name: 'when', label: 'Day / time', placeholder: 'Sat 19:00' },
-      NOTE_FIELD,
-    ],
+    fields: [{ name: 'place', required: true }, { name: 'when' }, NOTE_FIELD],
   },
   workout: {
-    question: 'Where and what are you training?',
+    id: 'workout',
     joinable: true,
-    fields: [
-      { name: 'place', label: 'Place', placeholder: 'Gym, park, studio…', required: true },
-      { name: 'activity', label: 'Workout', placeholder: 'Yoga, running, pilates…', required: true },
-      { name: 'when', label: 'Day / time', placeholder: 'Mon 08:00' },
-      NOTE_FIELD,
-    ],
+    fields: [{ name: 'place', required: true }, { name: 'activity', required: true }, { name: 'when' }, NOTE_FIELD],
   },
   read: {
-    question: 'What are you reading?',
+    id: 'read',
     joinable: false,
-    fields: [
-      { name: 'book', label: 'Book title', placeholder: 'The Midnight Library', required: true },
-      { name: 'author', label: 'Author (optional)', placeholder: 'Matt Haig' },
-      NOTE_FIELD,
-    ],
+    fields: [{ name: 'book', required: true }, { name: 'author' }, NOTE_FIELD],
   },
 };
 
 export const DEFAULT_PLAN_PROMPT: PlanPrompt = {
-  question: 'Share a note with your team',
+  id: 'default',
   joinable: false,
   fields: [{ ...NOTE_FIELD, required: true }],
 };

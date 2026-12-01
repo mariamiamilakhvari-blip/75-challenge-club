@@ -1,6 +1,7 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
 import { GoogleSignInButton } from '@/features/auth/components/google-sign-in-button';
@@ -20,6 +21,7 @@ import {
   FormMessage,
 } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 const browserTimezone = (): string => {
   try {
@@ -32,9 +34,11 @@ const browserTimezone = (): string => {
 export const SignUpForm = () => {
   const { register } = useRegister();
   const { loading, error } = useAuthStore();
+  const t = useTranslations('auth');
+  const zodErrors = useZodErrors();
 
   const form = useForm<SignUpType>({
-    resolver: zodResolver(SignUpSchema),
+    resolver: zodResolver(SignUpSchema, zodErrors),
     defaultValues: {
       fullName: '',
       email: '',
@@ -51,9 +55,9 @@ export const SignUpForm = () => {
   return (
     <div className="w-full">
       <div className="animate-rise mb-6">
-        <h1 className="text-3xl font-extrabold text-foreground">Join the club</h1>
+        <h1 className="text-3xl font-extrabold text-foreground">{t('signup.title')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          A few basics so teammates know who they&apos;re cheering for.
+          {t('signup.subtitle')}
         </p>
       </div>
 
@@ -70,9 +74,9 @@ export const SignUpForm = () => {
             name="fullName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Name</FormLabel>
+                <FormLabel>{t('fields.name')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Nino" autoComplete="name" className="h-12 rounded-xl px-4" {...field} />
+                  <Input placeholder={t('placeholders.name')} autoComplete="name" className="h-12 rounded-xl px-4" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -83,11 +87,11 @@ export const SignUpForm = () => {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t('fields.email')}</FormLabel>
                 <FormControl>
                   <Input
                     type="email"
-                    placeholder="you@example.com"
+                    placeholder={t('placeholders.email')}
                     autoComplete="email"
                     className="h-12 rounded-xl px-4"
                     {...field}
@@ -102,10 +106,10 @@ export const SignUpForm = () => {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <FormLabel>{t('fields.password')}</FormLabel>
                 <FormControl>
                   <PasswordInput
-                    placeholder="At least 8 characters"
+                    placeholder={t('placeholders.newPassword')}
                     autoComplete="new-password"
                     className="h-12 rounded-xl px-4"
                     {...field}
@@ -121,14 +125,14 @@ export const SignUpForm = () => {
               name="age"
               render={({ field }) => (
                 <FormItem className="col-span-1">
-                  <FormLabel>Age</FormLabel>
+                  <FormLabel>{t('fields.age')}</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       inputMode="numeric"
                       min={13}
                       max={100}
-                      placeholder="25"
+                      placeholder={t('placeholders.age')}
                       className="h-12 rounded-xl px-4"
                       name={field.name}
                       ref={field.ref}
@@ -146,9 +150,9 @@ export const SignUpForm = () => {
               name="city"
               render={({ field }) => (
                 <FormItem className="col-span-2">
-                  <FormLabel>City</FormLabel>
+                  <FormLabel>{t('fields.city')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Tbilisi" autoComplete="address-level2" className="h-12 rounded-xl px-4" {...field} />
+                    <Input placeholder={t('placeholders.city')} autoComplete="address-level2" className="h-12 rounded-xl px-4" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -160,7 +164,7 @@ export const SignUpForm = () => {
             name="interests"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Interests</FormLabel>
+                <FormLabel>{t('fields.interests')}</FormLabel>
                 <InterestPicker value={field.value} onChange={field.onChange} />
                 <FormMessage />
               </FormItem>
@@ -174,15 +178,15 @@ export const SignUpForm = () => {
             disabled={loading}
             className="h-12 w-full rounded-full text-base font-semibold shadow-sm active:scale-95"
           >
-            {loading ? 'Creating account...' : 'Create account'}
+            {loading ? t('signup.submitting') : t('signup.submit')}
           </Button>
         </form>
       </Form>
 
       <p className="animate-rise animate-rise-2 mt-6 text-center text-sm text-muted-foreground">
-        Already a member?{' '}
+        {t('signup.alreadyMember')}{' '}
         <Link href="/sign-in" className="font-semibold text-primary underline-offset-4 hover:underline">
-          Sign in
+          {t('signup.signIn')}
         </Link>
       </p>
     </div>

@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useProfileStore } from '@/features/profile/hooks/useProfileStore';
@@ -7,6 +8,7 @@ import { AboutYouType } from '@/features/profile/validations/profile.validation'
 import { http } from '@/shared/lib/http';
 
 export const useSaveAbout = () => {
+  const t = useTranslations('profile');
   const { setProfile } = useProfileStore();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,8 +20,8 @@ export const useSaveAbout = () => {
       const data = await http.put<Profile>('/profile/about', input);
       setProfile(data);
       return data;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not save your details');
+    } catch {
+      setError(t('aboutFailed'));
       return null;
     } finally {
       setSaving(false);

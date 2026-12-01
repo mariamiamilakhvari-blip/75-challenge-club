@@ -1,3 +1,5 @@
+import { Locale } from '@/shared/const/locale.const';
+
 // suggestions cover optional challenges only; the 5 required ones are always included
 export const MIN_SUGGESTIONS = 2;
 
@@ -29,15 +31,8 @@ export const INTEREST_CHALLENGE_MAP: Record<string, string> = {
   Volunteering: 'doomscroll',
 };
 
-export const FALLBACK_REASONS: Record<string, string> = {
-  water: 'An easy daily win that keeps your energy up.',
-  workout: 'Fits your active interests — four sessions a week.',
-  read: 'You love books — ten pages a day adds up fast.',
-  'no-junk': 'Pairs well with cooking your own meals.',
-  'no-alcohol': 'A clear head makes every other habit easier.',
-  social: 'One offline plan a week keeps you connected.',
-  sleep: 'Good sleep powers every other challenge — and your workouts.',
-  doomscroll: 'Less scrolling, more time for the things you enjoy.',
-  meditate: 'Fifteen minutes of body relaxation to unwind.',
-  skill: 'Thirty focused minutes on what you are curious about.',
+// language the AI writes its reasons in (fallback reasons: messages/*.json → ai.fallbackReasons)
+export const PROMPT_LANGUAGES: Record<Locale, string> = {
+  ka: 'Georgian (ქართული), natural and friendly, informal "შენ"',
+  en: 'English',
 };

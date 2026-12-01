@@ -17,20 +17,14 @@ import {
   TeamGridRow,
   TeamMember,
 } from '@/features/team/types/team.types';
-import { ALL_DAYS, MONTHLY_EXCEPTIONS_ALLOWED } from '@/shared/const/challenge.const';
+import { ALL_DAYS } from '@/shared/const/challenge.const';
+import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
 import { challengeKind, getPreset } from '@/shared/utils/challenge-rules';
 import { addDays, todayInTimezone, weekdayIndex } from '@/shared/utils/date';
 import { buildDoneByDate, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
 type DoneByMember = Map<string, Map<string, Set<string>>>;
-
-function rowLabel(key: string): string | null {
-  const kind = challengeKind(key);
-  if (kind === 'daily') return 'Every day';
-  if (kind === 'monthly') return `Every day · ${MONTHLY_EXCEPTIONS_ALLOWED}/month allowance`;
-  return null;
-}
 
 export function weekDatesFor(today: string): string[] {
   const monday = addDays(today, -weekdayIndex(today));
@@ -85,9 +79,8 @@ export function buildGrid({ viewer, members, weekDates, today, doneByMember, com
       const proposal = proposals.find((p) => p.challengeKey === c.key);
       return {
         key: c.key,
-        title: preset?.title ?? c.title,
+        title: c.title,
         kind: challengeKind(c.key),
-        label: rowLabel(c.key),
         requiredDays: preset?.kind === 'scheduled' ? (preset.requiredDays ?? null) : null,
         proposal: proposal ? toProposalView(proposal, viewerId, members) : null,
         cells: weekDates.map((date, d) => ({
@@ -111,7 +104,7 @@ function memberProgress(member: UserDocument, doneByMember: DoneByMember): Pick<
   return { todayDone: scheduled.filter((key) => done.has(key)).length, todayTotal: scheduled.length };
 }
 
-export async function getTeamBoardService(userId: string, now: Date = new Date()): Promise<ServiceResult<TeamBoard>> {
+export async function getTeamBoardService(userId: string, locale: Locale, now: Date = new Date()): Promise<ServiceResult<TeamBoard>> {
   const loaded = await loadTeamContext(userId);
   if (!loaded.ok) return loaded.error;
   const { viewer, teamId, memberIds } = loaded.context;
@@ -130,8 +123,8 @@ export async function getTeamBoardService(userId: string, now: Date = new Date()
     checkInRepository.findByUsersBetween(memberIds, firstOfMonth(weekDates[0]), to),
     dayProposalRepository.findByTeam(teamId),
     buildComments(userId, members, addDays(today, -2)),
-    buildPlans(userId, teamId, members, now),
-    buildTeamBonuses(viewerDay, memberDays),
+    buildPlans(userId, teamId, members, now, locale),
+    buildTeamBonuses(viewerDay, memberDays, locale),
     publicJourneysFor(memberIds),
   ]);
   const doneByMember = buildDoneByMember(memberIds, checkIns);

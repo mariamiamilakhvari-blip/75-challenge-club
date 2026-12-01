@@ -1,21 +1,23 @@
 import { Check, MapPin, Users } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { PublicJourneyStrip } from '@/features/journey/components/public-journey-strip';
 import { DiscoverCard } from '@/features/team/types/team.types';
 import { Badge } from '@/shared/components/ui/badge';
-import { WEEKDAY_LETTERS } from '@/shared/const/challenge.const';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { useInterestLabel } from '@/shared/hooks/use-interest-label';
+import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { cn } from '@/shared/lib/utils';
 
 type ProfileCardProps = {
   card: DiscoverCard;
 };
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-export const overlapLabel = (card: DiscoverCard) =>
-  `${plural(card.sharedChallenges, 'challenge')} · ${plural(card.sharedDays, 'day')} match`;
-
 export const ProfileCard = ({ card }: ProfileCardProps) => {
+  const t = useTranslations('discover.card');
+  const text = useChallengeText();
+  const interestLabel = useInterestLabel();
+  const weekdays = useWeekdays();
   const shared = new Set(card.sharedChallengeKeys);
   const challenges = [...card.challenges].sort((a, b) => Number(shared.has(b.key)) - Number(shared.has(a.key)));
 
@@ -36,17 +38,19 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
         </div>
         <Badge variant="outline" className="gap-1">
           <Users aria-hidden />
-          {card.teamSize > 0 ? `Team of ${card.teamSize}` : 'Solo'}
+          {card.teamSize > 0 ? t('teamOf', { count: card.teamSize }) : t('solo')}
         </Badge>
       </div>
 
-      <p className="w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">{overlapLabel(card)}</p>
+      <p className="w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">
+        {t('overlap', { challenges: card.sharedChallenges, days: card.sharedDays })}
+      </p>
 
       {card.interests.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5" aria-label="Interests">
+        <ul className="flex flex-wrap gap-1.5" aria-label={t('interests')}>
           {card.interests.map((interest) => (
             <li key={interest}>
-              <Badge variant="secondary">{interest}</Badge>
+              <Badge variant="secondary">{interestLabel(interest)}</Badge>
             </li>
           ))}
         </ul>
@@ -54,7 +58,7 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
 
       <PublicJourneyStrip name={card.name} photos={card.journey} />
 
-      <ul className="flex flex-col gap-2" aria-label="Challenges">
+      <ul className="flex flex-col gap-2" aria-label={t('challenges')}>
         {challenges.map((c) => {
           const isShared = shared.has(c.key);
           return (
@@ -66,11 +70,11 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
               )}
             >
               <span className="flex min-w-0 items-center gap-2">
-                {isShared && <Check className="size-4 shrink-0" aria-label="Shared" />}
-                <span className="truncate">{c.title}</span>
+                {isShared && <Check className="size-4 shrink-0" aria-label={t('shared')} />}
+                <span className="truncate">{text.title(c.key, c.title)}</span>
               </span>
               <span className="flex shrink-0 gap-0.5 font-mono text-xs" aria-hidden>
-                {WEEKDAY_LETTERS.map((letter, d) => (
+                {weekdays.letters.map((letter, d) => (
                   <span key={d} className={c.days.includes(d) ? 'opacity-100' : 'opacity-25'}>
                     {letter}
                   </span>

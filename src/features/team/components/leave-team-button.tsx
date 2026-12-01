@@ -1,5 +1,6 @@
 'use client';
 import { LogOut } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useLeaveTeam } from '@/features/team/hooks/use-leave-team';
@@ -19,6 +20,7 @@ type LeaveTeamButtonProps = {
 };
 
 export const LeaveTeamButton = ({ onLeft }: LeaveTeamButtonProps) => {
+  const t = useTranslations('team.leave');
   const [open, setOpen] = useState(false);
   const { leave, leaving, error } = useLeaveTeam(async () => {
     setOpen(false);
@@ -30,21 +32,21 @@ export const LeaveTeamButton = ({ onLeft }: LeaveTeamButtonProps) => {
       <DialogTrigger asChild>
         <Button variant="ghost" className="w-full rounded-full text-muted-foreground">
           <LogOut aria-hidden />
-          Leave team
+          {t('button')}
         </Button>
       </DialogTrigger>
       <DialogContent className="rounded-2xl">
         <DialogHeader>
-          <DialogTitle>Leave this team?</DialogTitle>
-          <DialogDescription>Your streak stays. You can find a new team in Discover anytime.</DialogDescription>
+          <DialogTitle>{t('title')}</DialogTitle>
+          <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
         {error && <p className="text-sm text-destructive">{error}</p>}
         <DialogFooter>
           <Button variant="outline" className="rounded-full" onClick={() => setOpen(false)}>
-            Stay
+            {t('stay')}
           </Button>
           <Button variant="destructive" className="rounded-full" disabled={leaving} onClick={() => void leave()}>
-            {leaving ? 'Leaving…' : 'Leave team'}
+            {leaving ? t('leaving') : t('button')}
           </Button>
         </DialogFooter>
       </DialogContent>

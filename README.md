@@ -9,10 +9,11 @@ Mobile-first web app for a 75-day group challenge. Pick daily habits and the wee
 - Discover deck sorted by shared challenges and shared days — swipe right to join a team (max 6), left to skip
 - Team board: shared challenges × weekdays, member day counters, check-in comments with "I'm in"
 - Daily view: check off today's challenges, see teammates' progress; missing a scheduled challenge resets your counter to Day 1
+- Georgian (default) and English — switcher in the header and Profile → Settings, saved on the profile ([PRD 10](docs/prds/10-i18n.md))
 
 ## Stack
 
-Next.js 16 (App Router) · NextAuth v5 · MongoDB/Mongoose · Tailwind + shadcn/ui · Zustand · Zod · Vitest
+Next.js 16 (App Router) · next-intl · NextAuth v5 · MongoDB/Mongoose · Tailwind + shadcn/ui · Zustand · Zod · Vitest
 
 ## Getting started
 

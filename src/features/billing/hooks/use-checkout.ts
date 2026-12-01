@@ -1,15 +1,18 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { BillingPlan, CheckoutResult } from '@/features/billing/types/billing.types';
 import { http } from '@/shared/lib/http';
 
-const ERROR_MESSAGES: Record<string, string> = {
-  ALREADY_SUBSCRIBED: 'You already have an active plan.',
-  BILLING_NOT_CONFIGURED: 'Payments are not set up yet. Try again later.',
+// API error code → message key (billing.*)
+const ERROR_KEYS: Record<string, string> = {
+  ALREADY_SUBSCRIBED: 'alreadySubscribed',
+  BILLING_NOT_CONFIGURED: 'notConfigured',
 };
 
 export const useCheckout = () => {
+  const t = useTranslations('billing');
   const [pendingPlan, setPendingPlan] = useState<BillingPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -22,7 +25,7 @@ export const useCheckout = () => {
       window.location.assign(checkoutUrl);
     } catch (err) {
       const code = err instanceof Error ? err.message : '';
-      setError(ERROR_MESSAGES[code] ?? 'Could not open checkout. Try again.');
+      setError(t(ERROR_KEYS[code] ?? 'checkoutFailed'));
       setPendingPlan(null);
     }
   };
@@ -33,7 +36,7 @@ export const useCheckout = () => {
       const { url } = await http.post<{ url: string }>('/billing/portal');
       window.location.assign(url);
     } catch {
-      setError('Could not open subscription settings. Try again.');
+      setError(t('portalFailed'));
     }
   };
 

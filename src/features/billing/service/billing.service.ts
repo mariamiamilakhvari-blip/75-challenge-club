@@ -8,6 +8,7 @@ import {
 } from '@/features/billing/types/billing.types';
 import { CheckoutType, SubscriptionPayload, SubscriptionPayloadSchema } from '@/features/billing/validations/billing.validation';
 import { CHECKOUT_SUCCESS_PARAM, PLANS_ROUTE } from '@/shared/const/billing.const';
+import { Locale } from '@/shared/const/locale.const';
 import { dodo, DodoWebhookEvent } from '@/shared/lib/dodo';
 import { ServiceResult } from '@/shared/types/common';
 import { accessFor, trialEndFor } from '@/shared/utils/access';
@@ -29,6 +30,7 @@ export function remainingTrialDays(user: UserDocument, now: Date): number {
 export async function createCheckoutService(
   userId: string,
   input: CheckoutType,
+  locale: Locale,
   now: Date = new Date()
 ): Promise<ServiceResult<CheckoutResult>> {
   const user = await billingRepository.findById(userId);
@@ -47,6 +49,8 @@ export async function createCheckoutService(
     userId,
     returnUrl: dodo.appUrl(`${PLANS_ROUTE}?${CHECKOUT_SUCCESS_PARAM}=success`),
     trialDays: remainingTrialDays(user, now),
+    // Dodo's hosted checkout supports both ka and en
+    language: locale,
   });
   if (!checkoutUrl) return { data: { error: 'CHECKOUT_FAILED' }, status: 502 };
   return { data: { checkoutUrl }, status: 200 };

@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { TeamBonusSection } from '@/features/bonus/components/team-bonus-section';
@@ -19,6 +20,7 @@ import { Button } from '@/shared/components/ui/button';
 import { MAX_TEAM_SIZE } from '@/shared/const/challenge.const';
 
 export const TeamScreen = () => {
+  const t = useTranslations();
   const { board, noTeam, loading, error, reload } = useTeamBoard();
   const { toggle, pendingId } = useToggleJoin(reload);
   const plans = usePlanActions(reload);
@@ -29,8 +31,8 @@ export const TeamScreen = () => {
   if (loading) {
     return (
       <>
-        <PageHeader title="Team" />
-        <div className="h-96 animate-pulse rounded-2xl bg-muted" aria-label="Loading team" />
+        <PageHeader title={t('team.title')} />
+        <div className="h-96 animate-pulse rounded-2xl bg-muted" aria-label={t('team.loadingLabel')} />
       </>
     );
   }
@@ -38,12 +40,12 @@ export const TeamScreen = () => {
   if (noTeam || !board) {
     return (
       <>
-        <PageHeader title="Team" />
+        <PageHeader title={t('team.title')} />
         {error ? (
           <div className="flex flex-col items-center gap-3 py-12 text-center">
             <p className="text-sm text-muted-foreground">{error}</p>
             <Button variant="outline" className="rounded-full" onClick={() => void reload()}>
-              Try again
+              {t('common.tryAgain')}
             </Button>
           </div>
         ) : (
@@ -55,12 +57,12 @@ export const TeamScreen = () => {
 
   return (
     <>
-      <PageHeader title="Team" subtitle={`${board.members.length} of ${MAX_TEAM_SIZE} members`} />
+      <PageHeader title={t('team.title')} subtitle={t('team.members', { count: board.members.length, max: MAX_TEAM_SIZE })} />
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} />
         {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}
         <section aria-labelledby="week-heading" className="flex flex-col gap-3 animate-rise animate-rise-2">
-          <h2 id="week-heading" className="text-lg font-bold">This week together</h2>
+          <h2 id="week-heading" className="text-lg font-bold">{t('team.week')}</h2>
           {board.grid.length > 0 ? (
             <TeamGrid
               rows={board.grid}
@@ -74,7 +76,7 @@ export const TeamScreen = () => {
           )}
         </section>
         <section aria-labelledby="plans-heading" className="flex flex-col gap-3 animate-rise animate-rise-3">
-          <h2 id="plans-heading" className="text-lg font-bold">Plans & comments</h2>
+          <h2 id="plans-heading" className="text-lg font-bold">{t('team.plansComments')}</h2>
           <PlanFeed
             board={board}
             plans={plans}

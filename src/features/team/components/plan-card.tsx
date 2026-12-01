@@ -1,11 +1,13 @@
 'use client';
 import { Hand, Trash2 } from 'lucide-react';
+import { useFormatter, useTranslations } from 'next-intl';
 
 import { ReplyForm } from '@/features/team/components/reply-form';
 import { TeamPlan } from '@/features/team/types/team.types';
 import { PlanReplyType } from '@/features/team/validations/plan.validation';
 import { Button } from '@/shared/components/ui/button';
 import { PlanFieldName } from '@/shared/const/plan.const';
+import { deviceTimeZone } from '@/shared/utils/date';
 import { planPrompt } from '@/shared/utils/plan-rules';
 
 type PlanCardProps = {
@@ -16,34 +18,33 @@ type PlanCardProps = {
   onDelete: (id: string) => void;
 };
 
-function postedAt(iso: string): string {
-  return new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
-}
-
-// "Running · Vake park · Sat 9:00" style headline from the plan's fields
-function headline(plan: TeamPlan): string {
+// "Running · Vake park · Sat 9:00" style headline from the plan's fields (user text, shown as written)
+function headline(plan: TeamPlan, byAuthor: (author: string) => string): string {
   const order: PlanFieldName[] = ['book', 'activity', 'place', 'when'];
   const parts = order.map((name) => plan.details[name]).filter(Boolean);
-  if (plan.details.book && plan.details.author) parts.splice(1, 0, `by ${plan.details.author}`);
+  if (plan.details.book && plan.details.author) parts.splice(1, 0, byAuthor(plan.details.author));
   return parts.join(' · ');
 }
 
 export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: PlanCardProps) => {
-  const title = headline(plan);
-  const question = planPrompt(plan.challengeKey).question;
+  const t = useTranslations();
+  const format = useFormatter();
+  const title = headline(plan, (author) => t('team.plan.byAuthor', { author }));
+  const question = t(`team.planPrompts.${planPrompt(plan.challengeKey).id}.question`);
+  const postedAt = format.dateTime(new Date(plan.createdAt), { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: deviceTimeZone() });
 
   return (
     <li className="rounded-2xl border bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">{plan.isMine ? 'You' : plan.userName}</span>
+          <span className="font-semibold text-foreground">{plan.isMine ? t('common.you') : plan.userName}</span>
           {' · '}
-          {postedAt(plan.createdAt)}
+          {postedAt}
         </p>
         {plan.isMine && (
           <button
             type="button"
-            aria-label="Delete plan"
+            aria-label={t('team.plan.delete')}
             disabled={pending === `delete:${plan.id}`}
             onClick={() => onDelete(plan.id)}
             className="-m-1 rounded-full p-1 text-muted-foreground transition-colors hover:text-destructive"
@@ -53,7 +54,7 @@ export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: Pla
         )}
       </div>
       {title && <p className="mt-1.5 text-base font-semibold" title={question}>{title}</p>}
-      {plan.details.note && <p className="mt-1 text-sm text-muted-foreground">“{plan.details.note}”</p>}
+      {plan.details.note && <p className="mt-1 text-sm text-muted-foreground">{t('common.quoted', { text: plan.details.note })}</p>}
 
       {plan.joinable && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -67,10 +68,14 @@ export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: Pla
               onClick={() => onToggleJoin(plan.id)}
             >
               <Hand aria-hidden />
-              {plan.joinedByMe ? "I'm in ✓" : "I'm in"}
+              {plan.joinedByMe ? t('common.imInDone') : t('common.imIn')}
             </Button>
           )}
-          {plan.joiners.length > 0 && <span className="text-xs text-muted-foreground">Joining: {plan.joiners.map((j) => j.name).join(', ')}</span>}
+          {plan.joiners.length > 0 && (
+            <span className="text-xs text-muted-foreground">
+              {t('common.joining', { names: plan.joiners.map((j) => j.name).join(t('common.listSeparator')) })}
+            </span>
+          )}
         </div>
       )}
 
@@ -78,7 +83,7 @@ export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: Pla
         <ul className="mt-3 flex flex-col gap-1.5 border-t pt-3">
           {plan.replies.map((reply) => (
             <li key={reply.id} className="text-sm">
-              <span className="font-semibold">{reply.isMine ? 'You' : reply.userName}</span> <span className="text-foreground">{reply.text}</span>
+              <span className="font-semibold">{reply.isMine ? t('common.you') : reply.userName}</span> <span className="text-foreground">{reply.text}</span>
             </li>
           ))}
         </ul>

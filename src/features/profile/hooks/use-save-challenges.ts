@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useProfileStore } from '@/features/profile/hooks/useProfileStore';
@@ -6,13 +7,15 @@ import { Profile } from '@/features/profile/types/profile.types';
 import { UpdateChallengesType } from '@/features/profile/validations/profile.validation';
 import { http } from '@/shared/lib/http';
 
-const ERROR_MESSAGES: Record<string, string> = {
-  INVALID_DAYS: 'Some challenges have the wrong number of days',
-  INVALID_CHALLENGE: 'One of the challenges is not valid',
-  MISSING_REQUIRED: 'All 5 required challenges must be included',
+// API error code → message key (picker.*)
+const ERROR_KEYS: Record<string, string> = {
+  INVALID_DAYS: 'invalidDays',
+  INVALID_CHALLENGE: 'invalidChallenge',
+  MISSING_REQUIRED: 'missingRequired',
 };
 
 export const useSaveChallenges = () => {
+  const t = useTranslations('picker');
   const { setProfile } = useProfileStore();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,8 +28,8 @@ export const useSaveChallenges = () => {
       setProfile(data);
       return data;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not save challenges';
-      setError(ERROR_MESSAGES[message] ?? message);
+      const code = err instanceof Error ? err.message : '';
+      setError(t(ERROR_KEYS[code] ?? 'saveFailed'));
       return null;
     } finally {
       setSaving(false);

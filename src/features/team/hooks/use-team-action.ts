@@ -1,12 +1,14 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-const ERROR_MESSAGES: Record<string, string> = {
-  MISSING_FIELDS: 'Fill in the required fields',
-  INVALID_DAYS: 'Pick the right number of days',
-  NOT_SHARED: 'Not everyone on the team has this challenge',
-  NOT_YOUR_CHALLENGE: "You don't have this challenge",
-  NOT_TEAMMATE: 'This belongs to another team',
+// API error code → message key (team.errors.*)
+const ERROR_KEYS: Record<string, string> = {
+  MISSING_FIELDS: 'missingFields',
+  INVALID_DAYS: 'invalidDays',
+  NOT_SHARED: 'notShared',
+  NOT_YOUR_CHALLENGE: 'notYourChallenge',
+  NOT_TEAMMATE: 'notTeammate',
 };
 
 /**
@@ -14,6 +16,7 @@ const ERROR_MESSAGES: Record<string, string> = {
  * `pending` holds the key of the running action so only that button shows busy.
  */
 export const useTeamAction = (onDone: () => Promise<void> | void) => {
+  const t = useTranslations('team.errors');
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +29,7 @@ export const useTeamAction = (onDone: () => Promise<void> | void) => {
       return true;
     } catch (err) {
       const code = err instanceof Error ? err.message : '';
-      setError(ERROR_MESSAGES[code] ?? 'Something went wrong. Try again.');
+      setError(t(ERROR_KEYS[code] ?? 'generic'));
       return false;
     } finally {
       setPending(null);

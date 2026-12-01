@@ -1,0 +1,752 @@
+{
+  "meta": {
+    "description": "Pick your habits, find a team with the same schedule, and keep each other going for 75 days.",
+    "pages": {
+      "home": {
+        "title": "75 Challenge Club — 75 days, your habits, your team",
+        "description": "Pick the habits you want to build, match with people on the same schedule, and keep each other going until day 75."
+      },
+      "signIn": {
+        "title": "Sign in",
+        "description": "Sign in to 75 Challenge Club and keep your streak alive."
+      },
+      "signUp": {
+        "title": "Sign up",
+        "description": "Join 75 Challenge Club: pick your habits and find a team for the 75-day challenge."
+      },
+      "onboarding": {
+        "title": "Pick your challenges",
+        "description": "Set up your 75-day challenge."
+      },
+      "today": {
+        "title": "Today",
+        "description": "Today's check-ins and your day counter."
+      },
+      "team": {
+        "title": "Team",
+        "description": "Your team's week, plans and comments."
+      },
+      "discover": {
+        "title": "Discover",
+        "description": "Find people who share your challenges."
+      },
+      "profile": {
+        "title": "Profile",
+        "description": "Your profile, challenges and settings."
+      },
+      "plans": {
+        "title": "Plans",
+        "description": "Full access to check-ins, your team and Discover."
+      }
+    }
+  },
+  "common": {
+    "tryAgain": "Try again",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "loading": "Loading…",
+    "delete": "Delete",
+    "you": "You",
+    "someone": "Someone",
+    "teammate": "Teammate",
+    "close": "Close",
+    "or": "or",
+    "errorTitle": "Something went wrong",
+    "errorUnexpected": "An unexpected error occurred.",
+    "everyDay": "Every day",
+    "day": "Day",
+    "of": "of",
+    "dayN": "Day {day}",
+    "dayOfTotal": "Day {day} of {total}",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "joining": "Joining: {names}",
+    "imIn": "I'm in",
+    "imInDone": "I'm in ✓",
+    "quoted": "“{text}”",
+    "listSeparator": ", "
+  },
+  "nav": {
+    "label": "Main",
+    "today": "Today",
+    "team": "Team",
+    "discover": "Discover",
+    "profile": "Profile"
+  },
+  "header": {
+    "openApp": "Open app",
+    "signIn": "Sign in",
+    "toggleTheme": "Toggle theme",
+    "language": "Language"
+  },
+  "footer": {
+    "tagline": "75 days, one habit stack, a team that shows up."
+  },
+  "home": {
+    "eyebrow": "75-day group challenge",
+    "titleLead": "75 days.",
+    "titleMiddle": "Your habits.",
+    "titleAccent": "Your team.",
+    "description": "Pick the habits you want to build, match with people on the same schedule, and keep each other going until day 75.",
+    "signUpFree": "Sign up — it's free",
+    "haveAccount": "I already have an account",
+    "howItWorks": "How it works",
+    "step": "Step {step}",
+    "steps": {
+      "pick": {
+        "title": "Pick your challenges",
+        "description": "Water, workouts, reading, sleep — choose presets or add your own, and set which days they count."
+      },
+      "team": {
+        "title": "Find your team",
+        "description": "Swipe through people with overlapping habits and form a crew of up to 6."
+      },
+      "checkin": {
+        "title": "Check in daily",
+        "description": "Tick off today, cheer teammates on, and watch your streak climb to 75."
+      }
+    }
+  },
+  "auth": {
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "name": "Name",
+      "age": "Age",
+      "city": "City",
+      "interests": "Interests"
+    },
+    "placeholders": {
+      "email": "you@example.com",
+      "name": "Nino",
+      "newPassword": "At least 8 characters",
+      "age": "25",
+      "city": "Tbilisi"
+    },
+    "google": {
+      "continue": "Continue with Google",
+      "redirecting": "Redirecting…",
+      "failed": "Google sign-in failed. Try again."
+    },
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Your team is waiting. Let's keep the streak alive.",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "newHere": "New here?",
+      "createAccount": "Create an account",
+      "invalid": "Invalid email or password",
+      "failed": "Could not sign in. Try again."
+    },
+    "signup": {
+      "title": "Join the club",
+      "subtitle": "A few basics so teammates know who they're cheering for.",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "alreadyMember": "Already a member?",
+      "signIn": "Sign in",
+      "emailTaken": "Email already in use",
+      "checkFields": "Please check the highlighted fields",
+      "failed": "Could not create your account. Try again."
+    },
+    "interestPicker": {
+      "placeholder": "Add your own",
+      "inputLabel": "Add your own interest",
+      "add": "Add interest",
+      "picked": "{count}/{max} picked"
+    }
+  },
+  "interests": {
+    "Fitness": "Fitness",
+    "Yoga": "Yoga",
+    "Running": "Running",
+    "Dancing": "Dancing",
+    "Books": "Books",
+    "Music": "Music",
+    "Travel": "Travel",
+    "Cooking": "Cooking",
+    "Art": "Art",
+    "Tech": "Tech",
+    "Nature": "Nature",
+    "Languages": "Languages",
+    "Mindfulness": "Mindfulness",
+    "Movies": "Movies",
+    "Volunteering": "Volunteering"
+  },
+  "validation": {
+    "required": "Required",
+    "tooShort": "{min, plural, one {At least # character} other {At least # characters}}",
+    "tooLong": "{max, plural, one {Max # character} other {Max # characters}}",
+    "tooSmall": "Must be at least {min}",
+    "tooBig": "Must be at most {max}",
+    "tooFew": "{min, plural, one {Pick at least #} other {Pick at least #}}",
+    "tooMany": "Pick at most {max}",
+    "email": "Enter a valid email",
+    "number": "Enter a number",
+    "invalid": "Check this field",
+    "fieldRequired": "{field} is required"
+  },
+  "challenges": {
+    "water": {
+      "title": "Drink 2 L of water",
+      "hint": "Every day"
+    },
+    "read": {
+      "title": "Read 10 pages",
+      "hint": "Every day"
+    },
+    "doomscroll": {
+      "title": "Max 1 hour of doomscrolling",
+      "hint": "Social media, every day"
+    },
+    "meditate": {
+      "title": "Body relaxation 15 min",
+      "hint": "Every day"
+    },
+    "workout": {
+      "title": "Work out 45 min",
+      "hint": "4 days per week — gym, yoga, pilates, dancing, walking, jogging…"
+    },
+    "sleep": {
+      "title": "Sleep before 12 AM",
+      "hint": "5 days per week"
+    },
+    "skill": {
+      "title": "Learn a new skill 30 min",
+      "hint": "4 days per week"
+    },
+    "social": {
+      "title": "Social activity",
+      "hint": "Once per week"
+    },
+    "no-junk": {
+      "title": "No junk food",
+      "hint": "One cheat allowed per month"
+    },
+    "no-alcohol": {
+      "title": "No alcohol",
+      "hint": "One drink allowed per month"
+    }
+  },
+  "challengeKinds": {
+    "daily": "Daily",
+    "scheduled": "Scheduled",
+    "monthly": "Monthly allowance",
+    "custom": "Custom"
+  },
+  "allowance": {
+    "badge": "{noun, select, drink {drink} other {cheat}}",
+    "perMonth": "{noun, select, drink {{count}/month drink} other {{count}/month cheat}}",
+    "use": "{noun, select, drink {Use monthly drink} other {Use monthly cheat}}",
+    "available": "{noun, select, drink {Drink available this month} other {Cheat available this month}}",
+    "used": "{noun, select, drink {Drink used this month — another one resets your counter} other {Cheat used this month — another one resets your counter}}",
+    "extra": "{noun, select, drink {Extra drink logged — your counter restarts at Day 1 tomorrow} other {Extra cheat logged — your counter restarts at Day 1 tomorrow}}",
+    "dialogTitle": "{noun, select, drink {Use another drink?} other {Use another cheat?}}",
+    "dialogDescription": "This is your 2nd exception this month. It counts as a miss and your counter will restart at Day 1 tomorrow.",
+    "stayClean": "Stay clean",
+    "logAnyway": "Log it anyway"
+  },
+  "weekdays": {
+    "short": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "letters": {
+      "mon": "M",
+      "tue": "T",
+      "wed": "W",
+      "thu": "T",
+      "fri": "F",
+      "sat": "S",
+      "sun": "S"
+    }
+  },
+  "onboarding": {
+    "aboutTitle": "About you",
+    "aboutSubtitle": "A few basics so teammates know who they're cheering for.",
+    "pickTitle": "Pick your challenges",
+    "pickSubtitle": "Five challenges everyone does together — set their days, then add more if you like."
+  },
+  "picker": {
+    "loading": "Loading your challenges…",
+    "requiredTitle": "Required",
+    "requiredDescription": "Everyone does these five. Set the days where asked.",
+    "optionalTitle": "Add more (optional)",
+    "optionalDescription": "Pick any extras — or none.",
+    "maxReached": "You can pick up to {max} challenges.",
+    "addRequired": "Add the required challenges",
+    "pickDaysFor": "Pick days for {title}",
+    "saveChanges": "Save changes",
+    "publish": "Publish",
+    "selected": "<num>{count}</num> selected",
+    "daysOfWeek": "Days of the week",
+    "pickDays": "{required, plural, one {Pick # day} other {Pick # days}} ({picked}/{required})",
+    "pickAtLeastOne": "Pick at least 1 day",
+    "requiredBadge": "Required",
+    "suggestedBadge": "✨ Suggested",
+    "followEveryDay": "Follow every day · {hint}",
+    "customRemove": "Custom · tap to remove",
+    "addCustom": "Add custom challenge",
+    "customPlaceholder": "e.g. Walk the dog",
+    "add": "Add",
+    "fixTitle": "Your challenges need an update",
+    "fixAdded": "Added required: {titles}.",
+    "fixHint": "Check the days on each card, then save.",
+    "saveFailed": "Could not save your challenges. Try again.",
+    "invalidDays": "Some challenges have the wrong number of days",
+    "invalidChallenge": "One of the challenges is not valid",
+    "missingRequired": "All 5 required challenges must be included",
+    "publishMissing": "Add all required challenges and fix their days first",
+    "publishFailed": "Could not publish. Try again.",
+    "suggestionsFailed": "Could not load suggestions"
+  },
+  "profile": {
+    "loading": "Loading your profile…",
+    "loadFailed": "Could not load your profile. Try again.",
+    "aboutFailed": "Could not save your details. Try again.",
+    "yourStreak": "Your streak",
+    "notPublished": "Not published yet",
+    "bonusBadges": "Bonus badges",
+    "myChallenges": "My challenges",
+    "editChallenges": "Edit challenges",
+    "missingRequired": "Some required challenges are missing.",
+    "wrongDays": "Some challenges have the wrong number of days.",
+    "fixLink": "Fix in Edit challenges",
+    "noChallenges": "No challenges yet — pick a few to get started.",
+    "plan": "Plan",
+    "plans": "Plans",
+    "signOut": "Sign out",
+    "settings": "Settings",
+    "language": "Language",
+    "languageHint": "Saved to your account, so every device shows the same language.",
+    "languageFailed": "Could not change the language. Try again.",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteDescription": "Your profile, check-ins, plans, badges and all journey photos are deleted for good. You leave your team.",
+    "deleting": "Deleting…",
+    "deleteConfirm": "Delete everything",
+    "deleteActiveSubscription": "Cancel your subscription first (Plans → Manage subscription), then delete your account.",
+    "deletePhotosUnavailable": "Your photos can't be removed right now, so nothing was deleted. Try again later.",
+    "deleteFailed": "Could not delete your account. Try again."
+  },
+  "today": {
+    "title": "Today",
+    "rule": "Miss a scheduled challenge by midnight and your counter restarts at Day 1",
+    "loadFailed": "Could not load today.",
+    "checkInFailed": "Could not save that check-in. Try again.",
+    "uncheckFailed": "Could not undo that check-in. Try again.",
+    "complete": "Challenge complete 🏆",
+    "bonusBadges": "Bonus badges",
+    "restDayTitle": "Rest day 🎉",
+    "restDayText": "Nothing scheduled today",
+    "myChallenges": "My challenges",
+    "joinTeam": "Join a team to see their progress",
+    "joinTeamHint": "Find challenge buddies in Discover",
+    "teamToday": "Team today",
+    "restDay": "Rest day",
+    "tapClean": "Tap when you stayed clean today",
+    "sheet": {
+      "description": "Add a note so teammates can join you — or just tick it off.",
+      "placeholder": "Where / what? e.g. Pilates at FitHub 18:00 — teammates can join",
+      "stayedClean": "Stayed clean today",
+      "checkOff": "Check off",
+      "checkOffNoNote": "Check off without note"
+    },
+    "uncheck": {
+      "title": "Undo check-in?",
+      "description": "“{title}” will be marked as not done.",
+      "descriptionWithNote": "“{title}” will be marked as not done and its note removed.",
+      "keep": "Keep it",
+      "undo": "Undo"
+    },
+    "counterOf": "of <b>{total}</b>"
+  },
+  "billing": {
+    "plans": {
+      "yearly": {
+        "name": "Yearly",
+        "detail": "Just {monthly} a month",
+        "badge": "Save 33%",
+        "period": "year"
+      },
+      "monthly": {
+        "name": "Monthly",
+        "detail": "Cancel anytime",
+        "period": "month"
+      }
+    },
+    "perPeriod": "/ {period}",
+    "choosePlan": "Choose a plan",
+    "openingCheckout": "Opening checkout…",
+    "continueWith": "Continue with {plan}",
+    "noChargeUntil": "{count, plural, one {No charge until your free trial ends in # day.} other {No charge until your free trial ends in # days.}}",
+    "billedToday": "Billed today.",
+    "secure": "Secure checkout by Dodo Payments. Cancel anytime.",
+    "status": {
+      "plan": "Plan",
+      "trial": "Free trial · {days}",
+      "trialing": "{plan} · trial, {days}",
+      "renews": "{plan} · renews {date}",
+      "active": "{plan} · active",
+      "cancelled": "{plan} cancelled · access until {date}",
+      "ended": "Subscription ended",
+      "trialEnded": "Free trial ended"
+    },
+    "manage": "Manage subscription",
+    "manageHint": "Change plan, update your card or cancel on Dodo Payments.",
+    "alreadySubscribed": "You already have an active plan.",
+    "notConfigured": "Payments are not set up yet. Try again later.",
+    "checkoutFailed": "Could not open checkout. Try again.",
+    "portalFailed": "Could not open subscription settings. Try again.",
+    "screen": {
+      "subtitle": "Full access to check-ins, your team and Discover.",
+      "paid": "Payment successful — welcome to the club!",
+      "active": "Your plan is active.",
+      "activating": "Activating your plan, this takes a few seconds…",
+      "yourPlan": "Your plan"
+    },
+    "wall": {
+      "title": "Subscribe to continue",
+      "text": "Your free week is over. Your streak, team, plans and check-ins are all saved — pick a plan to keep going."
+    },
+    "banner": {
+      "trial": "Free trial · {days}",
+      "seePlans": "See plans"
+    }
+  },
+  "bonus": {
+    "sectionLabel": "Bonus challenge",
+    "unlocked": "Bonus challenge unlocked!",
+    "dayBonus": "Day {day} bonus",
+    "complete": "Bonus complete — badge earned!",
+    "yourPhoto": "Your bonus photo",
+    "lastDay": "Last day — finish by midnight",
+    "untilTomorrow": "Open until tomorrow, midnight",
+    "until": "Open until {date}",
+    "morningChecked": "Today's morning is checked off. See you tomorrow at 5:00!",
+    "upAtFive": "I was up at 5:00 AM today",
+    "markDone": "Mark as done",
+    "placeholderStreak": "How did it go? (optional)",
+    "placeholderSingle": "Where / how did it go? (optional)",
+    "commentLabel": "Comment (optional)",
+    "selectedPhoto": "Selected photo",
+    "removePhoto": "Remove photo",
+    "addPhoto": "Add a photo (optional)",
+    "photoReadFailed": "Could not read that photo.",
+    "teaser": "Next surprise in {count, plural, one {<b>#</b> day} other {<b>#</b> days}}",
+    "mornings": "Mornings",
+    "morningsDone": "{done} of {required} mornings done",
+    "morningDone": "Morning {n} done",
+    "badges": "Bonus badges",
+    "alreadyDone": "Already checked off.",
+    "closed": "This bonus is closed.",
+    "photoTooLarge": "That photo is too large. Try another one.",
+    "saveFailed": "Could not save. Try again.",
+    "team": {
+      "heading": "🎁 Bonus challenge",
+      "notYet": "Not yet",
+      "done": "Done",
+      "missed": "Missed",
+      "locked": "Not unlocked yet",
+      "photoAlt": "{name}'s bonus photo"
+    }
+  },
+  "journey": {
+    "label": "{kind, select, start {Day 1} other {Day {day}}}",
+    "photoAlt": "{kind, select, start {Day 1 photo} other {Day {day} photo}}",
+    "yourPhotoAlt": "{kind, select, start {Your Day 1 photo} other {Your Day {day} photo}}",
+    "promptTitle": "{kind, select, start {Take a starting photo?} other {Take your finish photo?}}",
+    "promptHint": "{kind, select, start {Optional. Skipped it? Add it later from Profile → My journey until Day {lastDay}.} other {Optional. It sits next to your Day 1 photo, and only you decide who sees it.}}",
+    "promptLabel": "Before and after photo",
+    "takeUpload": "Take / upload photo",
+    "skip": "Skip",
+    "visibility": {
+      "pickerLabel": "Who can see this photo",
+      "private": {
+        "label": "🔒 Private – only me",
+        "badge": "🔒 Private",
+        "explanation": "Only you can see this photo. You can make it public later."
+      },
+      "public": {
+        "label": "🌍 Public – visible on my profile",
+        "badge": "🌍 Public",
+        "explanation": "Visible on your profile to other users (teammates and people who see your profile in Discover)."
+      }
+    },
+    "publicConfirm": "Everyone who views your profile will see this photo. Continue?",
+    "makePublicTitle": "Make this photo public?",
+    "section": {
+      "title": "My journey",
+      "subtitle": "Before & after photos. Private unless you make them public.",
+      "earlier": "Earlier attempts",
+      "attemptStarted": "Attempt started {date}",
+      "noPhoto": "No photo",
+      "couldAddUntil": "Could be added until Day {day}",
+      "opensOn": "Opens on Day {day}"
+    },
+    "slot": {
+      "addPhoto": "Add photo",
+      "makePrivate": "Make private",
+      "makePublic": "Make public",
+      "replace": "Replace",
+      "deleteLabel": "{kind, select, start {Delete Day 1 photo} other {Delete Day {day} photo}}",
+      "deleteTitle": "{kind, select, start {Delete your Day 1 photo?} other {Delete your Day {day} photo?}}",
+      "deleteDescription": "It is removed for good, including from storage."
+    },
+    "upload": {
+      "description": "Choose who can see it. You can change this any time.",
+      "uploading": "Uploading…",
+      "save": "Save photo"
+    },
+    "public": {
+      "stripLabel": "{name}'s journey photos",
+      "photoAlt": "{name}, {label}"
+    },
+    "share": {
+      "button": "Share my finish",
+      "text": "I finished all {days} days of the challenge! 🏆",
+      "noFiles": "Photos can't be shared from this browser. Text copied instead.",
+      "copied": "Copied to clipboard.",
+      "failed": "Could not share. Try again.",
+      "includeTitle": "Include your photos?",
+      "includeDescription": "Add your Day 1 and Day {days} photos to what you share?",
+      "includeDescriptionPrivate": "Add your Day 1 and Day {days} photos to what you share? This includes photos you keep private.",
+      "include": "Include photos",
+      "without": "Without photos"
+    },
+    "errors": {
+      "tooLarge": "That photo is larger than 5 MB. Try another one.",
+      "invalidImage": "Only JPEG, PNG or WEBP photos work.",
+      "windowClosed": "This photo can no longer be added for this attempt.",
+      "notConfigured": "Photo uploads are not available right now.",
+      "uploadFailed": "Could not upload. Try again.",
+      "loadFailed": "Could not load your photos.",
+      "saveFailed": "Could not save. Try again."
+    }
+  },
+  "team": {
+    "title": "Team",
+    "members": "{count} of {max} members",
+    "loadingLabel": "Loading team",
+    "loadFailed": "Could not load your team.",
+    "week": "This week together",
+    "plansComments": "Plans & comments",
+    "formerTeammate": "Former teammate",
+    "noTeam": {
+      "title": "You're not in a team yet",
+      "text": "Find people who share your challenges and team up.",
+      "cta": "Find teammates"
+    },
+    "leave": {
+      "button": "Leave team",
+      "title": "Leave this team?",
+      "description": "Your streak stays. You can find a new team in Discover anytime.",
+      "stay": "Stay",
+      "leaving": "Leaving…",
+      "failed": "Could not leave the team. Try again."
+    },
+    "header": {
+      "membersLabel": "Team members",
+      "seeJourney": "See {name}'s journey photos",
+      "today": "{done}/{total} today"
+    },
+    "grid": {
+      "caption": "Who did each shared challenge on each day this week",
+      "challenge": "Challenge",
+      "together": "Together: {days} · {accepted}/{total} in",
+      "pickTogether": "Tap to pick days together",
+      "monthlyLabel": "Every day · {count}/month allowance",
+      "voteNeeded": "Vote needed",
+      "cellLabel": "{title}, {day}: {members}",
+      "memberStatus": "{name} {status}",
+      "nobody": "nobody scheduled",
+      "cellDone": "{label}. {done} of {total} done",
+      "statusWords": {
+        "done": "done",
+        "pending": "not yet",
+        "missed": "missed",
+        "upcoming": "scheduled"
+      },
+      "legendDone": "Done",
+      "legendNotYet": "Not yet",
+      "legendShared": "Shared days"
+    },
+    "status": {
+      "done": "Done",
+      "pending": "Not yet",
+      "missed": "Missed",
+      "upcoming": "Scheduled"
+    },
+    "sheet": {
+      "description": "Plans, comments and shared days for your team.",
+      "empty": "Nothing shared yet — be the first."
+    },
+    "feedEmpty": "No plans yet. Tap a challenge on the board to share where you're training, what you're reading or where you're going.",
+    "comment": {
+      "checkedIn": "checked in",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "plan": {
+      "delete": "Delete plan",
+      "byAuthor": "by {author}",
+      "posting": "Posting…",
+      "post": "Post to team",
+      "reply": "Reply",
+      "replyPlaceholder": "Reply…",
+      "sendReply": "Send reply"
+    },
+    "planPrompts": {
+      "social": {
+        "question": "Where are you planning to go?",
+        "place": {
+          "label": "Place",
+          "placeholder": "Café, cinema, hike, dinner…"
+        },
+        "when": {
+          "label": "Day / time",
+          "placeholder": "Sat 19:00"
+        }
+      },
+      "workout": {
+        "question": "Where and what are you training?",
+        "place": {
+          "label": "Place",
+          "placeholder": "Gym, park, studio…"
+        },
+        "activity": {
+          "label": "Workout",
+          "placeholder": "Yoga, running, pilates…"
+        },
+        "when": {
+          "label": "Day / time",
+          "placeholder": "Mon 08:00"
+        }
+      },
+      "read": {
+        "question": "What are you reading?",
+        "book": {
+          "label": "Book title",
+          "placeholder": "The Midnight Library"
+        },
+        "author": {
+          "label": "Author (optional)",
+          "placeholder": "Matt Haig"
+        }
+      },
+      "default": {
+        "question": "Share a note with your team"
+      },
+      "note": {
+        "label": "Note",
+        "placeholder": "Anything teammates should know"
+      }
+    },
+    "sharedDays": {
+      "title": "Shared days",
+      "proposed": "<b>{name}</b> proposed <b>{days}</b>",
+      "proposedByMe": "<b>You</b> proposed <b>{days}</b>",
+      "in": "In: {names}",
+      "nobody": "nobody yet",
+      "declined": "Declined: {names}",
+      "accept": "Accept",
+      "decline": "Decline",
+      "following": "Your schedule follows these days.",
+      "suggestDifferent": "Suggest different days",
+      "togetherOn": "{title} together on…",
+      "pick": "Pick {required} ({picked}/{required})",
+      "sending": "Sending…",
+      "propose": "Propose to team"
+    },
+    "sharedEmpty": {
+      "title": "No shared challenges yet",
+      "text": "Here is what everyone is working on."
+    },
+    "memberJourney": "Day {day} · public journey photos",
+    "errors": {
+      "missingFields": "Fill in the required fields",
+      "invalidDays": "Pick the right number of days",
+      "notShared": "Not everyone on the team has this challenge",
+      "notYourChallenge": "You don't have this challenge",
+      "notTeammate": "This belongs to another team",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "discover": {
+    "title": "Discover",
+    "subtitle": "Find people who share your challenges",
+    "loadingLabel": "Loading people",
+    "loadFailed": "Could not load people. Try again.",
+    "resetFailed": "Could not reset skipped people.",
+    "skipFailed": "Could not save that skip.",
+    "teamFull": "That team just filled up.",
+    "unavailable": "That person is no longer available.",
+    "joinFailed": "Could not join. Try again.",
+    "empty": {
+      "title": "No more people right now",
+      "text": "Check back later, or take another look at people you skipped.",
+      "reset": "Show skipped again"
+    },
+    "card": {
+      "teamOf": "Team of {count}",
+      "solo": "Solo",
+      "overlap": "{challenges, plural, one {# challenge} other {# challenges}} · {days, plural, one {# day} other {# days}} match",
+      "interests": "Interests",
+      "challenges": "Challenges",
+      "shared": "Shared"
+    },
+    "deck": {
+      "swipeLabel": "{name}. Swipe right to join, left to skip.",
+      "joinStamp": "JOIN",
+      "skipStamp": "SKIP",
+      "skip": "Skip",
+      "join": "Join"
+    }
+  },
+  "ai": {
+    "fallbackReasons": {
+      "water": "An easy daily win that keeps your energy up.",
+      "workout": "Fits your active interests — four sessions a week.",
+      "read": "You love books — ten pages a day adds up fast.",
+      "no-junk": "Pairs well with cooking your own meals.",
+      "no-alcohol": "A clear head makes every other habit easier.",
+      "social": "One offline plan a week keeps you connected.",
+      "sleep": "Good sleep powers every other challenge — and your workouts.",
+      "doomscroll": "Less scrolling, more time for the things you enjoy.",
+      "meditate": "Fifteen minutes of body relaxation to unwind.",
+      "skill": "Thirty focused minutes on what you are curious about."
+    }
+  },
+  "bonuses": {
+    "digital-detox": {
+      "title": "24-hour digital detox",
+      "description": "No phone, TV or laptop for 24 hours. Essential calls are allowed."
+    },
+    "family-dinner": {
+      "title": "Dinner with family or relatives",
+      "description": "Plan a dinner and have it together."
+    },
+    "early-riser": {
+      "title": "Wake up at 5:00 AM for 7 days in a row",
+      "description": "Check off each morning you were up by 5:00 AM.",
+      "tip": "Go to bed by 22:00 so you still get 7 hours of sleep."
+    },
+    "deep-work": {
+      "title": "3 hours of deep work",
+      "description": "Work with full focus (no phone, no social media) on a task you need to get done."
+    },
+    "nature-day": {
+      "title": "Spend one full day in nature",
+      "description": "A whole day outdoors: a hike, the mountains, the sea, a forest or a big park."
+    }
+  }
+}

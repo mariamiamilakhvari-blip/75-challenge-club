@@ -10,6 +10,8 @@ export type CheckoutInput = {
   returnUrl: string;
   // overrides the product's trial; 0 = charge now
   trialDays: number;
+  // checkout page language (ISO 639-1, e.g. ka / en)
+  language: string;
 };
 
 export type DodoWebhookEvent = {
@@ -68,6 +70,7 @@ class DodoPaymentsClient {
       metadata: { userId: input.userId },
       return_url: input.returnUrl,
       subscription_data: { trial_period_days: input.trialDays },
+      customization: { force_language: input.language },
     });
     return session.checkout_url ?? null;
   }

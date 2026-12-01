@@ -1,8 +1,11 @@
 import { ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { MemberDot } from '@/features/team/components/member-dot';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
-import { WEEKDAY_LETTERS, WEEKDAYS } from '@/shared/const/challenge.const';
+import { MONTHLY_EXCEPTIONS_ALLOWED } from '@/shared/const/challenge.const';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { cn } from '@/shared/lib/utils';
 
 type TeamGridProps = {
@@ -13,31 +16,34 @@ type TeamGridProps = {
   onOpenCell: (key: string, dayIndex: number) => void;
 };
 
-const STATUS_WORDS = { done: 'done', pending: 'not yet', missed: 'missed', upcoming: 'scheduled' } as const;
-
-function rowSubtitle(row: TeamGridRow, total: number): string | null {
-  if (row.proposal) {
-    const days = row.proposal.days.map((d) => WEEKDAYS[d]).join(', ');
-    return `Together: ${days} · ${row.proposal.acceptedIds.length}/${total} in`;
-  }
-  if (row.requiredDays) return 'Tap to pick days together';
-  return row.label;
-}
-
 export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCell }: TeamGridProps) => {
+  const t = useTranslations();
+  const text = useChallengeText();
+  const weekdays = useWeekdays();
   const memberById = new Map(members.map((m) => [m.id, m]));
+
+  const rowSubtitle = (row: TeamGridRow): string | null => {
+    if (row.proposal) {
+      const days = row.proposal.days.map((d) => weekdays.short[d]).join(t('common.listSeparator'));
+      return t('team.grid.together', { days, accepted: row.proposal.acceptedIds.length, total: members.length });
+    }
+    if (row.requiredDays) return t('team.grid.pickTogether');
+    if (row.kind === 'daily') return t('common.everyDay');
+    if (row.kind === 'monthly') return t('team.grid.monthlyLabel', { count: MONTHLY_EXCEPTIONS_ALLOWED });
+    return null;
+  };
 
   return (
     <div className="overflow-x-auto rounded-2xl border bg-card">
       <table className="w-full border-collapse text-sm">
-        <caption className="sr-only">Who did each shared challenge on each day this week</caption>
+        <caption className="sr-only">{t('team.grid.caption')}</caption>
         <thead>
           <tr>
             <th scope="col" className="px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
-              Challenge
+              {t('team.grid.challenge')}
             </th>
-            {WEEKDAY_LETTERS.map((letter, d) => (
-              <th key={d} scope="col" abbr={WEEKDAYS[d]} className="w-10 px-0.5 py-2 text-center text-xs font-bold">
+            {weekdays.letters.map((letter, d) => (
+              <th key={d} scope="col" abbr={weekdays.short[d]} className="w-10 px-0.5 py-2 text-center text-xs font-bold">
                 <span
                   className={cn(
                     'inline-flex size-6 items-center justify-center rounded-full',
@@ -52,7 +58,8 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
         </thead>
         <tbody>
           {rows.map((row) => {
-            const subtitle = rowSubtitle(row, members.length);
+            const subtitle = rowSubtitle(row);
+            const title = text.title(row.key, row.title);
             const needsVote = row.proposal !== null && row.proposal.myResponse === null;
             return (
               <tr key={row.key} className="border-t">
@@ -64,8 +71,8 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                   >
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5">
-                        <span className="truncate font-semibold">{row.title}</span>
-                        {needsVote && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label="Vote needed" />}
+                        <span className="truncate font-semibold">{title}</span>
+                        {needsVote && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label={t('team.grid.voteNeeded')} />}
                       </span>
                       {subtitle && <span className="block truncate text-xs font-normal text-muted-foreground">{subtitle}</span>}
                     </span>
@@ -75,9 +82,13 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                 {row.cells.map((cell, d) => {
                   const shared = row.proposal?.days.includes(d) ?? false;
                   const done = cell.members.filter((m) => m.status === 'done').length;
-                  const label = `${row.title}, ${WEEKDAYS[d]}: ${cell.members
-                    .map((m) => `${memberById.get(m.userId)?.name ?? 'Someone'} ${STATUS_WORDS[m.status]}`)
-                    .join(', ') || 'nobody scheduled'}`;
+                  const who = cell.members
+                    .map((m) => t('team.grid.memberStatus', {
+                      name: memberById.get(m.userId)?.name ?? t('common.someone'),
+                      status: t(`team.grid.statusWords.${m.status}`),
+                    }))
+                    .join(t('common.listSeparator'));
+                  const label = t('team.grid.cellLabel', { title, day: weekdays.short[d], members: who || t('team.grid.nobody') });
                   return (
                     <td
                       key={cell.date}
@@ -88,7 +99,7 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                       ) : (
                         <button
                           type="button"
-                          aria-label={`${label}. ${done} of ${cell.members.length} done`}
+                          aria-label={t('team.grid.cellDone', { label, done, total: cell.members.length })}
                           onClick={() => onOpenCell(row.key, d)}
                           className="mx-auto grid grid-cols-2 gap-0.5 rounded-lg p-0.5 transition-transform active:scale-90"
                         >
@@ -106,9 +117,12 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
         </tbody>
       </table>
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t px-3 py-2 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-success" aria-hidden />Done</span>
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded-full border border-muted-foreground/50" aria-hidden />Not yet</span>
-        <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-primary/10" aria-hidden />Shared days</span>
+        <span className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-success" aria-hidden />{t('team.grid.legendDone')}</span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-3 rounded-full border border-muted-foreground/50" aria-hidden />
+          {t('team.grid.legendNotYet')}
+        </span>
+        <span className="flex items-center gap-1.5"><span className="size-3 rounded bg-primary/10" aria-hidden />{t('team.grid.legendShared')}</span>
       </p>
     </div>
   );

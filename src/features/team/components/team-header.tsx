@@ -1,5 +1,6 @@
 'use client';
 import { Camera } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { MemberJourneySheet } from '@/features/team/components/member-journey-sheet';
@@ -20,11 +21,12 @@ export const initials = (name: string) =>
     .join('');
 
 export const TeamHeader = ({ members }: TeamHeaderProps) => {
+  const t = useTranslations();
   const [viewing, setViewing] = useState<TeamMember | null>(null);
 
   return (
     <>
-      <ul className="flex gap-4 overflow-x-auto pb-2 animate-rise animate-rise-1" aria-label="Team members">
+      <ul className="flex gap-4 overflow-x-auto pb-2 animate-rise animate-rise-1" aria-label={t('team.header.membersLabel')}>
         {members.map((m) => {
           const avatar = (
             <Avatar size="lg" className={cn('size-14 ring-2 ring-offset-2 ring-offset-background', m.isMe ? 'ring-primary' : 'ring-border')}>
@@ -36,7 +38,7 @@ export const TeamHeader = ({ members }: TeamHeaderProps) => {
               {!m.isMe && m.journey.length > 0 ? (
                 <button
                   type="button"
-                  aria-label={`See ${m.name}'s journey photos`}
+                  aria-label={t('team.header.seeJourney', { name: m.name })}
                   onClick={() => setViewing(m)}
                   className="relative rounded-full transition-transform active:scale-90"
                 >
@@ -48,16 +50,16 @@ export const TeamHeader = ({ members }: TeamHeaderProps) => {
               ) : (
                 avatar
               )}
-              <span className="w-full truncate text-xs font-semibold">{m.isMe ? 'You' : m.name.split(' ')[0]}</span>
+              <span className="w-full truncate text-xs font-semibold">{m.isMe ? t('common.you') : m.name.split(' ')[0]}</span>
               <span
                 className={cn(
                   'font-mono text-xs font-semibold',
                   m.todayTotal > 0 && m.todayDone === m.todayTotal ? 'text-success' : 'text-foreground'
                 )}
               >
-                {m.todayDone}/{m.todayTotal} today
+                {t('team.header.today', { done: m.todayDone, total: m.todayTotal })}
               </span>
-              <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">Day {m.day}</span>
+              <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">{t('common.dayN', { day: m.day })}</span>
             </li>
           );
         })}

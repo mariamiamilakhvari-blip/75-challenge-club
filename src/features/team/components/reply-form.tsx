@@ -1,6 +1,7 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
 import { PlanReplySchema, PlanReplyType } from '@/features/team/validations/plan.validation';
@@ -8,6 +9,7 @@ import { Button } from '@/shared/components/ui/button';
 import { Form, FormControl, FormField, FormItem } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
 import { MAX_REPLY_LENGTH } from '@/shared/const/plan.const';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 type ReplyFormProps = {
   busy: boolean;
@@ -15,7 +17,9 @@ type ReplyFormProps = {
 };
 
 export const ReplyForm = ({ busy, onReply }: ReplyFormProps) => {
-  const form = useForm<PlanReplyType>({ resolver: zodResolver(PlanReplySchema), defaultValues: { text: '' } });
+  const t = useTranslations('team.plan');
+  const zodErrors = useZodErrors();
+  const form = useForm<PlanReplyType>({ resolver: zodResolver(PlanReplySchema, zodErrors), defaultValues: { text: '' } });
 
   const submit = async (values: PlanReplyType) => {
     if (await onReply(values)) form.reset({ text: '' });
@@ -30,12 +34,12 @@ export const ReplyForm = ({ busy, onReply }: ReplyFormProps) => {
           render={({ field }) => (
             <FormItem className="flex-1">
               <FormControl>
-                <Input aria-label="Reply" placeholder="Reply…" maxLength={MAX_REPLY_LENGTH} className="h-10 rounded-full px-4" {...field} />
+                <Input aria-label={t('reply')} placeholder={t('replyPlaceholder')} maxLength={MAX_REPLY_LENGTH} className="h-10 rounded-full px-4" {...field} />
               </FormControl>
             </FormItem>
           )}
         />
-        <Button type="submit" size="icon" disabled={busy} aria-label="Send reply" className="size-10 shrink-0 rounded-full active:scale-95">
+        <Button type="submit" size="icon" disabled={busy} aria-label={t('sendReply')} className="size-10 shrink-0 rounded-full active:scale-95">
           <Send aria-hidden />
         </Button>
       </form>

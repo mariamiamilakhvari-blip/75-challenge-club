@@ -7,7 +7,7 @@ See what the team does together this week, plan together, and agree on shared da
 - Each member: avatar (initials), name ("You" for the viewer), **today's progress** ("3/5 today", own timezone, monthly allowance counts as done) and **Day N**.
 
 ## Board (this week, Mon–Sun of the viewer's week)
-- Rows = challenges ALL members share. Row title uses the preset title. Every row has 7 day cells (daily/monthly rows too; their label "Every day" / "Every day · 1/month allowance" sits under the title).
+- Rows = challenges ALL members share. Row title uses the preset title in the viewer's language (custom: as written). Every row has 7 day cells (daily/monthly rows too; the client shows "Every day" / "Every day · 1/month allowance" under the title).
 - Cell = one mini avatar per member scheduled that weekday: **filled = done**, outlined = not yet (faded for days still ahead). "–" when nobody is scheduled.
 - Tap a cell → sheet listing each scheduled member: Done / Not yet / Missed / Scheduled + their check-in comment (monthly exception comments are hidden).
 - Tap a row title → challenge sheet (plans, comments, shared days). A coral dot marks rows with a proposal the viewer hasn't answered.
@@ -23,7 +23,7 @@ See what the team does together this week, plan together, and agree on shared da
 | Read 10 pages | What are you reading? | book title*, author, note | no |
 | Any other | Share a note with your team | note* | no |
 
-- Config: `PLAN_PROMPTS` in `src/shared/const/plan.const.ts`; server keeps only the prompt's fields (`normalizePlanDetails`).
+- Config: `PLAN_PROMPTS` in `src/shared/const/plan.const.ts` (fields only); questions, labels and placeholders in `messages/*.json` → `team.planPrompts`. Server keeps only the prompt's fields (`normalizePlanDetails`).
 - Teammates reply (≤140 chars) and tap "I'm in" on joinable plans; authors can delete their plan.
 - "Plans & comments" section: plans from the last 7 days + check-in comments from the last 2 days, grouped by challenge in board order. Group title opens the challenge sheet.
 

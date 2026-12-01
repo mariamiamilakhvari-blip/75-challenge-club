@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
@@ -10,6 +11,8 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/shared/co
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { Textarea } from '@/shared/components/ui/textarea';
 import { MAX_COMMENT_LENGTH } from '@/shared/const/challenge.const';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 type CheckInSheetProps = {
   item: TodayItem | null;
@@ -18,8 +21,11 @@ type CheckInSheetProps = {
 };
 
 export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => {
+  const t = useTranslations('today.sheet');
+  const text = useChallengeText();
+  const zodErrors = useZodErrors();
   const form = useForm<CheckInCommentType>({
-    resolver: zodResolver(CheckInCommentSchema),
+    resolver: zodResolver(CheckInCommentSchema, zodErrors),
     defaultValues: { comment: '' },
   });
   const comment = useWatch({ control: form.control, name: 'comment' });
@@ -44,8 +50,8 @@ export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => 
     <Sheet open={item !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl pb-8">
         <SheetHeader>
-          <SheetTitle className="text-xl font-extrabold">{item?.title}</SheetTitle>
-          <SheetDescription>Add a note so teammates can join you — or just tick it off.</SheetDescription>
+          <SheetTitle className="text-xl font-extrabold">{item ? text.title(item.key, item.title) : ''}</SheetTitle>
+          <SheetDescription>{t('description')}</SheetDescription>
         </SheetHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(submit)} className="space-y-4 px-4">
@@ -58,7 +64,7 @@ export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => 
                     <Textarea
                       rows={3}
                       maxLength={MAX_COMMENT_LENGTH}
-                      placeholder="Where / what? e.g. Pilates at FitHub 18:00 — teammates can join"
+                      placeholder={t('placeholder')}
                       className="rounded-2xl"
                       {...field}
                     />
@@ -73,10 +79,10 @@ export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => 
               )}
             />
             <Button type="submit" size="lg" className="w-full rounded-full font-bold">
-              {item?.kind === 'monthly' ? 'Stayed clean today' : 'Check off'}
+              {item?.kind === 'monthly' ? t('stayedClean') : t('checkOff')}
             </Button>
             <Button type="button" variant="ghost" size="lg" className="w-full rounded-full" onClick={submitWithoutNote}>
-              Check off without note
+              {t('checkOffNoNote')}
             </Button>
           </form>
         </Form>

@@ -7,6 +7,8 @@ import { profileRepository } from '@/features/profile/repository/profile.reposit
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { BONUS_PHOTO_MAX_BYTES } from '@/shared/const/bonus-limits.const';
 import { BONUS_CHALLENGES, BonusDefinition } from '@/shared/const/bonus.const';
+import { Locale } from '@/shared/const/locale.const';
+import { i18n } from '@/shared/lib/i18n';
 import { ServiceResult } from '@/shared/types/common';
 import { subscriptionGuard } from '@/shared/utils/access';
 import {
@@ -31,19 +33,25 @@ export const photoUrl = (photoId: { toString(): string } | null | undefined): st
 const toProgress = (doc: BonusCompletionDocument | undefined | null): BonusProgress | null =>
   doc ? { completedAt: doc.completedAt ?? null, dates: [...doc.dates] } : null;
 
+// bonus texts are translated here, never shipped to the browser ahead of time
+const textOf = (bonus: BonusDefinition, locale: Locale) =>
+  i18n.bonusText(locale, bonus.key) ?? { title: bonus.key, description: '', tip: null };
+
 export function toUnlockedBonus(
   bonus: BonusDefinition,
   streakStart: string,
   today: string,
-  doc: BonusCompletionDocument | null | undefined
+  doc: BonusCompletionDocument | null | undefined,
+  locale: Locale
 ): UnlockedBonus {
   const dates = new Set(doc?.dates ?? []);
+  const text = textOf(bonus, locale);
   return {
     key: bonus.key,
     emoji: bonus.emoji,
-    title: bonus.title,
-    description: bonus.description,
-    tip: bonus.tip ?? null,
+    title: text.title,
+    description: text.description,
+    tip: text.tip,
     kind: bonus.kind,
     state: bonusState(bonus, streakStart, today, toProgress(doc)),
     unlockDay: bonus.day,
@@ -58,13 +66,17 @@ export function toUnlockedBonus(
 }
 
 /** One badge per bonus ever completed (any attempt), in list order. Never includes unreached bonuses. */
-export function badgesFrom(docs: BonusCompletionDocument[]): BonusBadge[] {
+export function badgesFrom(docs: BonusCompletionDocument[], locale: Locale): BonusBadge[] {
   const done = new Set(docs.filter((doc) => doc.completedAt).map((doc) => doc.bonusKey));
-  return BONUS_CHALLENGES.filter((bonus) => done.has(bonus.key)).map(({ key, emoji, title }) => ({ key, emoji, title }));
+  return BONUS_CHALLENGES.filter((bonus) => done.has(bonus.key)).map((bonus) => ({
+    key: bonus.key,
+    emoji: bonus.emoji,
+    title: textOf(bonus, locale).title,
+  }));
 }
 
 /** Today's bonus data. Only unlocked bonuses of the current attempt are included. */
-export async function buildTodayBonus(user: UserDocument, today: string): Promise<TodayBonus> {
+export async function buildTodayBonus(user: UserDocument, today: string, locale: Locale): Promise<TodayBonus> {
   const streakStart = user.streakStart ?? '';
   const docs = await bonusRepository.findByUser(user._id.toString());
   const current = new Map(docs.filter((doc) => doc.attemptStart === streakStart).map((doc) => [doc.bonusKey, doc]));
@@ -73,14 +85,14 @@ export async function buildTodayBonus(user: UserDocument, today: string): Promis
     attemptId: streakStart,
     open: unlockedBonuses(streakStart, today)
       .filter((bonus) => isOpen(bonus, streakStart, today))
-      .map((bonus) => toUnlockedBonus(bonus, streakStart, today, current.get(bonus.key))),
+      .map((bonus) => toUnlockedBonus(bonus, streakStart, today, current.get(bonus.key), locale)),
     nextInDays: daysUntilNextBonus(streakStart, today),
-    badges: badgesFrom(docs),
+    badges: badgesFrom(docs, locale),
   };
 }
 
-export async function getBadgesService(userId: string): Promise<ServiceResult<BonusBadge[]>> {
-  return { data: badgesFrom(await bonusRepository.findByUser(userId)), status: 200 };
+export async function getBadgesService(userId: string, locale: Locale): Promise<ServiceResult<BonusBadge[]>> {
+  return { data: badgesFrom(await bonusRepository.findByUser(userId), locale), status: 200 };
 }
 
 async function savePhoto(userId: string, dataUrl: string | undefined): Promise<string | null | 'TOO_LARGE'> {
@@ -96,6 +108,7 @@ export async function checkInBonusService(
   userId: string,
   key: string,
   input: BonusCheckInType,
+  locale: Locale,
   now: Date = new Date()
 ): Promise<ServiceResult<UnlockedBonus>> {
   const found = await profileRepository.findById(userId);
@@ -130,7 +143,7 @@ export async function checkInBonusService(
   await bonusRepository.upsert(userId, streakStart, key, update);
 
   const saved = { ...doc, ...update, photoId: photoId ?? doc?.photoId ?? null } as BonusCompletionDocument;
-  return { data: toUnlockedBonus(bonus, streakStart, today, saved), status: 200 };
+  return { data: toUnlockedBonus(bonus, streakStart, today, saved, locale), status: 200 };
 }
 
 type TeamMemberInput = { user: UserDocument; today: string };
@@ -139,7 +152,7 @@ type TeamMemberInput = { user: UserDocument; today: string };
  * Bonuses currently open for the viewer, with each teammate's status.
  * Teammates who haven't reached a bonus in their own attempt show as locked, with no details.
  */
-export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMemberInput[]): Promise<TeamBonus[]> {
+export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMemberInput[], locale: Locale): Promise<TeamBonus[]> {
   const viewerStart = viewer.user.streakStart ?? '';
   const open = BONUS_CHALLENGES.filter((bonus) => isOpen(bonus, viewerStart, viewer.today));
   if (open.length === 0) return [];
@@ -148,7 +161,7 @@ export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMem
   return open.map((bonus) => ({
     key: bonus.key,
     emoji: bonus.emoji,
-    title: bonus.title,
+    title: textOf(bonus, locale).title,
     kind: bonus.kind,
     requiredCount: bonus.requiredCount,
     members: members.map(({ user, today }) => {

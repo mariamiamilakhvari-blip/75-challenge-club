@@ -1,18 +1,21 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { DiscoverCard } from '@/features/team/types/team.types';
 import { ONBOARDING_ROUTE } from '@/shared/const/routes.const';
 import { http } from '@/shared/lib/http';
 
+// API error code → message key (discover.*)
 const JOIN_ERRORS: Record<string, string> = {
-  TEAM_FULL: 'That team just filled up.',
-  NOT_FOUND: 'That person is no longer available.',
+  TEAM_FULL: 'teamFull',
+  NOT_FOUND: 'unavailable',
 };
 
 export const useSwipeActions = (advance: () => void) => {
   const router = useRouter();
+  const t = useTranslations('discover');
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -22,7 +25,7 @@ export const useSwipeActions = (advance: () => void) => {
     try {
       await http.post('/discover/skip', { userId: card.id });
     } catch {
-      setMessage('Could not save that skip.');
+      setMessage(t('skipFailed'));
     }
   };
 
@@ -38,7 +41,7 @@ export const useSwipeActions = (advance: () => void) => {
         router.replace(ONBOARDING_ROUTE);
         return;
       }
-      setMessage(JOIN_ERRORS[code] ?? 'Could not join. Try again.');
+      setMessage(t(JOIN_ERRORS[code] ?? 'joinFailed'));
       advance();
       setPending(false);
     }
