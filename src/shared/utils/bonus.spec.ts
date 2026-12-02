@@ -3,14 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { BONUS_CHALLENGES } from '@/shared/const/bonus.const';
 import {
   bonusState,
+  bonusWithJournalField,
   daysUntilNextBonus,
   getBonus,
   isOpen,
   isUnlocked,
   lastOpenDate,
+  totalMinutes,
   unlockDate,
   unlockedBonuses,
   windowDates,
+  withMinutes,
 } from '@/shared/utils/bonus';
 
 const START = '2026-11-01'; // Day 1
@@ -25,7 +28,7 @@ describe('bonus list', () => {
       ['digital-detox', 15],
       ['family-dinner', 30],
       ['early-riser', 45],
-      ['deep-work', 60],
+      ['neuro-board', 60],
       ['nature-day', 75],
     ]);
   });
@@ -98,5 +101,27 @@ describe('daysUntilNextBonus', () => {
     expect(daysUntilNextBonus(START, dayDate(15))).toBe(15);
     expect(daysUntilNextBonus(START, '2027-01-14')).toBeNull(); // day 75
     expect(daysUntilNextBonus('', dayDate(3))).toBeNull();
+  });
+});
+
+describe('bonus journal and minutes', () => {
+  it('knows which bonus holds the letter and the goal', () => {
+    expect(bonusWithJournalField('letter')?.key).toBe('digital-detox');
+    expect(bonusWithJournalField('goal')?.key).toBe('nature-day');
+    expect(getBonus('nature-day')?.showsLetter).toBe(true);
+  });
+
+  it('logs minutes for the 5 AM and neuro board bonuses only', () => {
+    expect(BONUS_CHALLENGES.filter((b) => b.logsMinutes).map((b) => b.key)).toEqual(['early-riser', 'neuro-board']);
+    expect(BONUS_CHALLENGES.filter((b) => b.teamPlan).map((b) => b.key)).toEqual(['neuro-board']);
+    expect(BONUS_CHALLENGES.filter((b) => b.hasSafety).map((b) => b.key)).toEqual(['neuro-board']);
+  });
+
+  it('replaces a day and keeps entries sorted', () => {
+    const entries = withMinutes([{ date: '2026-12-02', minutes: 4 }], '2026-12-01', 3);
+    expect(entries).toEqual([{ date: '2026-12-01', minutes: 3 }, { date: '2026-12-02', minutes: 4 }]);
+    expect(withMinutes(entries, '2026-12-02', 6)).toEqual([{ date: '2026-12-01', minutes: 3 }, { date: '2026-12-02', minutes: 6 }]);
+    expect(totalMinutes(withMinutes(entries, '2026-12-02', 6))).toBe(9);
+    expect(totalMinutes([])).toBe(0);
   });
 });

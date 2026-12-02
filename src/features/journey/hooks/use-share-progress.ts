@@ -12,15 +12,15 @@ async function toFile(photo: JourneyPhoto, name: string): Promise<File> {
   return new File([blob], name, { type: blob.type || 'image/jpeg' });
 }
 
-/** Shares the Day 75 card through the phone's share sheet; photos only when the user said so. */
+/** Shares the Day 75 card through the phone's share sheet; photos and journal only when the user said so. */
 export const useShareProgress = () => {
   const t = useTranslations('journey.share');
   const [message, setMessage] = useState<string | null>(null);
 
-  const share = async (photos: JourneyPhoto[]) => {
+  const share = async (photos: JourneyPhoto[], journalText = '') => {
     setMessage(null);
     const url = window.location.origin;
-    const shareText = t('text', { days: CHALLENGE_LENGTH_DAYS });
+    const shareText = [t('text', { days: CHALLENGE_LENGTH_DAYS }), journalText].filter(Boolean).join('\n\n');
     try {
       const files = await Promise.all(photos.map((photo) => toFile(photo, `${photo.kind === 'start' ? 'day-1' : `day-${CHALLENGE_LENGTH_DAYS}`}.jpg`)));
       const data: ShareData = files.length > 0 ? { text: shareText, url, files } : { text: shareText, url };

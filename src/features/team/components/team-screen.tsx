@@ -2,6 +2,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { TeamBadges } from '@/features/bonus/components/team-badges';
 import { TeamBonusSection } from '@/features/bonus/components/team-bonus-section';
 import { BoardViewToggle } from '@/features/team/components/board-view-toggle';
 import { CellSheet } from '@/features/team/components/cell-sheet';
@@ -66,7 +67,10 @@ export const TeamScreen = () => {
       <PageHeader title={t('team.title')} subtitle={t('team.members', { count: board.members.length, max: MAX_TEAM_SIZE })} />
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} onSelect={setViewingMember} />
-        {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}
+        {board.teamBadges.length > 0 && <TeamBadges badges={board.teamBadges} />}
+        {board.bonuses.length > 0 && (
+          <TeamBonusSection bonuses={board.bonuses} members={board.members} planBusy={plans.pending === 'create'} onCreatePlan={plans.createPlan} />
+        )}
         <section aria-label={t('team.week')} className="flex flex-col gap-4 animate-rise animate-rise-2">
           {board.grid.length > 0 ? (
             <>

@@ -1,10 +1,10 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@/features/bonus/service/bonus.service', () => ({ getBonusPhotoService: vi.fn() }));
+vi.mock('@/features/bonus/service/bonus-photo.service', () => ({ getBonusPhotoService: vi.fn() }));
 vi.mock('@/shared/lib/session', () => ({ sessionReader: { currentUserId: vi.fn() } }));
 
-import { getBonusPhotoService } from '@/features/bonus/service/bonus.service';
+import { getBonusPhotoService } from '@/features/bonus/service/bonus-photo.service';
 import { sessionReader } from '@/shared/lib/session';
 
 import { GET } from './route';

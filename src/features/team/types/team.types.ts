@@ -1,4 +1,4 @@
-import { TeamBonus } from '@/features/bonus/types/bonus.types';
+import { BonusBadge, TeamBonus } from '@/features/bonus/types/bonus.types';
 import { PublicJourneyPhoto } from '@/features/journey/types/journey.types';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
@@ -117,6 +117,8 @@ export type TeamBoard = {
   plans: TeamPlan[];
   // bonuses open for the viewer only; teammates who haven't reached one show as locked
   bonuses: TeamBonus[];
+  // bonuses every member completed: shared team badges
+  teamBadges: BonusBadge[];
 };
 
 export type BoardView = 'today' | 'week';

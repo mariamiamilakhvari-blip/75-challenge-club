@@ -458,7 +458,31 @@
       "missed": "Missed",
       "locked": "Not unlocked yet",
       "photoAlt": "{name}'s bonus photo"
-    }
+    },
+    "enjoyLabel": "Make it enjoyable",
+    "growLabel": "Grow",
+    "safetyLabel": "Safety first",
+    "reflectionLabel": "Reflection",
+    "reflectionPlaceholder": "Your answer (optional)",
+    "privateHint": "Private – only you see this.",
+    "letterLabel": "Letter to me on Day 75",
+    "letterPlaceholder": "A short version of your letter (optional)",
+    "goalLabel": "My goal for the next 75 days",
+    "goalPlaceholder": "What do you want next? (optional)",
+    "dayFifteenLetter": "Your Day 15 letter",
+    "saveJournal": "Save",
+    "journalSaved": "Saved.",
+    "minutesLabel": "Minutes today",
+    "minutesUnit": "min",
+    "logMinutes": "Log",
+    "minutesTotal": "Total: {total} min",
+    "minutesTotalFinal": "{total} minutes in 7 mornings",
+    "minutesDay": "{date}: {minutes} min",
+    "notCompleted": "Finish the bonus first.",
+    "teamSession": "Plan a team session",
+    "teamBadges": "Team badges",
+    "teamBadgeHint": "Everyone on the team completed it",
+    "tipLabel": "Tip"
   },
   "journey": {
     "label": "{kind, select, start {Day 1} other {Day {day}}}",
@@ -517,11 +541,12 @@
       "noFiles": "Photos can't be shared from this browser. Text copied instead.",
       "copied": "Copied to clipboard.",
       "failed": "Could not share. Try again.",
-      "includeTitle": "Include your photos?",
-      "includeDescription": "Add your Day 1 and Day {days} photos to what you share?",
-      "includeDescriptionPrivate": "Add your Day 1 and Day {days} photos to what you share? This includes photos you keep private.",
-      "include": "Include photos",
-      "without": "Without photos"
+      "optionsTitle": "What do you want to share?",
+      "optionsDescription": "Photos and journal stay private unless you add them.",
+      "includePhotos": "My Day 1 and Day {days} photos",
+      "includePhotosPrivate": "Includes photos you keep private.",
+      "includeJournal": "My journal",
+      "shareNow": "Share"
     },
     "errors": {
       "tooLarge": "That photo is larger than 5 MB. Try another one.",
@@ -531,6 +556,17 @@
       "uploadFailed": "Could not upload. Try again.",
       "loadFailed": "Could not load your photos.",
       "saveFailed": "Could not save. Try again."
+    },
+    "diary": {
+      "title": "My journal",
+      "private": "Private – only you see this unless you choose to share it.",
+      "letter": "Letter to me on Day 75",
+      "goal": "My goal for the next 75 days",
+      "empty": "Nothing written yet.",
+      "shareHeading": "📝 My journal",
+      "shareLetter": "Letter to me on Day 75: {text}",
+      "shareGoal": "My goal for the next 75 days: {text}",
+      "shareReflection": "{question} {answer}"
     }
   },
   "team": {
@@ -648,6 +684,17 @@
       "note": {
         "label": "Note",
         "placeholder": "Anything teammates should know"
+      },
+      "teamSession": {
+        "question": "When and where is the team session?",
+        "place": {
+          "label": "Place",
+          "placeholder": "Park, studio, someone’s home…"
+        },
+        "when": {
+          "label": "Day / time",
+          "placeholder": "Sat 10:00"
+        }
       }
     },
     "sharedDays": {
@@ -748,24 +795,40 @@
   "bonuses": {
     "digital-detox": {
       "title": "24-hour digital detox",
-      "description": "No phone, TV or laptop for 24 hours. Essential calls are allowed."
+      "description": "No phone, TV or laptop for 24 hours (essential calls allowed).",
+      "enjoy": "Spend the time on something you never have time for – a book, a walk, drawing, music.",
+      "grow": "At the end of the day, write a letter on paper to “me on Day 75”. Type a short version of it here – only you will see it.",
+      "question": "What would you have missed if you had been on your screen?"
     },
     "family-dinner": {
-      "title": "Dinner with family or relatives",
-      "description": "Plan a dinner and have it together."
+      "title": "Dinner with family",
+      "description": "Plan and have a dinner with your family or relatives.",
+      "enjoy": "Cook a family recipe together – the one your grandmother or mother makes.",
+      "grow": "Do a “gratitude round” – everyone says one thing they’re grateful for – or ask an older relative to tell a story from their youth.",
+      "question": "What did you learn about your family that you didn’t know before?"
     },
     "early-riser": {
-      "title": "Wake up at 5:00 AM for 7 days in a row",
-      "description": "Check off each morning you were up by 5:00 AM.",
-      "tip": "Go to bed by 22:00 so you still get 7 hours of sleep."
+      "title": "Wake up at 5 AM for 7 days",
+      "description": "Wake up at 5:00 AM for 7 days in a row.",
+      "tip": "Go to bed by 22:00 so you still get 7 hours of sleep.",
+      "enjoy": "A morning ritual – tea or coffee at sunrise and 10 quiet minutes.",
+      "grow": "Use the first hour for one goal – reading, learning, a personal project. Log your minutes each morning.",
+      "question": "What would you do if you had this extra hour every day?"
     },
-    "deep-work": {
-      "title": "3 hours of deep work",
-      "description": "Work with full focus (no phone, no social media) on a task you need to get done."
+    "neuro-board": {
+      "title": "Neuro board session",
+      "description": "Use a neuro board (nail / sadhu board) – stand on it for a few minutes.",
+      "enjoy": "Pair it with calm music or breathing: inhale for 4 seconds, exhale for 6.",
+      "grow": "Increase the time a little each day and log your minutes. Want company? Plan a team session on the team board.",
+      "question": "How did you feel at the start, and how at the end?",
+      "safety": "If you have any health condition (e.g. circulation, diabetes, pregnancy), check with a doctor first. Stop if you feel pain or dizziness."
     },
     "nature-day": {
-      "title": "Spend one full day in nature",
-      "description": "A whole day outdoors: a hike, the mountains, the sea, a forest or a big park."
+      "title": "A day in nature",
+      "description": "Spend one full day in nature.",
+      "enjoy": "A picnic with your team or family, or a place you’ve never been.",
+      "grow": "Re-read your Day 15 letter to yourself and write your goal for the next 75 days.",
+      "question": "What is the biggest change you’ve noticed in yourself?"
     }
   }
 }

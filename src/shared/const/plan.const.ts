@@ -6,7 +6,7 @@ export type PlanField = {
 };
 
 // texts: messages/*.json → team.planPrompts.<id> (the note field: team.planPrompts.note)
-export type PlanPromptId = 'social' | 'workout' | 'read' | 'default';
+export type PlanPromptId = 'social' | 'workout' | 'read' | 'default' | 'teamSession';
 
 export type PlanPrompt = {
   id: PlanPromptId;
@@ -25,6 +25,9 @@ export const MAX_REPLY_LENGTH = 140;
 
 // plans older than this drop out of the team board
 export const PLAN_FEED_DAYS = 7;
+
+// "team session" plans for a bonus are stored as `bonus:<bonus key>` (the bonus list itself stays server-only)
+export const BONUS_PLAN_PREFIX = 'bonus:';
 
 const NOTE_FIELD: PlanField = { name: 'note' };
 
@@ -50,4 +53,10 @@ export const DEFAULT_PLAN_PROMPT: PlanPrompt = {
   id: 'default',
   joinable: false,
   fields: [{ ...NOTE_FIELD, required: true }],
+};
+
+export const TEAM_SESSION_PLAN_PROMPT: PlanPrompt = {
+  id: 'teamSession',
+  joinable: true,
+  fields: [{ name: 'place', required: true }, { name: 'when' }, NOTE_FIELD],
 };

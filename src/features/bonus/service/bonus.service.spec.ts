@@ -16,10 +16,8 @@ vi.mock('@/features/profile/service/streak.service', () => ({ syncStreak: vi.fn(
 import { bonusRepository } from '@/features/bonus/repository/bonus.repository';
 import {
   badgesFrom,
-  buildTeamBonuses,
   buildTodayBonus,
   checkInBonusService,
-  getBonusPhotoService,
 } from '@/features/bonus/service/bonus.service';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { syncStreak } from '@/features/profile/service/streak.service';
@@ -64,7 +62,7 @@ describe('buildTodayBonus', () => {
   it('sends nothing about locked bonuses, only a nameless countdown', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([]);
     const result = await buildTodayBonus(user(), '2026-11-11', 'en'); // day 11
-    expect(result).toEqual({ attemptId: START, open: [], nextInDays: 4, badges: [] });
+    expect(result).toEqual({ attemptId: START, open: [], nextInDays: 4, badges: [], journal: null });
     expect(leaked(result)).toEqual([]);
   });
 
@@ -81,7 +79,46 @@ describe('buildTodayBonus', () => {
       lastOpenDate: '2026-11-16',
     });
     expect(result.nextInDays).toBe(15);
+    expect(result.open[0]).toMatchObject({
+      enjoy: expect.stringContaining('book'),
+      grow: expect.stringContaining('Day 75'),
+      question: expect.stringContaining('screen'),
+      safety: null,
+      journalFields: ['letter'],
+      savedLetter: null,
+      logsMinutes: false,
+      teamPlan: false,
+    });
     expect(leaked(result, ['24-hour digital detox'])).toEqual([]);
+  });
+
+  it('always shows the safety note on the neuro board bonus and offers a team session', async () => {
+    vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([
+      doc({ bonusKey: 'neuro-board', minutes: [{ date: '2026-12-30', minutes: 3 }] }),
+    ]);
+    const result = await buildTodayBonus(user(), '2026-12-31', 'en'); // day 61
+    const neuro = result.open.find((b) => b.key === 'neuro-board');
+    expect(neuro?.safety).toContain('doctor');
+    expect(neuro).toMatchObject({ logsMinutes: true, teamPlan: true, minutesToday: 0, minutesTotal: 3 });
+  });
+
+  it('shows the Day 15 letter on the nature day card and the full journal from Day 75', async () => {
+    vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([
+      doc({ completedAt: NOW, letter: 'Dear me', reflection: 'Sunsets' }),
+      doc({ bonusKey: 'family-dinner', completedAt: NOW, reflection: '' }),
+      doc({ bonusKey: 'nature-day', completedAt: NOW, reflection: 'Calmer', goal: 'Run a 10k' }),
+      doc({ bonusKey: 'family-dinner', attemptStart: '2026-01-01', completedAt: NOW, reflection: 'old attempt' }),
+    ]);
+    const result = await buildTodayBonus(user(), '2027-01-14', 'en'); // day 75
+    expect(result.open.find((b) => b.key === 'nature-day')?.savedLetter).toBe('Dear me');
+    expect(result.journal).toEqual({
+      letter: 'Dear me',
+      goal: 'Run a 10k',
+      reflections: [
+        expect.objectContaining({ key: 'digital-detox', answer: 'Sunsets', question: expect.stringContaining('screen') }),
+        expect.objectContaining({ key: 'nature-day', answer: 'Calmer' }),
+      ],
+    });
   });
 
   it('drops the card after its 48 hours and keeps the badge when completed', async () => {
@@ -178,63 +215,15 @@ describe('checkInBonusService', () => {
   });
 });
 
-describe('buildTeamBonuses', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  const member = (id: string, streakStart: string, today: string) => ({ user: user({ _id: oid(id), streakStart }), today });
-
-  it('returns nothing when the viewer has no open bonus', async () => {
-    expect(await buildTeamBonuses(member('me', START, '2026-11-10'), [], 'en')).toEqual([]);
-    expect(bonusRepository.findByUsers).not.toHaveBeenCalled();
-  });
-
-  it('shows teammates who reached it and locks the others', async () => {
-    const me = member('me', START, '2026-11-15');
-    const mate = member('mate', START, '2026-11-15');
-    const late = member('late', '2026-11-10', '2026-11-15');
-    vi.mocked(bonusRepository.findByUsers).mockResolvedValueOnce([
-      doc({ userId: oid('mate'), completedAt: NOW, comment: 'Lake day', photoId: oid('c'.repeat(24)) }),
-    ]);
-    const result = await buildTeamBonuses(me, [me, mate, late], 'en');
-    expect(result).toHaveLength(1);
-    expect(result[0]).toMatchObject({ key: 'digital-detox', requiredCount: 1 });
-    expect(result[0].members).toEqual([
-      { userId: 'me', status: 'active', progress: 0, comment: '', photoUrl: null },
-      { userId: 'mate', status: 'completed', progress: 1, comment: 'Lake day', photoUrl: `/api/bonuses/photos/${'c'.repeat(24)}` },
-      { userId: 'late', status: 'locked', progress: 0, comment: '', photoUrl: null },
-    ]);
-  });
-});
-
-describe('getBonusPhotoService', () => {
-  beforeEach(() => vi.clearAllMocks());
-  const PHOTO = 'd'.repeat(24);
-
-  it('serves the owner and teammates, hides it from everyone else', async () => {
-    const photo = { userId: oid('owner'), contentType: 'image/jpeg', data: Buffer.from('x') };
-    vi.mocked(bonusRepository.findPhoto).mockResolvedValue(photo as never);
-
-    expect((await getBonusPhotoService('owner', PHOTO)).status).toBe(200);
-
-    vi.mocked(profileRepository.findById).mockResolvedValueOnce(user({ teamId: oid('T') })).mockResolvedValueOnce(user({ teamId: oid('T') }));
-    expect((await getBonusPhotoService('mate', PHOTO)).data).toMatchObject({ contentType: 'image/jpeg' });
-
-    vi.mocked(profileRepository.findById).mockResolvedValueOnce(user({ teamId: oid('X') })).mockResolvedValueOnce(user({ teamId: oid('T') }));
-    expect((await getBonusPhotoService('stranger', PHOTO)).status).toBe(404);
-
-    expect((await getBonusPhotoService('owner', 'bad-id')).status).toBe(404);
-  });
-});
-
 describe('badgesFrom', () => {
   it('lists each completed bonus once, in list order', () => {
     const badges = badgesFrom([
-      doc({ bonusKey: 'deep-work', completedAt: NOW }),
+      doc({ bonusKey: 'neuro-board', completedAt: NOW }),
       doc({ bonusKey: 'digital-detox', completedAt: NOW }),
       doc({ bonusKey: 'digital-detox', attemptStart: '2026-12-01', completedAt: NOW }),
       doc({ bonusKey: 'family-dinner' }),
     ], 'en');
-    expect(badges.map((b) => b.key)).toEqual(['digital-detox', 'deep-work']);
+    expect(badges.map((b) => b.key)).toEqual(['digital-detox', 'neuro-board']);
   });
 
   it('names badges in the requested language', () => {

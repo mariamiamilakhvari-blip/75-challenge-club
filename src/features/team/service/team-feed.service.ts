@@ -6,7 +6,8 @@ import { TeamComment, TeamPlan } from '@/features/team/types/team.types';
 import { Locale } from '@/shared/const/locale.const';
 import { PLAN_FEED_DAYS } from '@/shared/const/plan.const';
 import { i18n } from '@/shared/lib/i18n';
-import { isJoinablePlan } from '@/shared/utils/plan-rules';
+import { getBonus, isUnlocked } from '@/shared/utils/bonus';
+import { bonusKeyFromPlan, isJoinablePlan } from '@/shared/utils/plan-rules';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -90,5 +91,19 @@ export async function buildPlans(viewerId: string, teamId: string, members: User
         };
       }),
     };
+  });
+}
+
+/**
+ * Bonus "team session" plans: hidden from a viewer who hasn't reached that bonus in their own attempt
+ * (the bonus stays a surprise), titled with the bonus name for everyone else.
+ */
+export function withBonusPlans(plans: TeamPlan[], viewerStart: string, viewerToday: string, locale: Locale): TeamPlan[] {
+  return plans.flatMap((plan) => {
+    const bonusKey = bonusKeyFromPlan(plan.challengeKey);
+    if (!bonusKey) return [plan];
+    const bonus = getBonus(bonusKey);
+    if (!bonus || !isUnlocked(viewerStart, viewerToday, bonus)) return [];
+    return [{ ...plan, challengeTitle: `${bonus.emoji} ${i18n.bonusText(locale, bonusKey)?.title ?? bonusKey}` }];
   });
 }

@@ -11,6 +11,16 @@ const BonusCompletionSchema = new Schema(
     completedAt: { type: Date, required: false, default: null },
     comment: { type: String, required: false, default: '' },
     photoId: { type: Schema.Types.ObjectId, ref: 'BonusPhoto', required: false, default: null },
+    // private journal: never sent to teammates
+    reflection: { type: String, required: false, default: '' },
+    letter: { type: String, required: false, default: '' },
+    goal: { type: String, required: false, default: '' },
+    // minutes logged per day (YYYY-MM-DD, user timezone)
+    minutes: {
+      type: [{ _id: false, date: { type: String, required: true }, minutes: { type: Number, required: true } }],
+      required: true,
+      default: [],
+    },
   },
   { timestamps: true }
 );

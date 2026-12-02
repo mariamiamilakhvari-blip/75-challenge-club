@@ -11,9 +11,17 @@ type ServerOnlyNamespace = (typeof SERVER_ONLY_NAMESPACES)[number];
 
 export type ClientMessages = Omit<Messages, ServerOnlyNamespace>;
 
-export type BonusText = { title: string; description: string; tip: string | null };
+export type BonusText = {
+  title: string;
+  description: string;
+  enjoy: string;
+  grow: string;
+  question: string;
+  tip: string | null;
+  safety: string | null;
+};
 
-type BonusEntry = { title: string; description: string; tip?: string };
+type BonusEntry = { title: string; description: string; enjoy: string; grow: string; question: string; tip?: string; safety?: string };
 
 type MessageTree = { [key: string]: string | MessageTree };
 
@@ -39,7 +47,16 @@ class I18nCatalog {
   bonusText(locale: Locale, key: string): BonusText | null {
     const bonuses: Record<string, BonusEntry> = CATALOGS[locale].bonuses;
     const entry = bonuses[key];
-    return entry ? { title: entry.title, description: entry.description, tip: entry.tip ?? null } : null;
+    if (!entry) return null;
+    return {
+      title: entry.title,
+      description: entry.description,
+      enjoy: entry.enjoy,
+      grow: entry.grow,
+      question: entry.question,
+      tip: entry.tip ?? null,
+      safety: entry.safety ?? null,
+    };
   }
 
   challengeTitle(locale: Locale, key: string): string | null {

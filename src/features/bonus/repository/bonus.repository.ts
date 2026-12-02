@@ -2,6 +2,17 @@ import { BonusCompletionDocument, BonusCompletionModel } from '@/features/bonus/
 import { BonusPhotoDocument, BonusPhotoModel } from '@/features/bonus/schema/bonus-photo.schema';
 import { mongo } from '@/shared/lib/mongo';
 
+export type BonusCompletionUpdate = {
+  dates?: string[];
+  completedAt?: Date | null;
+  comment?: string;
+  photoId?: string;
+  reflection?: string;
+  letter?: string;
+  goal?: string;
+  minutes?: { date: string; minutes: number }[];
+};
+
 export const bonusRepository = {
   async findByUser(userId: string): Promise<BonusCompletionDocument[]> {
     await mongo.connect();
@@ -22,7 +33,7 @@ export const bonusRepository = {
     userId: string,
     attemptStart: string,
     bonusKey: string,
-    update: { dates?: string[]; completedAt?: Date | null; comment?: string; photoId?: string }
+    update: BonusCompletionUpdate
   ): Promise<void> {
     await mongo.connect();
     await BonusCompletionModel.updateOne({ userId, attemptStart, bonusKey }, { $set: update }, { upsert: true });

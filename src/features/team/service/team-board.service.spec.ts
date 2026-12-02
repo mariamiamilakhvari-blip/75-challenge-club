@@ -16,6 +16,7 @@ vi.mock('@/features/checkin/repository/checkin.repository', () => ({
   checkInRepository: { findByUsersBetween: vi.fn(), findCommentedByUsersSince: vi.fn() },
 }));
 vi.mock('@/features/profile/service/streak.service', () => ({ syncStreak: vi.fn() }));
+vi.mock('@/features/bonus/repository/bonus.repository', () => ({ bonusRepository: { findByUsers: vi.fn().mockResolvedValue([]) } }));
 
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { profileRepository } from '@/features/profile/repository/profile.repository';

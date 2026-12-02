@@ -1,8 +1,18 @@
-import { DEFAULT_PLAN_PROMPT, PLAN_PROMPTS, PlanFieldName, PlanPrompt } from '@/shared/const/plan.const';
+import { BONUS_PLAN_PREFIX, DEFAULT_PLAN_PROMPT, PLAN_PROMPTS, PlanFieldName, PlanPrompt, TEAM_SESSION_PLAN_PROMPT } from '@/shared/const/plan.const';
 
 export type PlanDetails = Record<PlanFieldName, string>;
 
+export function bonusPlanKey(bonusKey: string): string {
+  return `${BONUS_PLAN_PREFIX}${bonusKey}`;
+}
+
+/** The bonus a "team session" plan belongs to; null for challenge plans. */
+export function bonusKeyFromPlan(planKey: string): string | null {
+  return planKey.startsWith(BONUS_PLAN_PREFIX) ? planKey.slice(BONUS_PLAN_PREFIX.length) || null : null;
+}
+
 export function planPrompt(challengeKey: string): PlanPrompt {
+  if (bonusKeyFromPlan(challengeKey)) return TEAM_SESSION_PLAN_PROMPT;
   return PLAN_PROMPTS[challengeKey] ?? DEFAULT_PLAN_PROMPT;
 }
 

@@ -19,3 +19,11 @@ export const JourneyVisibilitySchema = z.object({
   visibility: z.enum(JOURNEY_VISIBILITIES),
 });
 export type JourneyVisibilityType = z.infer<typeof JourneyVisibilitySchema>;
+
+// Day 75 share sheet: photos and journal stay out unless ticked
+export const ShareOptionsSchema = z.object({
+  photos: z.boolean(),
+  journal: z.boolean(),
+});
+
+export type ShareOptionsType = z.infer<typeof ShareOptionsSchema>;

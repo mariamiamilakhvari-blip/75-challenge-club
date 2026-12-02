@@ -2,7 +2,8 @@ import { Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { BonusBadges } from '@/features/bonus/components/bonus-badges';
-import { BonusBadge } from '@/features/bonus/types/bonus.types';
+import { MyJournal } from '@/features/bonus/components/my-journal';
+import { BonusBadge, BonusJournal } from '@/features/bonus/types/bonus.types';
 import { JourneyCompare } from '@/features/journey/components/journey-compare';
 import { ShareProgressButton } from '@/features/journey/components/share-progress-button';
 import { JourneyPhoto } from '@/features/journey/types/journey.types';
@@ -14,12 +15,14 @@ type DayCounterProps = {
   day: number;
   completed: boolean;
   badges?: BonusBadge[];
+  // private Day 75 journal (only sent once the challenge is complete)
+  journal?: BonusJournal | null;
   // the viewer's own before/after photos for this attempt (private included: Today is owner-only)
   startPhoto?: JourneyPhoto | null;
   finishPhoto?: JourneyPhoto | null;
 };
 
-export const DayCounter = ({ day, completed, badges = [], startPhoto = null, finishPhoto = null }: DayCounterProps) => {
+export const DayCounter = ({ day, completed, badges = [], journal = null, startPhoto = null, finishPhoto = null }: DayCounterProps) => {
   const t = useTranslations();
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
@@ -51,7 +54,8 @@ export const DayCounter = ({ day, completed, badges = [], startPhoto = null, fin
         </div>
       )}
       {completed && startPhoto && finishPhoto && <JourneyCompare start={startPhoto} finish={finishPhoto} />}
-      {completed && <ShareProgressButton photos={[startPhoto, finishPhoto].filter((photo) => photo !== null)} />}
+      {completed && journal && <MyJournal journal={journal} />}
+      {completed && <ShareProgressButton photos={[startPhoto, finishPhoto].filter((photo) => photo !== null)} journal={journal} />}
     </Card>
   );
 };

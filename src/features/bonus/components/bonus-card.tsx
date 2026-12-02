@@ -1,13 +1,18 @@
 'use client';
-import { CheckCircle2, Gift, Lightbulb } from 'lucide-react';
+import { CheckCircle2, Gift, Mail, Users } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { BonusDoneForm } from '@/features/bonus/components/bonus-done-form';
+import { BonusGuide } from '@/features/bonus/components/bonus-guide';
+import { BonusJournalForm } from '@/features/bonus/components/bonus-journal-form';
+import { MinutesLogger } from '@/features/bonus/components/minutes-logger';
 import { MorningTracker } from '@/features/bonus/components/morning-tracker';
 import { useBonusReveal } from '@/features/bonus/hooks/use-bonus-reveal';
 import { UnlockedBonus } from '@/features/bonus/types/bonus.types';
-import { BonusCheckInType } from '@/features/bonus/validations/bonus.validation';
+import { BonusCheckInType, BonusJournalType, BonusMinutesType } from '@/features/bonus/validations/bonus.validation';
+import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/lib/utils';
 import { addDays, utcDate } from '@/shared/utils/date';
 
@@ -16,10 +21,26 @@ type BonusCardProps = {
   attemptId: string;
   today: string;
   busy: boolean;
+  journalBusy: boolean;
+  journalSaved: boolean;
+  minutesBusy: boolean;
   onCheckIn: (key: string, input: BonusCheckInType) => Promise<boolean>;
+  onSaveJournal: (key: string, input: BonusJournalType) => Promise<boolean>;
+  onLogMinutes: (key: string, input: BonusMinutesType) => Promise<boolean>;
 };
 
-export const BonusCard = ({ bonus, attemptId, today, busy, onCheckIn }: BonusCardProps) => {
+export const BonusCard = ({
+  bonus,
+  attemptId,
+  today,
+  busy,
+  journalBusy,
+  journalSaved,
+  minutesBusy,
+  onCheckIn,
+  onSaveJournal,
+  onLogMinutes,
+}: BonusCardProps) => {
   const t = useTranslations('bonus');
   const tc = useTranslations('common');
   const format = useFormatter();
@@ -56,11 +77,35 @@ export const BonusCard = ({ bonus, attemptId, today, busy, onCheckIn }: BonusCar
       </div>
 
       {streak && <MorningTracker tracker={bonus.tracker} required={bonus.requiredCount} />}
-      {bonus.tip && (
-        <p className="flex items-start gap-2 rounded-xl bg-card px-3 py-2 text-xs">
-          <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-primary" aria-hidden />
-          {bonus.tip}
-        </p>
+      <BonusGuide bonus={bonus} />
+      {bonus.savedLetter && (
+        <div className="space-y-1 rounded-xl bg-card p-4">
+          <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <Mail className="size-3.5 text-primary" aria-hidden />
+            {t('dayFifteenLetter')}
+          </p>
+          <p className="whitespace-pre-line text-sm">{bonus.savedLetter}</p>
+        </div>
+      )}
+      {bonus.logsMinutes && (
+        <MinutesLogger
+          key={`${bonus.key}:${today}`}
+          entries={bonus.minutes}
+          today={bonus.minutesToday}
+          total={bonus.minutesTotal}
+          finalTotal={streak && completed}
+          canLog={bonus.state !== 'missed'}
+          busy={minutesBusy}
+          onLog={(input) => onLogMinutes(bonus.key, input)}
+        />
+      )}
+      {bonus.teamPlan && (
+        <Button asChild variant="outline" className="h-10 w-full rounded-full font-semibold active:scale-95">
+          <Link href="/team">
+            <Users className="size-4" aria-hidden />
+            {t('teamSession')}
+          </Link>
+        </Button>
       )}
 
       {completed ? (
@@ -73,6 +118,7 @@ export const BonusCard = ({ bonus, attemptId, today, busy, onCheckIn }: BonusCar
           {bonus.photoUrl && (
             <Image src={bonus.photoUrl} alt={t('yourPhoto')} width={160} height={160} unoptimized className="size-40 rounded-xl object-cover" />
           )}
+          <BonusJournalForm bonus={bonus} busy={journalBusy} saved={journalSaved} onSave={(input) => onSaveJournal(bonus.key, input)} />
         </div>
       ) : (
         <>

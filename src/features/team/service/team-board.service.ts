@@ -1,5 +1,5 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
-import { buildTeamBonuses } from '@/features/bonus/service/bonus.service';
+import { buildTeamBonuses } from '@/features/bonus/service/team-bonus.service';
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
 import { publicJourneysFor } from '@/features/journey/service/journey.service';
@@ -8,7 +8,7 @@ import { syncStreak } from '@/features/profile/service/streak.service';
 import { dayProposalRepository } from '@/features/team/repository/day-proposal.repository';
 import { DayProposalDocument } from '@/features/team/schema/day-proposal.schema';
 import { toUserChallenges } from '@/features/team/service/discover.service';
-import { buildComments, buildPlans } from '@/features/team/service/team-feed.service';
+import { buildComments, buildPlans, withBonusPlans } from '@/features/team/service/team-feed.service';
 import { loadTeamContext } from '@/features/team/service/team.service';
 import {
   CellStatus,
@@ -119,7 +119,7 @@ export async function getTeamBoardService(userId: string, locale: Locale, now: D
 
   const memberDays = members.map((m) => ({ user: m, today: todayInTimezone(m.timezone, now) }));
   const viewerDay = memberDays.find((m) => m.user._id.toString() === userId) ?? { user: viewer, today };
-  const [checkIns, proposals, comments, plans, bonuses, journeys] = await Promise.all([
+  const [checkIns, proposals, comments, plans, bonusData, journeys] = await Promise.all([
     checkInRepository.findByUsersBetween(memberIds, firstOfMonth(weekDates[0]), to),
     dayProposalRepository.findByTeam(teamId),
     buildComments(userId, members, addDays(today, -2)),
@@ -148,8 +148,9 @@ export async function getTeamBoardService(userId: string, locale: Locale, now: D
     todayIndex: weekdayIndex(today),
     weekDates,
     comments,
-    plans,
-    bonuses,
+    plans: withBonusPlans(plans, viewerDay.user.streakStart ?? '', viewerDay.today, locale),
+    bonuses: bonusData.bonuses,
+    teamBadges: bonusData.teamBadges,
   };
   return { data: board, status: 200 };
 }

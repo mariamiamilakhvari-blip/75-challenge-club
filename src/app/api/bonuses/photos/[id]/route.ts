@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-import { getBonusPhotoService } from '@/features/bonus/service/bonus.service';
+import { getBonusPhotoService } from '@/features/bonus/service/bonus-photo.service';
 import { sessionReader } from '@/shared/lib/session';
 
 type RouteContext = { params: Promise<{ id: string }> };

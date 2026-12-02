@@ -1,4 +1,4 @@
-import type { BonusKind } from '@/shared/const/bonus.const';
+import type { BonusJournalField, BonusKind } from '@/shared/const/bonus.const';
 import type { BonusState } from '@/shared/utils/bonus';
 
 // Only ever built for bonuses the user has unlocked in their current attempt.
@@ -7,7 +7,12 @@ export type UnlockedBonus = {
   emoji: string;
   title: string;
   description: string;
+  enjoy: string;
+  grow: string;
+  // reflection question, answered privately after completion
+  question: string;
   tip: string | null;
+  safety: string | null;
   kind: BonusKind;
   state: BonusState;
   unlockDay: number;
@@ -19,6 +24,27 @@ export type UnlockedBonus = {
   checkedToday: boolean;
   comment: string;
   photoUrl: string | null;
+  // private answers (owner only)
+  journal: { reflection: string; letter: string; goal: string };
+  journalFields: BonusJournalField[];
+  // nature day: the letter saved on the Day 15 bonus of this attempt
+  savedLetter: string | null;
+  logsMinutes: boolean;
+  minutes: BonusMinutesEntry[];
+  minutesToday: number;
+  minutesTotal: number;
+  teamPlan: boolean;
+};
+
+export type BonusMinutesEntry = { date: string; minutes: number };
+
+export type BonusReflection = { key: string; emoji: string; title: string; question: string; answer: string };
+
+// Day 75 summary: private by default
+export type BonusJournal = {
+  letter: string;
+  reflections: BonusReflection[];
+  goal: string;
 };
 
 export type BonusBadge = { key: string; emoji: string; title: string };
@@ -31,6 +57,8 @@ export type TodayBonus = {
   // days until the next surprise; never says which one
   nextInDays: number | null;
   badges: BonusBadge[];
+  // only once the challenge is complete (Day 75)
+  journal: BonusJournal | null;
 };
 
 // TeamBonusMember.status: locked = this member hasn't reached it (no details shown)
@@ -48,5 +76,13 @@ export type TeamBonus = {
   title: string;
   kind: BonusKind;
   requiredCount: number;
+  // plan key for a "team session" on the board; null when the bonus has none
+  planKey: string | null;
   members: TeamBonusMember[];
+};
+
+export type TeamBonusData = {
+  bonuses: TeamBonus[];
+  // bonuses every current member has completed
+  teamBadges: BonusBadge[];
 };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isJoinablePlan, normalizePlanDetails, planPrompt } from '@/shared/utils/plan-rules';
+import { bonusKeyFromPlan, bonusPlanKey, isJoinablePlan, normalizePlanDetails, planPrompt } from '@/shared/utils/plan-rules';
 
 describe('plan rules', () => {
   it('has a prompt per special challenge and a default for the rest', () => {
@@ -8,6 +8,17 @@ describe('plan rules', () => {
     expect(planPrompt('workout').id).toBe('workout');
     expect(planPrompt('read').id).toBe('read');
     expect(planPrompt('water').id).toBe('default');
+  });
+
+  it('maps bonus team-session plans to their own joinable prompt', () => {
+    expect(bonusPlanKey('neuro-board')).toBe('bonus:neuro-board');
+    expect(bonusKeyFromPlan('bonus:neuro-board')).toBe('neuro-board');
+    expect(bonusKeyFromPlan('bonus:')).toBeNull();
+    expect(bonusKeyFromPlan('workout')).toBeNull();
+    expect(planPrompt('bonus:neuro-board').id).toBe('teamSession');
+    expect(isJoinablePlan('bonus:neuro-board')).toBe(true);
+    expect(normalizePlanDetails('bonus:neuro-board', { place: 'Park', when: 'Sat 10:00' })?.place).toBe('Park');
+    expect(normalizePlanDetails('bonus:neuro-board', { note: 'x' })).toBeNull();
   });
 
   it('allows "I\'m in" only on social and workout plans', () => {

@@ -19,13 +19,17 @@ describe('i18n catalog', () => {
     expect(i18n.messages('en').bonuses).toBeDefined();
   });
 
-  it('has a title and description for every bonus in every language', () => {
+  it('has every text for every bonus in every language', () => {
     for (const locale of LOCALES) {
       for (const bonus of BONUS_CHALLENGES) {
         const text = i18n.bonusText(locale, bonus.key);
         expect(text?.title, `${locale}: ${bonus.key}`).toBeTruthy();
         expect(text?.description, `${locale}: ${bonus.key}`).toBeTruthy();
+        expect(text?.enjoy, `${locale}: ${bonus.key}`).toBeTruthy();
+        expect(text?.grow, `${locale}: ${bonus.key}`).toBeTruthy();
+        expect(text?.question, `${locale}: ${bonus.key}`).toBeTruthy();
         expect(Boolean(text?.tip)).toBe(bonus.hasTip);
+        expect(Boolean(text?.safety)).toBe(bonus.hasSafety);
       }
     }
   });
