@@ -307,20 +307,21 @@ Ask these exact axes; each meaningfully changes the design:
 ```
 STATUS: locked
 Product:    Consumer app (mobile-first 75-day group challenge)
-Palette:    White + 3 colours and their shades only (no cream/peach, no red, no other greens):
-            White #FFFFFF page · Monarch Orange #D05B00 actions/progress · Veil Blue #93A4B7 secondary/"not yet" · Green #4E9A5B completion ONLY
+Palette:    White + Blue (main) + Orange (small playful accent) + Green (completion only), shades allowed, no other hues:
+            White #FFFFFF page/cards · Blue #3A6DAF main · Orange #E57D37 accent, sparingly (1–2 touches per screen) · Green #4E9A5B done only
             tokens (globals.css, hex mirror in src/shared/const/theme.const.ts):
-            --brand #D05B00 fills/rings/icons/Day number/badges/confetti · --primary #B85000 white-text buttons (AA 5:1) · hover #A94A00
-            --primary-strong #A94A00 small orange text/links · --accent #FDF1E8 highlight cards (Day counter, trial, bonus)
-            --secondary/--muted #F3F5F8 panels + inputs · --border #E3E8EE · --input #7F91A6 · --veil #93A4B7 outlines, never text
+            --primary/--brand #3A6DAF buttons (white text), active nav, progress, rings, links, toggles, selected, challenge icons · hover #2E5A92
+            --accent/--secondary/--muted #EBF1F9 Day counter, trial banner, inputs, panels · --border #D6E2F1 · --veil/--input #658DC1 "not yet" outlines
+            --spark #E57D37 decoration (confetti, dots, bonus card border) · --spark-strong #D07232 Day number, flame, gift, milestone badge (3:1)
+            --spark-text #AD551A orange text (AA) · --spark-soft #FDF0E7 · outline buttons: blue border + blue text
             --success #4E9A5B done fills (white check) · --success-soft #E4F2E6 · --success-strong #2F6B3A green text / fills with text
-            text #232A33, muted #5E6F84 · errors: --destructive #A94A00 + AlertCircle on --warning #FDF1E8 (<ErrorNote>)
-            dark: bg #1B2027, card #232A33, text #F3F5F8, orange #E8782A, green #6FB97C
+            text #1F2A3A, muted #5B6B80 · errors: --destructive #AD551A + AlertCircle on --warning #FDF0E7 (<ErrorNote>), no red
+            dark: bg #141C27, card #1F2A3A, text #F2F5F9, blue #6592CE, orange #F0A066, green #6FB97C
 Type:       Humanist & friendly — Plus Jakarta Sans (display 700/800 + body 400-600) + Geist Mono (numbers)
             + Noto Sans Georgian as the Georgian-glyph fallback (see §20)
 Feel:       Balanced — rise stagger on load, tactile press states, swipe card motion; reduced-motion respected
 Signature:  Max-w-md phone column, bottom tab bar (Today · Team · Discover · Profile),
-            big "Day N of 75" counter, rounded-2xl white cards with thin #E3E8EE border, orange pill buttons
+            big "Day N of 75" counter, rounded-2xl white cards with thin #D6E2F1 border, blue pill buttons, orange Day number
 ```
 
 ## 20. Internationalization (Georgian + English)

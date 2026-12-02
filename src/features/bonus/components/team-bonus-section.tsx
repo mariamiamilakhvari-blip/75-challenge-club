@@ -29,7 +29,7 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
         {t('heading')}
       </h2>
       {bonuses.map((bonus) => (
-        <div key={bonus.key} className="space-y-3 rounded-2xl border-2 border-brand bg-accent p-4">
+        <div key={bonus.key} className="space-y-3 rounded-2xl border border-spark bg-card p-4">
           <p className="flex items-center gap-2 font-bold">
             <BonusIcon icon={bonus.icon} />
             {bonus.title}

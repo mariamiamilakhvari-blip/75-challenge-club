@@ -4,7 +4,7 @@
 See what the team does together this week, plan together, and agree on shared days.
 
 ## Header
-- Each member: avatar (initials) inside a **progress ring** (orange, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
+- Each member: avatar (initials) inside a **progress ring** (blue, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
 - Tap an avatar → member's day sheet: Day N, today's progress, their shared challenges scheduled today (Done / Not yet + check-in comment) and their public journey photos.
 
 ## Board — toggle "Today" (default) | "This week"

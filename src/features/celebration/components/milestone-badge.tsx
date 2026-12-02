@@ -20,13 +20,13 @@ export const MilestoneBadge = ({ day }: MilestoneBadgeProps) => {
       <span
         className={cn(
           'flex size-40 items-center justify-center rounded-full ring-8 animate-pop',
-          trophy ? 'bg-success text-success-foreground ring-success/20' : 'bg-primary text-primary-foreground ring-primary/20'
+          trophy ? 'bg-success text-success-foreground ring-success/20' : 'bg-spark-strong text-white ring-spark/20'
         )}
       >
         <Icon className="size-20" />
       </span>
       <div className="space-y-2 animate-rise animate-rise-2">
-        <p className={cn('font-mono text-lg font-bold uppercase tracking-wide', trophy ? 'text-success-strong' : 'text-primary')}>
+        <p className={cn('font-mono text-lg font-bold uppercase tracking-wide', trophy ? 'text-success-strong' : 'text-spark-text')}>
           {t('day', { day })}
         </p>
         <h2 id="milestone-title" className="text-4xl font-extrabold text-foreground">

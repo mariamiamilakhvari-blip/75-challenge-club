@@ -61,7 +61,7 @@ export const TodayChallengeCard = ({ row, todayIndex, members, latest, onOpen }:
           <span className="min-w-0 flex-1 pt-0.5">
             <span className="flex items-start gap-1.5">
               <span className="line-clamp-2 font-semibold leading-snug">{title}</span>
-              {needsVote && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label={t('team.grid.voteNeeded')} />}
+              {needsVote && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-spark" aria-label={t('team.grid.voteNeeded')} />}
             </span>
             {row.proposal && (
               <span className="mt-0.5 block text-xs text-muted-foreground">

@@ -52,17 +52,17 @@ export const BonusCard = ({
     <section
       aria-label={t('sectionLabel')}
       className={cn(
-        'space-y-4 rounded-2xl border-2 p-5 shadow-sm',
-        completed ? 'border-success bg-success-soft' : 'border-brand bg-accent',
+        'space-y-4 rounded-2xl border p-5 shadow-sm',
+        completed ? 'border-success bg-success-soft' : 'border-spark bg-card',
         fresh ? 'animate-pop' : 'animate-rise'
       )}
     >
-      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary-strong">
-        <BonusIcon />
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-spark-text">
+        <BonusIcon className="text-spark-strong" />
         {fresh ? t('unlocked') : t('dayBonus', { day: bonus.unlockDay })}
       </p>
       <div className="flex gap-3">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card">
+        <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-full', completed ? 'bg-card' : 'bg-accent')}>
           <BonusIcon icon={bonus.icon} />
         </span>
         <div className="min-w-0">

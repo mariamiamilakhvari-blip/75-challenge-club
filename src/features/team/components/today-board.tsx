@@ -49,7 +49,7 @@ export const TodayBoard = ({ board, onOpenChallenge }: TodayBoardProps) => {
                 >
                   <ChallengeIcon challengeKey={row.key} />
                   {text.title(row.key, row.title)}
-                  {row.proposal !== null && row.proposal.myResponse === null && <span className="size-2 rounded-full bg-primary" aria-hidden />}
+                  {row.proposal !== null && row.proposal.myResponse === null && <span className="size-2 rounded-full bg-spark" aria-hidden />}
                 </button>
               </li>
             ))}

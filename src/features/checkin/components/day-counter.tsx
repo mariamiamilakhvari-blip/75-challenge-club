@@ -44,7 +44,7 @@ export const DayCounter = ({
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-primary-strong">{t('common.day')}</p>
-          <p className="font-mono text-7xl font-bold leading-none text-brand">{day}</p>
+          <p className="font-mono text-7xl font-bold leading-none text-spark-strong">{day}</p>
         </div>
         <div className="flex flex-col items-end gap-2">
           {todayTotal > 0 && <TodayRing done={todayDone} total={todayTotal} />}

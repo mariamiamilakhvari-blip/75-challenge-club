@@ -11,7 +11,7 @@ Short, never-blocking moments of joy on the Today screen. Very short texts, Luci
 
 ## 2. All of today's challenges done
 - Fires only on the check-off that turns "not all done" into "all done" (`completesDay(items, key)`), never on page load.
-- Confetti burst (~1 s) in brand colors (`CONFETTI_COLORS`: Monarch Orange #D05B00 and its shades #B85000 / #A94A00, plus Veil Blue #93A4B7). `canvas-confetti` is loaded with a dynamic import (`confettiLauncher` in `src/shared/lib/confetti.ts`).
+- Confetti burst (~1 s) in brand colors (`CONFETTI_COLORS`: Blue #3A6DAF mixed with Orange #E57D37 and their shades). `canvas-confetti` is loaded with a dynamic import (`confettiLauncher` in `src/shared/lib/confetti.ts`).
 - Toast-like card above the tab bar: "Day {n} complete" / "{n}-ე დღე დასრულდა" + one random line (`pickCompleteLine()`, keys in `COMPLETE_LINE_KEYS`). Closes after 3 s or on tap. Not a modal: no overlay, no focus trap (`role="status"`).
 - Team board: "{name}: Day {n} complete" for every member with `todayTotal > 0 && todayDone >= todayTotal` (`completedToday()`), derived from the existing board data — no extra writes. The viewer shows as "You".
 

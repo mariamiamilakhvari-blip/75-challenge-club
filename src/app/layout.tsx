@@ -41,7 +41,7 @@ const OG_LOCALES = { ka: 'ka_GE', en: 'en_US' } as const;
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: PALETTE.monarchOrange },
+    { media: '(prefers-color-scheme: light)', color: PALETTE.blue },
     { media: '(prefers-color-scheme: dark)', color: PALETTE.darkPage },
   ],
 };

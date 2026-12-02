@@ -1,26 +1,27 @@
 // Brand palette as hex, for places CSS variables can't reach (PWA manifest, browser chrome, canvas drawing, contrast tests).
-// White + 3 colours (Monarch Orange, Veil Blue, Green) and their shades only. Keep in sync with src/app/globals.css.
+// White + Blue (main) + Orange (small accent) + Green (completion only), with shades. Keep in sync with src/app/globals.css.
 export const PALETTE = {
   white: '#FFFFFF',
-  monarchOrange: '#D05B00',
-  // white button text (AA)
-  buttonOrange: '#B85000',
-  // hover / pressed, small orange text, errors
-  monarchDark: '#A94A00',
-  orangeTint: '#FDF1E8',
-  veilBlue: '#93A4B7',
-  // input borders (3:1 on white)
-  veilStrong: '#7F91A6',
-  veilBorder: '#E3E8EE',
-  veilTint: '#F3F5F8',
+  blue: '#3A6DAF',
+  blueHover: '#2E5A92',
+  blueTint: '#EBF1F9',
+  blueBorder: '#D6E2F1',
+  // "not yet" outlines and input borders (3:1)
+  blueOutline: '#658DC1',
+  orange: '#E57D37',
+  // Day number, orange icons (3:1 on white and the blue tint)
+  orangeStrong: '#D07232',
+  // orange text, errors (AA)
+  orangeText: '#AD551A',
+  orangeTint: '#FDF0E7',
   green: '#4E9A5B',
   greenSoft: '#E4F2E6',
   greenText: '#2F6B3A',
-  text: '#232A33',
-  mutedText: '#5E6F84',
-  darkPage: '#1B2027',
-  darkCard: '#232A33',
+  text: '#1F2A3A',
+  mutedText: '#5B6B80',
+  darkPage: '#141C27',
+  darkCard: '#1F2A3A',
 } as const;
 
-export const THEME_COLOR = PALETTE.monarchOrange;
+export const THEME_COLOR = PALETTE.blue;
 export const BACKGROUND_COLOR = PALETTE.white;

@@ -63,7 +63,7 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                     >
                       <ChallengeIcon challengeKey={row.key} />
                       <span className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug">{title}</span>
-                      {needsVote && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label={t('team.grid.voteNeeded')} />}
+                      {needsVote && <span className="size-2 shrink-0 rounded-full bg-spark" aria-label={t('team.grid.voteNeeded')} />}
                     </button>
                   </th>
                   {row.cells.map((cell, d) => {

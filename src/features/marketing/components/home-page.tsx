@@ -26,7 +26,7 @@ export const HomePage = () => {
       <main className="mx-auto w-full max-w-md flex-1 px-4">
         <section className="pb-10 pt-8">
           <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary-strong">
-            <Flame className="size-3.5" aria-hidden="true" />
+            <Flame className="size-3.5 text-spark-strong" aria-hidden="true" />
             {t('eyebrow')}
           </p>
 

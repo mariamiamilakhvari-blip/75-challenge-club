@@ -20,7 +20,7 @@ export const TrialBanner = () => {
     >
       <Sparkles className="size-4 shrink-0 text-primary-strong" aria-hidden />
       <span className="flex-1 font-medium">{t('billing.banner.trial', { days: t('common.daysLeft', { count: billing.daysLeft }) })}</span>
-      <span className="shrink-0 font-semibold text-primary-strong">{t('billing.banner.seePlans')}</span>
+      <span className="shrink-0 font-semibold text-spark-text">{t('billing.banner.seePlans')}</span>
     </Link>
   );
 };

@@ -17,7 +17,7 @@ type BonusIconProps = {
   className?: string;
 };
 
-// same look as ChallengeIcon: size-5, stroke 2, Monarch Orange by default
+// same look as ChallengeIcon: size-5, stroke 2, blue (brand) by default
 export const BonusIcon = ({ icon, className }: BonusIconProps) => {
   const Icon = (icon && ICONS[icon]) || Gift;
   return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-brand', className)} />;
