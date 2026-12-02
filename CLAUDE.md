@@ -310,9 +310,9 @@ Product:    Consumer app (mobile-first 75-day group challenge)
 Palette:    White + Blue (main) + Orange (small playful accent) + Green (completion only), shades allowed, no other hues:
             Balance per screen: mostly white, ~25% blue, ~15% orange, green only for done
             tokens (globals.css, hex mirror in src/shared/const/theme.const.ts):
-            --primary/--brand #3A6DAF buttons (white text), active nav, Today/This week toggle, links, member rings, own avatar · hover #2E5A92
+            --primary/--brand #3A6DAF buttons (white text), Today/This week toggle, links, member rings, own avatar · hover #2E5A92
             --accent #EBF1F9 trial banner · --secondary/--muted #EEF2F7 inputs, panels, "not yet" avatars · --border #E6EBF1 · --veil/--input #8794A6
-            --spark #E57D37 challenge icons (in --spark-soft #FDF0E7 circles, <ChallengeIcon>), Day counter bar, dots, bonus border, page-title underline, confetti
+            --spark #E57D37 challenge icons (in --spark-soft #FDF0E7 circles, <ChallengeIcon>), Day counter bar, active bottom-nav tab (top bar; icon #D07232, label #AD551A), dots, bonus border, page-title underline, confetti
             --spark-strong #D07232 Day number, flame, gift, bonus icons, badges (3:1) · Day counter card --spark-soft
             --spark-text #AD551A orange text (AA) · --spark-soft #FDF0E7 · outline buttons: blue border + blue text
             --success #4E9A5B done fills (white check) · --success-soft #E4F2E6 · --success-strong #2F6B3A green text / fills with text

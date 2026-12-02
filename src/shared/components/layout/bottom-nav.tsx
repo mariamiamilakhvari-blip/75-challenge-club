@@ -33,11 +33,13 @@ export const BottomNav = () => {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex flex-col items-center gap-1 py-3 text-xs font-medium transition-colors',
-                  active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+                  'relative flex flex-col items-center gap-1 rounded-xl py-3 text-xs font-medium transition-colors outline-none',
+                  'focus-visible:ring-2 focus-visible:ring-spark',
+                  active ? 'font-semibold text-spark-text' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <Icon className={cn('size-5', !active && 'text-veil')} strokeWidth={active ? 2.5 : 2} />
+                {active && <span aria-hidden className="absolute inset-x-6 top-0 h-1 rounded-b-full bg-spark" />}
+                <Icon className={cn('size-5', active ? 'text-spark-strong' : 'text-veil')} strokeWidth={active ? 2.5 : 2} />
                 {t(item.key)}
               </Link>
             </li>
