@@ -21,6 +21,7 @@ import {
   UpdateChallengesSchema,
   UpdateChallengesType,
 } from '@/features/profile/validations/profile.validation';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import {
   ALL_DAYS,
   CHALLENGES,
@@ -207,7 +208,7 @@ export const ChallengePicker = () => {
       </ChallengeSection>
 
       {full && <p className="text-xs text-muted-foreground">{t('maxReached', { max: MAX_CHALLENGES })}</p>}
-      {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
 
       <PublishBar
         count={values.length}

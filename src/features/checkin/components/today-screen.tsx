@@ -19,6 +19,7 @@ import { useToday } from '@/features/checkin/hooks/use-today';
 import { useUncheck } from '@/features/checkin/hooks/use-uncheck';
 import { JourneyPromptCard } from '@/features/journey/components/journey-prompt-card';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { MilestoneDay } from '@/shared/const/celebration.const';
 import { completesDay } from '@/shared/utils/celebration';
 
@@ -104,7 +105,7 @@ export const TodayScreen = () => {
         todayTotal={items.length}
       />
       {view.bonus.open.length === 0 && view.bonus.nextInDays !== null && <BonusTeaser days={view.bonus.nextInDays} />}
-      {actionError && <p className="text-sm font-medium text-destructive">{actionError}</p>}
+      {actionError && <ErrorNote>{actionError}</ErrorNote>}
       <TodayList
         items={view.items}
         onCheckIn={handleCheckIn}

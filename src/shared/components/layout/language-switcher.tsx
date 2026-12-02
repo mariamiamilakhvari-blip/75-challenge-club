@@ -1,6 +1,7 @@
 'use client';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { LOCALE_LABELS, LOCALES } from '@/shared/const/locale.const';
 import { useChangeLocale } from '@/shared/hooks/use-change-locale';
 import { cn } from '@/shared/lib/utils';
@@ -41,7 +42,7 @@ export const LanguageSwitcher = ({ className, showError = false }: LanguageSwitc
           );
         })}
       </div>
-      {showError && failed && <p className="text-sm font-medium text-destructive">{t('profile.languageFailed')}</p>}
+      {showError && failed && <ErrorNote>{t('profile.languageFailed')}</ErrorNote>}
     </div>
   );
 };

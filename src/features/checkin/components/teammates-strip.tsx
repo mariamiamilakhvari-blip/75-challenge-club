@@ -51,7 +51,7 @@ export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
             <li key={mate.id} className="w-28 shrink-0">
               <Card className="items-center gap-2 rounded-2xl px-3 py-4 text-center">
                 <Avatar size="lg">
-                  <AvatarFallback className={cn('font-bold', allDone && 'bg-success text-success-foreground')}>
+                  <AvatarFallback className={cn('font-bold', allDone && 'bg-success-strong text-success-foreground')}>
                     {initials(mate.name)}
                   </AvatarFallback>
                 </Avatar>

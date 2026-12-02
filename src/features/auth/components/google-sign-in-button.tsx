@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { GoogleIcon } from '@/features/auth/components/google-icon';
 import { useGoogleSignIn } from '@/features/auth/hooks/use-google-sign-in';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 
 export const GoogleSignInButton = () => {
   const t = useTranslations('auth.google');
@@ -21,7 +22,7 @@ export const GoogleSignInButton = () => {
         <GoogleIcon className="size-5" />
         {pending ? t('redirecting') : t('continue')}
       </Button>
-      {failed && <p className="text-center text-sm font-medium text-destructive">{t('failed')}</p>}
+      {failed && <ErrorNote className="justify-center">{t('failed')}</ErrorNote>}
     </div>
   );
 };

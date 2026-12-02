@@ -8,6 +8,7 @@ import { useSaveAbout } from '@/features/profile/hooks/use-save-about';
 import { Profile } from '@/features/profile/types/profile.types';
 import { AboutYouSchema, AboutYouType } from '@/features/profile/validations/profile.validation';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import {
   Form,
   FormControl,
@@ -108,7 +109,7 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
           )}
         />
 
-        {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+        {error && <ErrorNote>{error}</ErrorNote>}
 
         <Button
           type="submit"

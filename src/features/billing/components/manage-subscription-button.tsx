@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { useCheckout } from '@/features/billing/hooks/use-checkout';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 
 export const ManageSubscriptionButton = () => {
   const t = useTranslations('billing');
@@ -16,7 +17,7 @@ export const ManageSubscriptionButton = () => {
         {t('manage')}
       </Button>
       <p className="text-center text-xs text-muted-foreground">{t('manageHint')}</p>
-      {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
     </div>
   );
 };

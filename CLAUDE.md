@@ -307,18 +307,20 @@ Ask these exact axes; each meaningfully changes the design:
 ```
 STATUS: locked
 Product:    Consumer app (mobile-first 75-day group challenge)
-Palette:    3 colours + shades only (red only for errors): Wing Light #FDDAB8 · Veil Blue #93A4B7 · Monarch Orange #D05B00
-            tokens (globals.css, hex in src/shared/const/theme.const.ts):
-            --brand #D05B00 fills/rings/icons/done/Day number · --primary #B85000 white-text buttons (AA) · hover #A94A00
-            --primary-strong #9A4300 small orange text on cream · --accent #FDDAB8 highlight cards (Day counter, bonus, trial)
-            --secondary/--border #E3E8EE, --veil #93A4B7 outlines/not-yet · text #232A33, muted #4F5E71 · page #FFF7EF
-            --success = Monarch Orange (done = orange fill + white check) · --destructive #C0392B errors/missed only
-            dark: bg #1B2027, card #232A33, text #FDDAB8, primary #E8782A
+Palette:    White + 3 colours and their shades only (no cream/peach, no red, no other greens):
+            White #FFFFFF page · Monarch Orange #D05B00 actions/progress · Veil Blue #93A4B7 secondary/"not yet" · Green #4E9A5B completion ONLY
+            tokens (globals.css, hex mirror in src/shared/const/theme.const.ts):
+            --brand #D05B00 fills/rings/icons/Day number/badges/confetti · --primary #B85000 white-text buttons (AA 5:1) · hover #A94A00
+            --primary-strong #A94A00 small orange text/links · --accent #FDF1E8 highlight cards (Day counter, trial, bonus)
+            --secondary/--muted #F3F5F8 panels + inputs · --border #E3E8EE · --input #7F91A6 · --veil #93A4B7 outlines, never text
+            --success #4E9A5B done fills (white check) · --success-soft #E4F2E6 · --success-strong #2F6B3A green text / fills with text
+            text #232A33, muted #5E6F84 · errors: --destructive #A94A00 + AlertCircle on --warning #FDF1E8 (<ErrorNote>)
+            dark: bg #1B2027, card #232A33, text #F3F5F8, orange #E8782A, green #6FB97C
 Type:       Humanist & friendly — Plus Jakarta Sans (display 700/800 + body 400-600) + Geist Mono (numbers)
             + Noto Sans Georgian as the Georgian-glyph fallback (see §20)
 Feel:       Balanced — rise stagger on load, tactile press states, swipe card motion; reduced-motion respected
 Signature:  Max-w-md phone column, bottom tab bar (Today · Team · Discover · Profile),
-            big "Day N of 75" counter, rounded-2xl cards, orange pill buttons
+            big "Day N of 75" counter, rounded-2xl white cards with thin #E3E8EE border, orange pill buttons
 ```
 
 ## 20. Internationalization (Georgian + English)

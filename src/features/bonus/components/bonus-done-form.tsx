@@ -8,6 +8,7 @@ import { useForm, useWatch } from 'react-hook-form';
 
 import { BonusCheckInSchema, BonusCheckInType } from '@/features/bonus/validations/bonus.validation';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
 import { BONUS_PHOTO_MAX_DIMENSION, MAX_BONUS_COMMENT_LENGTH } from '@/shared/const/bonus-limits.const';
@@ -93,7 +94,7 @@ export const BonusDoneForm = ({ label, placeholder, busy, onSubmit }: BonusDoneF
           </label>
         )}
         {(photoError || form.formState.errors.photo) && (
-          <p className="text-sm font-medium text-destructive">{photoError ?? (photoTooBig ? t('photoTooLarge') : t('photoReadFailed'))}</p>
+          <ErrorNote>{photoError ?? (photoTooBig ? t('photoTooLarge') : t('photoReadFailed'))}</ErrorNote>
         )}
         <Button type="submit" disabled={busy} className="h-12 w-full rounded-full text-base font-semibold active:scale-95">
           {busy ? tc('saving') : label}

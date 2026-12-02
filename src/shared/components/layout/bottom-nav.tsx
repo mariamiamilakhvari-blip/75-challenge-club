@@ -37,7 +37,7 @@ export const BottomNav = () => {
                   active ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <Icon className="size-5" strokeWidth={active ? 2.5 : 2} />
+                <Icon className={cn('size-5', !active && 'text-veil')} strokeWidth={active ? 2.5 : 2} />
                 {t(item.key)}
               </Link>
             </li>

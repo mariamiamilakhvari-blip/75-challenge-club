@@ -6,7 +6,7 @@ Every 15 days of the current attempt a secret bonus unlocks. Nothing about it is
 ## List (`src/shared/const/bonus.const.ts`, server-only: day, icon id, kind, window and feature flags; texts in `messages/*.json` → `bonuses.<key>`, translated on the server — PRD 10)
 Texts are very short: one short sentence per line (about 8 words max). Each bonus has a `title`, a one-line `description`, a **Tip** (`tip`), a **Grow** step (`grow`) and a private reflection **Question** (`question`); optional `note` (always visible, small) and `safety` (always visible).
 
-No emojis anywhere: every bonus has a Lucide icon. `bonus.const.ts` stores an icon id (`BonusIconId`, client-safe type in `src/shared/const/bonus-icons.const.ts`); `<BonusIcon>` (`src/features/bonus/components/bonus-icon.tsx`) maps it to Lucide with the same look as `<ChallengeIcon>`: `size-5`, stroke 2, coral `text-primary`. Unknown id or none → `Gift` (also the "next surprise" icon).
+No emojis anywhere: every bonus has a Lucide icon. `bonus.const.ts` stores an icon id (`BonusIconId`, client-safe type in `src/shared/const/bonus-icons.const.ts`); `<BonusIcon>` (`src/features/bonus/components/bonus-icon.tsx`) maps it to Lucide with the same look as `<ChallengeIcon>`: `size-5`, stroke 2, Monarch Orange `text-brand`. Unknown id or none → `Gift` (also the "next surprise" icon).
 
 | Day | Key | Icon | Bonus (EN / KA) | Window | Extras |
 |---|---|---|---|---|---|

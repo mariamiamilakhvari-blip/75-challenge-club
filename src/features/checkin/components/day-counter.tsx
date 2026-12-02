@@ -58,7 +58,7 @@ export const DayCounter = ({
       </div>
       <Progress value={percent} aria-label={t('common.dayOfTotal', { day, total: CHALLENGE_LENGTH_DAYS })} className="h-3" />
       {completed && (
-        <div className="flex items-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-bold text-success-foreground">
+        <div className="flex items-center gap-2 rounded-xl bg-success-soft px-4 py-3 text-sm font-bold text-success-strong">
           <Trophy className="size-4" />
           {t('today.complete')}
         </div>

@@ -4,12 +4,12 @@
 See what the team does together this week, plan together, and agree on shared days.
 
 ## Header
-- Each member: avatar (initials) inside a **progress ring** (coral, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
+- Each member: avatar (initials) inside a **progress ring** (orange, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
 - Tap an avatar → member's day sheet: Day N, today's progress, their shared challenges scheduled today (Done / Not yet + check-in comment) and their public journey photos.
 
 ## Board — toggle "Today" (default) | "This week"
 - Rows = challenges ALL members share. Title uses the preset title in the viewer's language (custom: as written), with a preset Lucide icon (`CHALLENGE_ICON` ids in `challenge.const.ts`, rendered by `<ChallengeIcon>` in `src/shared/components/ui/challenge-icon.tsx`; custom → Target). Titles wrap to 2 lines, never truncated to one.
-- A coral dot marks challenges with a shared-days proposal the viewer hasn't answered.
+- An orange dot marks challenges with a shared-days proposal the viewer hasn't answered.
 - Empty intersection: "No shared challenges yet" + each member's own list (no toggle).
 
 ### Today

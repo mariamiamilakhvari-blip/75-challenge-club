@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { JourneySlot } from '@/features/journey/components/journey-slot';
 import { useMyJourney } from '@/features/journey/hooks/use-my-journey';
 import { JourneyAttempt } from '@/features/journey/types/journey.types';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { JOURNEY_FINISH_DAY, JOURNEY_START_LAST_DAY } from '@/shared/const/journey.const';
 import { useDateText } from '@/shared/hooks/use-date-text';
 import { utcDate } from '@/shared/utils/date';
@@ -14,7 +15,7 @@ export const JourneySection = () => {
   const dates = useDateText();
   const { journey, error, pendingId, reload, setVisibility, remove } = useMyJourney();
   const startedOn = (attempt: JourneyAttempt) => dates.dayMonthYear(utcDate(attempt.attemptStart));
-  if (!journey) return error ? <p className="text-sm text-destructive">{error}</p> : null;
+  if (!journey) return error ? <ErrorNote>{error}</ErrorNote> : null;
 
   const slot = (attempt: JourneyAttempt, current: boolean) => (
     <div className="grid grid-cols-2 gap-3">
@@ -43,7 +44,7 @@ export const JourneySection = () => {
         <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
       </div>
       {slot(journey.current, true)}
-      {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
       {journey.history.length > 0 && (
         <div className="space-y-3 border-t pt-3">
           <h3 className="text-sm font-semibold text-muted-foreground">{t('earlier')}</h3>

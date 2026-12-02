@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useCheckout } from '@/features/billing/hooks/use-checkout';
 import { BillingPlan } from '@/features/billing/types/billing.types';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { PLAN_CURRENCY, PLAN_OPTIONS } from '@/shared/const/billing.const';
 import { cn } from '@/shared/lib/utils';
 
@@ -51,7 +52,7 @@ export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
                 <span className="flex items-center gap-2">
                   <span className="font-bold">{t(`plans.${plan.id}.name`)}</span>
                   {plan.hasBadge && (
-                    <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-primary-strong">{t(`plans.${plan.id}.badge`)}</span>
+                    <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-bold text-primary-strong">{t(`plans.${plan.id}.badge`)}</span>
                   )}
                 </span>
                 <span className="block text-xs text-muted-foreground">
@@ -66,7 +67,7 @@ export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
           );
         })}
       </div>
-      {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
       <Button
         type="button"
         disabled={pendingPlan !== null}

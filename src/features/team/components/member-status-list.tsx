@@ -11,7 +11,7 @@ type MemberStatusListProps = {
 };
 
 const STATUS_STYLES: Record<CellStatus, string> = {
-  done: 'bg-success/15 text-primary-strong',
+  done: 'bg-success-soft text-success-strong',
   pending: 'bg-muted text-muted-foreground',
   missed: 'bg-destructive/10 text-destructive',
   upcoming: 'bg-muted text-muted-foreground',

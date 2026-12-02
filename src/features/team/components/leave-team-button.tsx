@@ -14,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 
 type LeaveTeamButtonProps = {
   onLeft: () => Promise<void> | void;
@@ -40,7 +41,7 @@ export const LeaveTeamButton = ({ onLeft }: LeaveTeamButtonProps) => {
           <DialogTitle>{t('title')}</DialogTitle>
           <DialogDescription>{t('description')}</DialogDescription>
         </DialogHeader>
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && <ErrorNote>{error}</ErrorNote>}
         <DialogFooter>
           <Button variant="outline" className="rounded-full" onClick={() => setOpen(false)}>
             {t('stay')}

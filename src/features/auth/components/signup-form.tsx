@@ -12,6 +12,7 @@ import { useRegister } from '@/features/auth/hooks/use-register';
 import { useAuthStore } from '@/features/auth/hooks/useAuthStore';
 import { SignUpSchema, SignUpType } from '@/features/auth/validations/auth.validation';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import {
   Form,
   FormControl,
@@ -171,7 +172,7 @@ export const SignUpForm = () => {
             )}
           />
 
-          {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+          {error && <ErrorNote>{error}</ErrorNote>}
 
           <Button
             type="submit"

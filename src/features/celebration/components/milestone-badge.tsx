@@ -26,7 +26,7 @@ export const MilestoneBadge = ({ day }: MilestoneBadgeProps) => {
         <Icon className="size-20" />
       </span>
       <div className="space-y-2 animate-rise animate-rise-2">
-        <p className={cn('font-mono text-lg font-bold uppercase tracking-wide', trophy ? 'text-success' : 'text-primary')}>
+        <p className={cn('font-mono text-lg font-bold uppercase tracking-wide', trophy ? 'text-success-strong' : 'text-primary')}>
           {t('day', { day })}
         </p>
         <h2 id="milestone-title" className="text-4xl font-extrabold text-foreground">

@@ -21,8 +21,8 @@ export const COMPLETE_CARD_MS = 3000;
 export const CHECK_POP_MS = 300;
 export const HAPTIC_TAP_MS = 10;
 
-// brand palette only: Monarch Orange, its dark shade, Wing Light, Veil Blue
-export const CONFETTI_COLORS = [PALETTE.monarchOrange, PALETTE.monarchDark, PALETTE.wingLight, PALETTE.veilBlue];
+// brand palette only: Monarch Orange and its shades, with a little Veil Blue
+export const CONFETTI_COLORS = [PALETTE.monarchOrange, PALETTE.buttonOrange, PALETTE.monarchDark, PALETTE.veilBlue];
 export const CONFETTI_PARTICLES = 70;
 // ~1 s of flight at 60 fps
 export const CONFETTI_TICKS = 60;
@@ -31,10 +31,11 @@ export const CONFETTI_TICKS = 60;
 export const STORY_WIDTH = 1080;
 export const STORY_HEIGHT = 1920;
 export const STORY_COLORS = {
-  background: PALETTE.page,
+  background: PALETTE.white,
   accent: PALETTE.monarchOrange,
-  accentSoft: PALETTE.wingLight,
-  success: PALETTE.monarchOrange,
+  accentSoft: PALETTE.orangeTint,
+  // Day 75 trophy = completion
+  success: PALETTE.green,
   foreground: PALETTE.text,
   muted: PALETTE.mutedText,
   onAccent: PALETTE.white,

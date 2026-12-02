@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useDeleteAccount } from '@/features/profile/hooks/use-delete-account';
 import { Button } from '@/shared/components/ui/button';
 import { ConfirmDialog } from '@/shared/components/ui/confirm-dialog';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 
 export const DeleteAccountButton = () => {
   const t = useTranslations('profile');
@@ -16,7 +17,7 @@ export const DeleteAccountButton = () => {
       <Button variant="ghost" className="rounded-full text-sm font-semibold text-destructive" onClick={() => setConfirming(true)}>
         {t('deleteAccount')}
       </Button>
-      {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+      {error && <ErrorNote>{error}</ErrorNote>}
       <ConfirmDialog
         open={confirming}
         title={t('deleteTitle')}

@@ -47,7 +47,7 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
     <div
       className={cn(
         'overflow-hidden rounded-2xl border transition-colors',
-        item.done ? 'border-success/40 bg-success/10' : 'border-border bg-card'
+        item.done ? 'border-success/40 bg-success-soft' : 'border-border bg-card'
       )}
     >
       <button

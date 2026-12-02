@@ -3,6 +3,7 @@ import { PartyPopper } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { useSaveCelebrations } from '@/features/profile/hooks/use-save-celebrations';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { CELEBRATION_SETTING_OPTIONS } from '@/shared/const/celebration.const';
 import { cn } from '@/shared/lib/utils';
 
@@ -43,7 +44,7 @@ export const CelebrationsToggle = () => {
           })}
         </div>
       </div>
-      {failed && <p className="text-sm font-medium text-destructive">{t('celebrationsFailed')}</p>}
+      {failed && <ErrorNote>{t('celebrationsFailed')}</ErrorNote>}
     </div>
   );
 };

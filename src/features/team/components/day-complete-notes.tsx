@@ -20,9 +20,9 @@ export const DayCompleteNotes = ({ members }: DayCompleteNotesProps) => {
         {done.map((member) => (
           <li
             key={member.id}
-            className="flex items-center gap-3 rounded-2xl border border-success/40 bg-success/10 px-4 py-3 text-sm font-semibold text-foreground"
+            className="flex items-center gap-3 rounded-2xl border border-success/40 bg-success-soft px-4 py-3 text-sm font-semibold text-foreground"
           >
-            <CircleCheck className="size-5 shrink-0 text-success" aria-hidden />
+            <CircleCheck className="size-5 shrink-0 text-success-strong" aria-hidden />
             <span className="min-w-0 truncate">
               {t('celebration.teamDayComplete', { name: member.isMe ? t('common.you') : member.name, day: member.day })}
             </span>

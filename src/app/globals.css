@@ -16,6 +16,10 @@
   --color-veil: var(--veil);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-success-strong: var(--success-strong);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -54,11 +58,13 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Palette: Wing Light #FDDAB8 · Veil Blue #93A4B7 · Monarch Orange #D05B00 (+ shades); red only for errors.
-   brand = Monarch Orange for fills, rings, icons, done states · primary = darker orange for white-text buttons (AA 5:1)
-   · primary-strong = orange for small text on cream (AA) · accent = Wing Light highlight cards. */
+/* Palette: white + Monarch Orange #D05B00 · Veil Blue #93A4B7 · Green #4E9A5B (+ shades). No other hues, no red.
+   brand = Monarch Orange fills, rings, icons, Day number, badges · primary = darker orange behind white button text (AA 5:1)
+   · primary-strong = orange for small text (links) · accent = light orange highlight cards · secondary/muted = light Veil Blue panels
+   · veil = Veil Blue outlines / "not yet" (never as text on white) · success = green, completion ONLY
+   · destructive = dark orange errors (with AlertCircle) on warning tint. Hex mirror: src/shared/const/theme.const.ts */
 :root {
-  --background: oklch(0.980 0.014 67.7); /* #FFF7EF */
+  --background: oklch(1.000 0.000 0); /* #FFFFFF */
   --foreground: oklch(0.282 0.019 254.8); /* #232A33 */
   --card: oklch(1.000 0.000 0); /* #FFFFFF */
   --card-foreground: oklch(0.282 0.019 254.8); /* #232A33 */
@@ -67,31 +73,35 @@
   --brand: oklch(0.609 0.168 47.2); /* #D05B00 */
   --primary: oklch(0.557 0.153 47.4); /* #B85000 */
   --primary-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
-  --primary-strong: oklch(0.490 0.133 48.1); /* #9A4300 */
+  --primary-strong: oklch(0.524 0.143 48.0); /* #A94A00 */
   --primary-hover: oklch(0.524 0.143 48.0); /* #A94A00 */
-  --secondary: oklch(0.929 0.010 252.8); /* #E3E8EE */
+  --secondary: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --secondary-foreground: oklch(0.282 0.019 254.8); /* #232A33 */
   --veil: oklch(0.712 0.034 251.2); /* #93A4B7 */
-  --muted: oklch(0.957 0.006 255.5); /* #EEF1F5 */
-  --muted-foreground: oklch(0.477 0.036 254.5); /* #4F5E71 */
-  --accent: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --muted: oklch(0.969 0.005 258.3); /* #F3F5F8 */
+  --muted-foreground: oklch(0.536 0.039 253.9); /* #5E6F84 */
+  --accent: oklch(0.965 0.018 59.5); /* #FDF1E8 */
   --accent-foreground: oklch(0.282 0.019 254.8); /* #232A33 */
-  --destructive: oklch(0.543 0.174 29.7); /* #C0392B */
-  --success: oklch(0.609 0.168 47.2); /* #D05B00 */
+  --destructive: oklch(0.524 0.143 48.0); /* #A94A00 */
+  --warning: oklch(0.965 0.018 59.5); /* #FDF1E8 */
+  --warning-foreground: oklch(0.524 0.143 48.0); /* #A94A00 */
+  --success: oklch(0.621 0.121 147.8); /* #4E9A5B */
   --success-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
+  --success-soft: oklch(0.947 0.022 149.7); /* #E4F2E6 */
+  --success-strong: oklch(0.475 0.100 147.7); /* #2F6B3A */
   --border: oklch(0.929 0.010 252.8); /* #E3E8EE */
-  --input: oklch(0.712 0.034 251.2); /* #93A4B7 */
+  --input: oklch(0.650 0.038 252.4); /* #7F91A6 (Veil Blue shade, 3:1 on white) */
   --ring: oklch(0.609 0.168 47.2); /* #D05B00 */
   --chart-1: oklch(0.609 0.168 47.2); /* #D05B00 */
   --chart-2: oklch(0.712 0.034 251.2); /* #93A4B7 */
-  --chart-3: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --chart-3: oklch(0.621 0.121 147.8); /* #4E9A5B */
   --chart-4: oklch(0.524 0.143 48.0); /* #A94A00 */
   --chart-5: oklch(0.536 0.039 253.9); /* #5E6F84 */
-  --sidebar: oklch(0.990 0.008 73.7); /* #FFFBF6 */
+  --sidebar: oklch(1.000 0.000 0); /* #FFFFFF */
   --sidebar-foreground: oklch(0.282 0.019 254.8); /* #232A33 */
   --sidebar-primary: oklch(0.557 0.153 47.4); /* #B85000 */
   --sidebar-primary-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
-  --sidebar-accent: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --sidebar-accent: oklch(0.965 0.018 59.5); /* #FDF1E8 */
   --sidebar-accent-foreground: oklch(0.282 0.019 254.8); /* #232A33 */
   --sidebar-border: oklch(0.929 0.010 252.8); /* #E3E8EE */
   --sidebar-ring: oklch(0.609 0.168 47.2); /* #D05B00 */
@@ -100,40 +110,44 @@
 
 .dark {
   --background: oklch(0.242 0.015 256.8); /* #1B2027 */
-  --foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --card: oklch(0.282 0.019 254.8); /* #232A33 */
-  --card-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --card-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --popover: oklch(0.282 0.019 254.8); /* #232A33 */
-  --popover-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
-  --brand: oklch(0.609 0.168 47.2); /* #D05B00 */
+  --popover-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
+  --brand: oklch(0.689 0.163 50.6); /* #E8782A */
   --primary: oklch(0.689 0.163 50.6); /* #E8782A */
   --primary-foreground: oklch(0.242 0.015 256.8); /* #1B2027 */
-  --primary-strong: oklch(0.729 0.148 53.0); /* #EE8A44 */
+  --primary-strong: oklch(0.772 0.125 58.1); /* #F0A060 */
   --primary-hover: oklch(0.729 0.148 53.0); /* #EE8A44 */
   --secondary: oklch(0.333 0.023 253.6); /* #2E3742 */
-  --secondary-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --secondary-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --veil: oklch(0.712 0.034 251.2); /* #93A4B7 */
   --muted: oklch(0.318 0.021 254.1); /* #2B333D */
   --muted-foreground: oklch(0.712 0.034 251.2); /* #93A4B7 */
-  --accent: oklch(0.301 0.033 56.3); /* #3B2A1E */
-  --accent-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
-  --destructive: oklch(0.665 0.159 28.1); /* #E5675A */
-  --success: oklch(0.609 0.168 47.2); /* #D05B00 */
-  --success-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
+  --accent: oklch(0.306 0.027 57.0); /* #3A2C22 */
+  --accent-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
+  --destructive: oklch(0.772 0.125 58.1); /* #F0A060 */
+  --warning: oklch(0.306 0.027 57.0); /* #3A2C22 */
+  --warning-foreground: oklch(0.772 0.125 58.1); /* #F0A060 */
+  --success: oklch(0.721 0.115 148.6); /* #6FB97C */
+  --success-foreground: oklch(0.242 0.015 256.8); /* #1B2027 */
+  --success-soft: oklch(0.321 0.047 151.6); /* #203A27 */
+  --success-strong: oklch(0.826 0.085 149.8); /* #9FD6A9 */
   --border: oklch(0.360 0.025 253.2); /* #343E4A */
   --input: oklch(0.449 0.030 255.7); /* #4A5666 */
   --ring: oklch(0.689 0.163 50.6); /* #E8782A */
   --chart-1: oklch(0.689 0.163 50.6); /* #E8782A */
   --chart-2: oklch(0.712 0.034 251.2); /* #93A4B7 */
-  --chart-3: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --chart-3: oklch(0.721 0.115 148.6); /* #6FB97C */
   --chart-4: oklch(0.609 0.168 47.2); /* #D05B00 */
   --chart-5: oklch(0.536 0.039 253.9); /* #5E6F84 */
   --sidebar: oklch(0.282 0.019 254.8); /* #232A33 */
-  --sidebar-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --sidebar-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --sidebar-primary: oklch(0.689 0.163 50.6); /* #E8782A */
   --sidebar-primary-foreground: oklch(0.242 0.015 256.8); /* #1B2027 */
-  --sidebar-accent: oklch(0.301 0.033 56.3); /* #3B2A1E */
-  --sidebar-accent-foreground: oklch(0.909 0.059 66.1); /* #FDDAB8 */
+  --sidebar-accent: oklch(0.306 0.027 57.0); /* #3A2C22 */
+  --sidebar-accent-foreground: oklch(0.969 0.005 258.3); /* #F3F5F8 */
   --sidebar-border: oklch(0.360 0.025 253.2); /* #343E4A */
   --sidebar-ring: oklch(0.689 0.163 50.6); /* #E8782A */
 }

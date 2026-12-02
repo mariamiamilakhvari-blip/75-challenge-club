@@ -48,7 +48,7 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
                     <span
                       className={cn(
                         'flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold',
-                        m.status === 'completed' ? 'bg-success/15 text-primary-strong' : 'bg-muted text-muted-foreground'
+                        m.status === 'completed' ? 'bg-success-soft text-success-strong' : 'bg-muted text-muted-foreground'
                       )}
                     >
                       {m.status === 'completed' && <CheckCircle2 className="size-3.5" aria-hidden />}

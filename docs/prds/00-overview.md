@@ -20,7 +20,7 @@ Mobile-first web app (Next.js 16, MongoDB, NextAuth credentials). Max width ~`ma
 - AI: OpenRouter (`OPENROUTER_MODEL`, default `openrouter/free`) used ONLY for challenge suggestions in onboarding (PRD 06). No other AI features.
 - DB: MongoDB Atlas via `MONGO_URI`.
 - Teams: user in max ONE team at a time; team max 6 members; can leave.
-- Design: warm & energetic — off-white base, coral accent, Plus Jakarta Sans (+ Noto Sans Georgian for Georgian text).
+- Design: white background + 3 colours — Monarch Orange #D05B00 (actions, progress), Veil Blue #93A4B7 (secondary, "not yet"), Green #4E9A5B (completion only); errors in dark orange with an alert icon (no red). Tokens in `src/app/globals.css`, hex in `src/shared/const/theme.const.ts`. Plus Jakarta Sans (+ Noto Sans Georgian for Georgian text).
 - Languages: Georgian (default) and English, chosen per user and saved on the profile (PRD 10).
 - Timezone: stored per user (browser `Intl` tz at signup); "today" and "midnight" evaluated in user tz.
 

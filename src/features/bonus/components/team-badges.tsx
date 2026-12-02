@@ -22,8 +22,8 @@ export const TeamBadges = ({ badges }: TeamBadgesProps) => {
       <ul className="flex flex-wrap gap-4">
         {badges.map((badge) => (
           <li key={badge.key} className="flex w-20 flex-col items-center gap-1.5 text-center">
-            <span className="flex size-12 items-center justify-center rounded-full border-2 border-success bg-success/15">
-              <BonusIcon icon={badge.icon} />
+            <span className="flex size-12 items-center justify-center rounded-full border-2 border-success bg-success-soft">
+              <BonusIcon icon={badge.icon} className="text-success-strong" />
             </span>
             <span className="text-xs font-semibold leading-tight">{badge.title}</span>
           </li>

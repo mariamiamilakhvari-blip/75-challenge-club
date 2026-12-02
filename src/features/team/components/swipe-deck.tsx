@@ -102,8 +102,8 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
           <ProfileCard card={card} />
           <span
             className={cn(
-              'pointer-events-none absolute left-5 top-5 -rotate-12 rounded-lg border-4 border-success px-3 py-1',
-              'text-2xl font-extrabold tracking-widest text-success transition-opacity',
+              'pointer-events-none absolute left-5 top-5 -rotate-12 rounded-lg border-4 border-brand px-3 py-1',
+              'text-2xl font-extrabold tracking-widest text-primary-strong transition-opacity',
               exit === 'right' ? 'opacity-100' : stampOpacity(dx)
             )}
             aria-hidden
@@ -112,8 +112,8 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
           </span>
           <span
             className={cn(
-              'pointer-events-none absolute right-5 top-5 rotate-12 rounded-lg border-4 border-destructive px-3 py-1',
-              'text-2xl font-extrabold tracking-widest text-destructive transition-opacity',
+              'pointer-events-none absolute right-5 top-5 rotate-12 rounded-lg border-4 border-veil px-3 py-1',
+              'text-2xl font-extrabold tracking-widest text-muted-foreground transition-opacity',
               exit === 'left' ? 'opacity-100' : stampOpacity(-dx)
             )}
             aria-hidden

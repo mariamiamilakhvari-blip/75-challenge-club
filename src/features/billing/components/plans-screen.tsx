@@ -37,8 +37,8 @@ export const PlansScreen = () => {
       <PageHeader title={t('profile.plans')} subtitle={t('billing.screen.subtitle')} />
       <div className="space-y-5">
         {justPaid && (
-          <div role="status" className="animate-rise flex items-start gap-3 rounded-2xl bg-success/15 p-4 text-sm">
-            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
+          <div role="status" className="animate-rise flex items-start gap-3 rounded-2xl bg-success-soft p-4 text-sm">
+            <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success-strong" aria-hidden />
             <div>
               <p className="font-bold text-foreground">{t('billing.screen.paid')}</p>
               <p className="text-muted-foreground">

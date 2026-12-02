@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { MilestoneBadge } from '@/features/celebration/components/milestone-badge';
 import { useMilestoneShare } from '@/features/celebration/hooks/use-milestone-share';
 import { Button } from '@/shared/components/ui/button';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { MilestoneDay } from '@/shared/const/celebration.const';
 
 type MilestoneScreenProps = {
@@ -37,7 +38,7 @@ export const MilestoneScreen = ({ day, onClose }: MilestoneScreenProps) => {
         <MilestoneBadge day={day} />
       </div>
       <div className="w-full max-w-md space-y-3 pb-8 animate-rise animate-rise-3">
-        {error && <p className="text-center text-sm font-medium text-destructive">{error}</p>}
+        {error && <ErrorNote className="justify-center">{error}</ErrorNote>}
         <Button
           type="button"
           variant="outline"

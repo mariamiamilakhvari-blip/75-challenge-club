@@ -9,6 +9,7 @@ import { JourneyPhoto } from '@/features/journey/types/journey.types';
 import { Button } from '@/shared/components/ui/button';
 import { ConfirmDialog } from '@/shared/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/shared/components/ui/dialog';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { JOURNEY_FINISH_DAY, JourneyKind, JourneyVisibility } from '@/shared/const/journey.const';
 
 type JourneyUploadDialogProps = {
@@ -56,7 +57,7 @@ export const JourneyUploadDialog = ({ kind, file, onClose, onUploaded }: Journey
             />
           )}
           <VisibilityPicker value={visibility} onChange={setVisibility} />
-          {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+          {error && <ErrorNote>{error}</ErrorNote>}
           <div className="flex gap-2">
             <Button variant="outline" className="h-12 flex-1 rounded-full" disabled={busy} onClick={onClose}>
               {tc('cancel')}

@@ -10,6 +10,7 @@ import { useDayProposalActions } from '@/features/team/hooks/use-day-proposal-ac
 import { usePlanActions } from '@/features/team/hooks/use-plan-actions';
 import { TeamBoard } from '@/features/team/types/team.types';
 import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { doneCount } from '@/shared/utils/team-view';
@@ -66,7 +67,7 @@ export const ChallengeSheet = ({ board, challengeKey, plans, proposals, joinPend
             <section className="flex flex-col gap-3">
               <h3 className="text-sm font-semibold text-muted-foreground">{t('plansComments')}</h3>
               <PlanForm challengeKey={row.key} busy={plans.pending === 'create'} onSubmit={plans.createPlan} />
-              {error && <p className="text-sm font-medium text-destructive">{error}</p>}
+              {error && <ErrorNote>{error}</ErrorNote>}
               {challengePlans.length + comments.length === 0 ? (
                 <p className="text-center text-sm text-muted-foreground">{t('sheet.empty')}</p>
               ) : (

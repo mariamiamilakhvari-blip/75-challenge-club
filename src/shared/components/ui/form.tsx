@@ -1,5 +1,6 @@
 'use client'
 
+import { AlertCircle } from 'lucide-react'
 import { Slot } from 'radix-ui'
 import * as React from 'react'
 import {
@@ -148,10 +149,11 @@ function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn('text-sm text-destructive', className)}
+      className={cn('flex items-start gap-1.5 text-sm text-destructive', className)}
       {...props}
     >
-      {body}
+      <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <span>{body}</span>
     </p>
   )
 }
