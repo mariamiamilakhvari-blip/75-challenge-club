@@ -37,6 +37,10 @@
       "plans": {
         "title": "Plans",
         "description": "Full access to check-ins, your team and Discover."
+      },
+      "offline": {
+        "title": "Offline",
+        "description": "No internet connection."
       }
     }
   },
@@ -874,5 +878,18 @@
     "weekdayDayMonth": "{weekday}, {month} {day}",
     "weekdayDay": "{weekday} {day}",
     "weekdayTime": "{weekday} {time}"
+  },
+  "pwa": {
+    "install": {
+      "title": "Install the app",
+      "text": "Open it from your home screen, like any app.",
+      "button": "Install",
+      "dismiss": "Not now",
+      "iosHint": "Tap Share, then Add to Home Screen"
+    },
+    "offline": {
+      "title": "No internet connection",
+      "text": "Check your connection and try again."
+    }
   }
 }

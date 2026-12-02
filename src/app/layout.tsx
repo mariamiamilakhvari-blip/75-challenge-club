@@ -3,7 +3,9 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
 
+import { ServiceWorkerRegister } from '@/shared/components/layout/service-worker-register';
 import { APP_NAME } from '@/shared/const/app.const';
+import { APP_SHORT_NAME, PWA_ICONS } from '@/shared/const/pwa.const';
 import { PALETTE } from '@/shared/const/theme.const';
 import { i18n } from '@/shared/lib/i18n';
 import { ThemeProvider } from '@/shared/providers/theme-provider';
@@ -53,6 +55,13 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('pages.home.title'), template: `%s · ${APP_NAME}` },
     description: t('description'),
     applicationName: APP_NAME,
+    appleWebApp: { capable: true, title: APP_SHORT_NAME, statusBarStyle: 'default' },
+    icons: {
+      icon: [{ url: '/favicon.ico' }, { url: PWA_ICONS.icon192, sizes: '192x192', type: 'image/png' }],
+      apple: [{ url: PWA_ICONS.apple, sizes: '180x180' }],
+    },
+    // older iOS versions only read the apple-prefixed tag
+    other: { 'apple-mobile-web-app-capable': 'yes' },
     openGraph: { siteName: APP_NAME, locale: OG_LOCALES[locale], type: 'website' },
   };
 }
@@ -66,9 +75,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       className={`${jakarta.variable} ${jakartaHeading.variable} ${georgian.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-background">
         <NextIntlClientProvider locale={locale} messages={i18n.clientMessages(locale)}>
           <ThemeProvider>{children}</ThemeProvider>
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>
