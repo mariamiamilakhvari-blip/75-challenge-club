@@ -77,7 +77,7 @@ export const SharedDaysPanel = ({ row, members, pending, onPropose, onRespond }:
               )}
             </div>
           )}
-          {proposal.myResponse === 'accepted' && <p className="text-xs font-semibold text-success">{t('team.sharedDays.following')}</p>}
+          {proposal.myResponse === 'accepted' && <p className="text-xs font-semibold text-primary-strong">{t('team.sharedDays.following')}</p>}
         </div>
       )}
 

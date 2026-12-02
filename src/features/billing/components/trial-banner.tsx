@@ -16,11 +16,11 @@ export const TrialBanner = () => {
   return (
     <Link
       href={PLANS_ROUTE}
-      className="flex items-center gap-2 rounded-2xl bg-primary/10 px-4 py-3 text-sm transition-colors hover:bg-primary/15"
+      className="flex items-center gap-2 rounded-2xl bg-accent px-4 py-3 text-sm transition-colors hover:bg-accent/80"
     >
-      <Sparkles className="size-4 shrink-0 text-primary" aria-hidden />
+      <Sparkles className="size-4 shrink-0 text-primary-strong" aria-hidden />
       <span className="flex-1 font-medium">{t('billing.banner.trial', { days: t('common.daysLeft', { count: billing.daysLeft }) })}</span>
-      <span className="shrink-0 font-semibold text-primary">{t('billing.banner.seePlans')}</span>
+      <span className="shrink-0 font-semibold text-primary-strong">{t('billing.banner.seePlans')}</span>
     </Link>
   );
 };

@@ -12,7 +12,7 @@ type BonusGuideProps = {
   bonus: Pick<UnlockedBonus, 'tip' | 'grow' | 'question' | 'note' | 'safety'>;
 };
 
-const ICON_CLASS = 'size-5 shrink-0 text-primary';
+const ICON_CLASS = 'size-5 shrink-0 text-brand';
 
 const Line = ({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) => (
   <li className="flex items-start gap-2.5">
@@ -49,7 +49,7 @@ export const BonusGuide = ({ bonus }: BonusGuideProps) => {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-1 rounded-full text-sm font-semibold text-primary active:scale-95"
+        className="flex items-center gap-1 rounded-full text-sm font-semibold text-primary-strong active:scale-95"
       >
         {open ? t('lessLabel') : t('moreLabel')}
         <ChevronDown aria-hidden="true" strokeWidth={2} className={cn(ICON_CLASS, 'motion-safe:transition-transform', open && 'rotate-180')} />

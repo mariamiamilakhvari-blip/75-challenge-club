@@ -40,11 +40,11 @@ export const DayCounter = ({
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
   return (
-    <Card className="gap-4 rounded-2xl border-0 bg-primary/10 px-6 py-6 shadow-none animate-rise animate-rise-1">
+    <Card className="gap-4 rounded-2xl border-0 bg-accent px-6 py-6 shadow-none animate-rise animate-rise-1">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('common.day')}</p>
-          <p className="font-mono text-7xl font-bold leading-none text-foreground">{day}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary-strong">{t('common.day')}</p>
+          <p className="font-mono text-7xl font-bold leading-none text-brand">{day}</p>
         </div>
         <div className="flex flex-col items-end gap-2">
           {todayTotal > 0 && <TodayRing done={todayDone} total={todayTotal} />}

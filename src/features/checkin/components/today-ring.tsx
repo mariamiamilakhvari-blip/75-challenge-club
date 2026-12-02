@@ -16,7 +16,7 @@ export const TodayRing = ({ done, total }: TodayRingProps) => {
   return (
     <div role="img" aria-label={t('todayProgress', { done, total })} className="relative size-16 shrink-0">
       <svg viewBox="0 0 36 36" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="4" className="stroke-primary/15" />
+        <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="4" className="stroke-veil/40" />
         <circle
           cx="18"
           cy="18"
@@ -29,7 +29,7 @@ export const TodayRing = ({ done, total }: TodayRingProps) => {
           strokeLinecap={percent === 0 ? 'butt' : 'round'}
           className={cn(
             'transition-all duration-500 ease-out motion-reduce:transition-none',
-            allDone ? 'stroke-success' : 'stroke-primary'
+            allDone ? 'stroke-success' : 'stroke-brand'
           )}
         />
       </svg>

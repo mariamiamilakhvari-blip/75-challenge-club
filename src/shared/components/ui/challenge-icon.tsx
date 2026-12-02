@@ -39,5 +39,5 @@ type ChallengeIconProps = {
 // one look everywhere: size-5, stroke 2, coral by default
 export const ChallengeIcon = ({ challengeKey, className }: ChallengeIconProps) => {
   const Icon = ICONS[challengeIconId(challengeKey)];
-  return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-primary', className)} />;
+  return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-brand', className)} />;
 };

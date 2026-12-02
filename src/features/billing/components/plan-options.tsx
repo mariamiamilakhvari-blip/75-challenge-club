@@ -51,7 +51,7 @@ export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
                 <span className="flex items-center gap-2">
                   <span className="font-bold">{t(`plans.${plan.id}.name`)}</span>
                   {plan.hasBadge && (
-                    <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-success">{t(`plans.${plan.id}.badge`)}</span>
+                    <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-primary-strong">{t(`plans.${plan.id}.badge`)}</span>
                   )}
                 </span>
                 <span className="block text-xs text-muted-foreground">

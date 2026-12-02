@@ -10,8 +10,8 @@ type MemberAvatarProps = {
 
 const STATUS_CLASS: Record<CellStatus, string> = {
   done: 'bg-success text-success-foreground',
-  pending: 'bg-muted text-muted-foreground',
-  missed: 'bg-muted text-muted-foreground opacity-60',
+  pending: 'bg-card text-muted-foreground ring-veil',
+  missed: 'bg-destructive/10 text-destructive',
   upcoming: 'bg-muted text-muted-foreground opacity-60',
 };
 

@@ -63,7 +63,7 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
           key={pops}
           className={cn(
             'flex size-9 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-            item.done ? 'border-success bg-success text-success-foreground' : 'border-muted-foreground/40',
+            item.done ? 'border-success bg-success text-success-foreground' : 'border-veil',
             item.done && pops > 0 && 'animate-check-pop'
           )}
         >

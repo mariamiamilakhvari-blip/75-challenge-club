@@ -9,7 +9,7 @@ export const NoTeamState = () => {
 
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed bg-card px-6 py-12 text-center animate-rise">
-      <div className="flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <div className="flex size-14 items-center justify-center rounded-full bg-accent text-brand">
         <Users className="size-7" aria-hidden />
       </div>
       <div>

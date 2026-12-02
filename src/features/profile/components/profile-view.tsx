@@ -53,7 +53,7 @@ export const ProfileView = () => {
         {profile.interests.length > 0 && (
           <ul className="mt-4 flex flex-wrap gap-2">
             {profile.interests.map((interest) => (
-              <li key={interest} className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              <li key={interest} className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
                 {interestLabel(interest)}
               </li>
             ))}

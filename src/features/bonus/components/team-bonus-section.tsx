@@ -29,7 +29,7 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
         {t('heading')}
       </h2>
       {bonuses.map((bonus) => (
-        <div key={bonus.key} className="space-y-3 rounded-2xl border-2 border-primary bg-primary/10 p-4">
+        <div key={bonus.key} className="space-y-3 rounded-2xl border-2 border-brand bg-accent p-4">
           <p className="flex items-center gap-2 font-bold">
             <BonusIcon icon={bonus.icon} />
             {bonus.title}
@@ -48,7 +48,7 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
                     <span
                       className={cn(
                         'flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold',
-                        m.status === 'completed' ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground'
+                        m.status === 'completed' ? 'bg-success/15 text-primary-strong' : 'bg-muted text-muted-foreground'
                       )}
                     >
                       {m.status === 'completed' && <CheckCircle2 className="size-3.5" aria-hidden />}

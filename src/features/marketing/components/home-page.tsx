@@ -25,7 +25,7 @@ export const HomePage = () => {
 
       <main className="mx-auto w-full max-w-md flex-1 px-4">
         <section className="pb-10 pt-8">
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-primary-strong">
             <Flame className="size-3.5" aria-hidden="true" />
             {t('eyebrow')}
           </p>
@@ -68,7 +68,7 @@ export const HomePage = () => {
                   key={item.step}
                   className={cn('animate-rise flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm', STAGGER[index])}
                 >
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>

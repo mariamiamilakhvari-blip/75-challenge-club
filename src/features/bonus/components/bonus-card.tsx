@@ -53,11 +53,11 @@ export const BonusCard = ({
       aria-label={t('sectionLabel')}
       className={cn(
         'space-y-4 rounded-2xl border-2 p-5 shadow-sm',
-        completed ? 'border-success bg-success/10' : 'border-primary bg-primary/10',
+        completed ? 'border-success bg-success/10' : 'border-brand bg-accent',
         fresh ? 'animate-pop' : 'animate-rise'
       )}
     >
-      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary-strong">
         <BonusIcon />
         {fresh ? t('unlocked') : t('dayBonus', { day: bonus.unlockDay })}
       </p>
@@ -85,7 +85,7 @@ export const BonusCard = ({
 
       {completed ? (
         <div className="space-y-2">
-          <p className="flex items-center gap-2 font-bold text-success">
+          <p className="flex items-center gap-2 font-bold text-primary-strong">
             <CheckCircle2 className="size-5" aria-hidden />
             {t('complete')}
           </p>
@@ -99,7 +99,7 @@ export const BonusCard = ({
         <>
           <p className="text-xs font-semibold text-muted-foreground">{deadline}</p>
           {streak && bonus.checkedToday ? (
-            <p className="flex items-center gap-2 text-sm font-semibold text-success">
+            <p className="flex items-center gap-2 text-sm font-semibold text-primary-strong">
               <CheckCircle2 className="size-4" aria-hidden />
               {t('morningChecked')}
             </p>

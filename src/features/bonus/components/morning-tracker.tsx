@@ -16,7 +16,7 @@ export const MorningTracker = ({ tracker, required }: MorningTrackerProps) => {
     <div className="space-y-2">
       <div className="flex items-center justify-between text-xs font-semibold">
         <span>{t('mornings')}</span>
-        <span className="font-mono text-primary">
+        <span className="font-mono text-primary-strong">
           {done}/{required}
         </span>
       </div>
@@ -26,7 +26,7 @@ export const MorningTracker = ({ tracker, required }: MorningTrackerProps) => {
             key={i}
             className={cn(
               'flex aspect-square items-center justify-center rounded-full font-mono text-xs font-bold',
-              checked ? 'bg-success text-white' : 'border-2 border-dashed border-primary/40 text-muted-foreground'
+              checked ? 'bg-success text-success-foreground' : 'border-2 border-dashed border-veil text-muted-foreground'
             )}
           >
             {checked ? <Check className="size-4" strokeWidth={3} aria-label={t('morningDone', { n: i + 1 })} /> : i + 1}

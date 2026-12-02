@@ -85,7 +85,7 @@ export const BonusJournalForm = ({ bonus, busy, saved, onSave }: BonusJournalFor
           <Button type="submit" variant="outline" disabled={busy} className="h-10 rounded-full px-6 font-semibold active:scale-95">
             {busy ? tc('saving') : t('saveJournal')}
           </Button>
-          {saved && !form.formState.isDirty && <span className="text-xs font-semibold text-success">{t('journalSaved')}</span>}
+          {saved && !form.formState.isDirty && <span className="text-xs font-semibold text-primary-strong">{t('journalSaved')}</span>}
         </div>
       </form>
     </Form>

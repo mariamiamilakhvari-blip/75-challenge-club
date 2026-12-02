@@ -4,11 +4,12 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
 
 import { APP_NAME } from '@/shared/const/app.const';
+import { PALETTE } from '@/shared/const/theme.const';
 import { i18n } from '@/shared/lib/i18n';
 import { ThemeProvider } from '@/shared/providers/theme-provider';
 import { parseLocale } from '@/shared/utils/locale';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import './globals.css';
 
@@ -37,6 +38,13 @@ const geistMono = Geist_Mono({
 });
 
 const OG_LOCALES = { ka: 'ka_GE', en: 'en_US' } as const;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: PALETTE.monarchOrange },
+    { media: '(prefers-color-scheme: dark)', color: PALETTE.darkPage },
+  ],
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = parseLocale(await getLocale()) ?? 'ka';

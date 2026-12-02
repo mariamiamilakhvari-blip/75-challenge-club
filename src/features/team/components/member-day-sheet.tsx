@@ -65,7 +65,7 @@ export const MemberDaySheet = ({ member, grid, todayIndex, onOpenChallenge, onCl
                             <span
                               className={cn(
                                 'flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold',
-                                done ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground'
+                                done ? 'bg-success/15 text-primary-strong' : 'bg-muted text-muted-foreground'
                               )}
                             >
                               {done && <Check className="size-3" aria-hidden />}

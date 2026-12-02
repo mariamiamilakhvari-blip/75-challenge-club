@@ -9,7 +9,7 @@ type DayLettersProps = {
   days: number[];
 };
 
-const PILL = 'rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary';
+const PILL = 'rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-primary-strong';
 
 export const DayLetters = ({ challengeKey, days }: DayLettersProps) => {
   const t = useTranslations();

@@ -11,7 +11,7 @@ type MyJournalProps = {
   journal: BonusJournal;
 };
 
-const ICON_CLASS = 'size-5 shrink-0 text-primary';
+const ICON_CLASS = 'size-5 shrink-0 text-brand';
 
 /** Day 75 summary (collapsed): the Day 15 letter, every reflection answer and the next goal. Owner only. */
 export const MyJournal = ({ journal }: MyJournalProps) => {
@@ -65,8 +65,8 @@ export const MyJournal = ({ journal }: MyJournalProps) => {
             </ul>
           )}
           {journal.goal && (
-            <div className="space-y-1 rounded-xl bg-primary/10 p-3">
-              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary">
+            <div className="space-y-1 rounded-xl bg-accent p-3">
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary-strong">
                 <Target aria-hidden="true" strokeWidth={2} className={ICON_CLASS} />
                 {t('goal')}
               </p>

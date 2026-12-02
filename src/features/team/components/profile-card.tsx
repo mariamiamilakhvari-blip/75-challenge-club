@@ -43,7 +43,7 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
         </Badge>
       </div>
 
-      <p className="w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary">
+      <p className="w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-bold text-primary-strong">
         {t('overlap', { challenges: card.sharedChallenges, days: card.sharedDays })}
       </p>
 
@@ -67,7 +67,7 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
               key={c.key}
               className={cn(
                 'flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm',
-                isShared ? 'border-primary/40 bg-primary/10 font-semibold text-primary' : 'text-foreground'
+                isShared ? 'border-primary/40 bg-primary/10 font-semibold text-primary-strong' : 'text-foreground'
               )}
             >
               <span className="flex min-w-0 items-center gap-2">

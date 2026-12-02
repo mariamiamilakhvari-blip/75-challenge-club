@@ -20,5 +20,5 @@ type BonusIconProps = {
 // same look as ChallengeIcon: size-5, stroke 2, coral by default
 export const BonusIcon = ({ icon, className }: BonusIconProps) => {
   const Icon = (icon && ICONS[icon]) || Gift;
-  return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-primary', className)} />;
+  return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-brand', className)} />;
 };

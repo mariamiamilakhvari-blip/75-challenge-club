@@ -26,13 +26,13 @@ export const ProgressAvatar = ({ name, done, total, highlight = false }: Progres
           strokeLinecap={percent > 0 ? 'round' : 'butt'}
           pathLength={100}
           strokeDasharray={`${percent} 100`}
-          className={cn('transition-all duration-700 motion-reduce:transition-none', complete ? 'stroke-success' : 'stroke-primary')}
+          className={cn('transition-all duration-700 motion-reduce:transition-none', complete ? 'stroke-success' : 'stroke-brand')}
         />
       </svg>
       <span
         className={cn(
           'flex size-12 items-center justify-center rounded-full text-base font-bold',
-          highlight ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary'
+          highlight ? 'bg-primary text-primary-foreground' : 'bg-accent text-primary-strong'
         )}
       >
         {initials(name)}

@@ -57,7 +57,7 @@ const DayPicker = ({ kind, days, requiredDays, onToggleDay, onSelectAllDays }: D
           onClick={onSelectAllDays}
           className={cn(
             'h-9 w-full rounded-full text-xs font-bold transition-all active:scale-95',
-            everyDay ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground hover:bg-muted/70'
+            everyDay ? 'bg-primary/15 text-primary-strong' : 'bg-muted text-muted-foreground hover:bg-muted/70'
           )}
         >
           {t('common.everyDay')}
@@ -112,7 +112,7 @@ export const ChallengeCard = ({
             </span>
           )}
           {!required && suggested && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary-strong">
               <Sparkles className="size-3" aria-hidden="true" />
               {t('picker.suggestedBadge')}
             </span>

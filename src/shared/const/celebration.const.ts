@@ -1,3 +1,5 @@
+import { PALETTE } from '@/shared/const/theme.const';
+
 // Celebrations (PRD 11). Ids and numbers only: texts live in messages/*.json under `celebration`.
 
 // full-screen milestone days, shown once per attempt
@@ -19,8 +21,8 @@ export const COMPLETE_CARD_MS = 3000;
 export const CHECK_POP_MS = 300;
 export const HAPTIC_TAP_MS = 10;
 
-// brand colors only: coral, lighter coral, success green, warm off-white
-export const CONFETTI_COLORS = ['#FF6B4A', '#FF9E85', '#45B164', '#FFF8F2'];
+// brand palette only: Monarch Orange, its dark shade, Wing Light, Veil Blue
+export const CONFETTI_COLORS = [PALETTE.monarchOrange, PALETTE.monarchDark, PALETTE.wingLight, PALETTE.veilBlue];
 export const CONFETTI_PARTICLES = 70;
 // ~1 s of flight at 60 fps
 export const CONFETTI_TICKS = 60;
@@ -29,13 +31,13 @@ export const CONFETTI_TICKS = 60;
 export const STORY_WIDTH = 1080;
 export const STORY_HEIGHT = 1920;
 export const STORY_COLORS = {
-  background: '#FFF8F2',
-  accent: '#FF6B4A',
-  accentSoft: '#FFE3DA',
-  success: '#45B164',
-  foreground: '#1C1512',
-  muted: '#73665F',
-  onAccent: '#FFFFFF',
+  background: PALETTE.page,
+  accent: PALETTE.monarchOrange,
+  accentSoft: PALETTE.wingLight,
+  success: PALETTE.monarchOrange,
+  foreground: PALETTE.text,
+  muted: PALETTE.mutedText,
+  onAccent: PALETTE.white,
 };
 
 // Lucide icon paths (24×24 viewBox, stroke 2) so the share image draws the same icons as the UI

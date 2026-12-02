@@ -28,7 +28,7 @@ export const TeammatesStrip = ({ teammates }: TeammatesStripProps) => {
     return (
       <Link href="/discover" className="block animate-rise animate-rise-3">
         <Card className="flex-row items-center gap-4 rounded-2xl px-5 py-5 transition-all hover:border-primary/40 active:scale-95">
-          <span className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <span className="flex size-10 items-center justify-center rounded-full bg-accent text-brand">
             <Users className="size-5" />
           </span>
           <span className="flex-1">
