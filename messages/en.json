@@ -692,9 +692,13 @@
     "unavailable": "That person is no longer available.",
     "joinFailed": "Could not join. Try again.",
     "empty": {
-      "title": "No more people right now",
-      "text": "Check back later, or take another look at people you skipped.",
-      "reset": "Show skipped again"
+      "title": "No one else found",
+      "text": "No one with your challenges yet. Try later or invite a friend.",
+      "reset": "See skipped people",
+      "invite": "Invite a friend",
+      "inviteText": "Join me on 75 Challenge Club — 75 days, one habit stack, a team that shows up.",
+      "inviteCopied": "Link copied — send it to a friend.",
+      "inviteFailed": "Could not share the link. Try again."
     },
     "card": {
       "teamOf": "Team of {count}",
