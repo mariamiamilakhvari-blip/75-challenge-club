@@ -1,5 +1,6 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
 import { buildTodayBonus } from '@/features/bonus/service/bonus.service';
+import { buildTodayCelebrations } from '@/features/celebration/service/celebration.service';
 import { checkInRepository } from '@/features/checkin/repository/checkin.repository';
 import { CheckInDocument } from '@/features/checkin/schema/checkin.schema';
 import { TeammateProgress, TodayItem, TodayView } from '@/features/checkin/types/checkin.types';
@@ -113,6 +114,7 @@ export async function getTodayService(userId: string, locale: Locale): Promise<S
       teammates,
       bonus,
       journey,
+      celebrations: buildTodayCelebrations(user),
     },
     status: 200,
   };

@@ -10,6 +10,15 @@ const UserChallengeSchema = new Schema(
   { _id: false }
 );
 
+// a full-screen milestone the user already saw; attempt = streakStart of that attempt
+const SeenMilestoneSchema = new Schema(
+  {
+    attempt: { type: String, required: true },
+    day: { type: Number, required: true },
+  },
+  { _id: false }
+);
+
 const UserSchema = new Schema(
   {
     name: { type: String, required: true },
@@ -29,6 +38,9 @@ const UserSchema = new Schema(
     streakStart: { type: String, required: false, default: '' },
     lastEvaluated: { type: String, required: false, default: '' },
     skipped: { type: [Schema.Types.ObjectId], required: true, default: [] },
+    // Profile → Settings → Celebrations (confetti, day-complete card, milestone screens)
+    celebrations: { type: Boolean, required: false, default: true },
+    milestonesSeen: { type: [SeenMilestoneSchema], required: true, default: [] },
     // billing (Dodo Payments); the in-app trial runs from createdAt
     subscriptionStatus: {
       type: String,

@@ -60,6 +60,12 @@ export const profileRepository = {
     await UserModel.updateOne({ _id: id }, { $set: { skipped: [] } });
   },
 
+  async addMilestoneSeen(id: string, attempt: string, day: number): Promise<boolean> {
+    await mongo.connect();
+    const result = await UserModel.updateOne({ _id: id }, { $addToSet: { milestonesSeen: { attempt, day } } });
+    return result.matchedCount > 0;
+  },
+
   async deleteById(id: string): Promise<void> {
     await mongo.connect();
     await UserModel.findByIdAndDelete(id);

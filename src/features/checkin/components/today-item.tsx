@@ -1,6 +1,7 @@
 'use client';
 import { Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 import { TodayItem as TodayItemType } from '@/features/checkin/types/checkin.types';
 import { Badge } from '@/shared/components/ui/badge';
@@ -34,6 +35,13 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
   const text = useChallengeText();
   const monthly = item.kind === 'monthly';
   const noun = exceptionNoun(item.key);
+  // pop the checkbox only when it turns done while on screen (not for items already done on load)
+  const [wasDone, setWasDone] = useState(item.done);
+  const [pops, setPops] = useState(0);
+  if (wasDone !== item.done) {
+    setWasDone(item.done);
+    if (item.done) setPops((count) => count + 1);
+  }
 
   return (
     <div
@@ -52,9 +60,11 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
         )}
       >
         <span
+          key={pops}
           className={cn(
             'flex size-9 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-            item.done ? 'border-success bg-success text-success-foreground' : 'border-muted-foreground/40'
+            item.done ? 'border-success bg-success text-success-foreground' : 'border-muted-foreground/40',
+            item.done && pops > 0 && 'animate-check-pop'
           )}
         >
           {item.done && <Check className="size-5" strokeWidth={3} />}

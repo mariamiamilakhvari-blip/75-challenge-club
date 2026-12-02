@@ -46,6 +46,7 @@ export function toProfile(user: UserDocument, day: number): Profile {
     missingRequired: missingRequired(user.challenges.map((challenge) => challenge.key)),
     needsChallengeFix: needsChallengeFix(user),
     billing: billingSummary(user),
+    celebrations: user.celebrations ?? true,
   };
 }
 

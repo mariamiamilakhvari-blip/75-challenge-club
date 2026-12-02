@@ -41,3 +41,9 @@ export const LanguageSchema = z.object({
 });
 
 export type LanguageType = z.infer<typeof LanguageSchema>;
+
+export const CelebrationsSchema = z.object({
+  enabled: z.boolean(),
+});
+
+export type CelebrationsType = z.infer<typeof CelebrationsSchema>;

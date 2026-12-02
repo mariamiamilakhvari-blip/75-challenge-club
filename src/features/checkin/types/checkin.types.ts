@@ -1,4 +1,5 @@
 import { TodayBonus } from '@/features/bonus/types/bonus.types';
+import { TodayCelebrations } from '@/features/celebration/types/celebration.types';
 import { TodayJourney } from '@/features/journey/types/journey.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 
@@ -35,4 +36,6 @@ export type TodayView = {
   bonus: TodayBonus;
   // optional before/after photo step + the attempt's photos (owner view)
   journey: TodayJourney;
+  // Celebrations setting + milestone screens already shown this attempt
+  celebrations: TodayCelebrations;
 };

@@ -127,6 +127,25 @@ describe('checkin.service', () => {
       expect(items.find((i) => i.key === 'water')).not.toHaveProperty('exceptionsUsed');
     });
 
+    it('includes the celebrations setting and milestones seen this attempt', async () => {
+      const withSeen = {
+        ...user,
+        celebrations: false,
+        milestonesSeen: [{ attempt: '2026-11-20', day: 7 }, { attempt: '2026-10-01', day: 21 }],
+      } as UserDocument;
+      vi.mocked(profileRepository.findById).mockResolvedValue(withSeen);
+      vi.mocked(checkInRepository.findByUserBetween).mockResolvedValue([]);
+      const res = await getTodayService(userId.toString(), 'en');
+      expect(res.data).toMatchObject({ celebrations: { enabled: false, milestonesSeen: [7] } });
+    });
+
+    it('defaults celebrations to on for profiles without the setting', async () => {
+      vi.mocked(profileRepository.findById).mockResolvedValue(user);
+      vi.mocked(checkInRepository.findByUserBetween).mockResolvedValue([]);
+      const res = await getTodayService(userId.toString(), 'en');
+      expect(res.data).toMatchObject({ celebrations: { enabled: true, milestonesSeen: [] } });
+    });
+
     it('marks completed on day 75', async () => {
       vi.mocked(profileRepository.findById).mockResolvedValue(user);
       vi.mocked(syncStreak).mockResolvedValue({ user, today: TODAY, day: 75 });

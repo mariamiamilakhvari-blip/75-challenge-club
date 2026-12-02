@@ -4,7 +4,9 @@ import { useState } from 'react';
 
 import { TodayUpdater } from '@/features/checkin/hooks/use-today';
 import { TodayItem } from '@/features/checkin/types/checkin.types';
+import { HAPTIC_TAP_MS } from '@/shared/const/celebration.const';
 import { http } from '@/shared/lib/http';
+import { vibrate } from '@/shared/utils/celebration';
 
 type CreateCheckInResponse = { id: string };
 
@@ -18,6 +20,8 @@ export const useCheckIn = (update: TodayUpdater, reload: () => Promise<void>) =>
 
   const checkIn = async (challengeKey: string, comment?: string, exception = false) => {
     const note = comment?.trim() ?? '';
+    // light tap on phones that support it
+    vibrate(HAPTIC_TAP_MS);
     setError(null);
     update((view) => ({
       ...view,
