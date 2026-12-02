@@ -9,9 +9,10 @@ import { SharedDaysPanel } from '@/features/team/components/shared-days-panel';
 import { useDayProposalActions } from '@/features/team/hooks/use-day-proposal-actions';
 import { usePlanActions } from '@/features/team/hooks/use-plan-actions';
 import { TeamBoard } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
-import { challengeEmoji, doneCount } from '@/shared/utils/team-view';
+import { doneCount } from '@/shared/utils/team-view';
 
 type ChallengeSheetProps = {
   board: TeamBoard;
@@ -36,7 +37,10 @@ export const ChallengeSheet = ({ board, challengeKey, plans, proposals, joinPend
     <Sheet open={row !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent side="bottom" className="mx-auto max-h-screen max-w-md overflow-y-auto rounded-t-3xl pb-8">
         <SheetHeader>
-          <SheetTitle className="text-xl font-extrabold">{row ? `${challengeEmoji(row.key)} ${text.title(row.key, row.title)}` : ''}</SheetTitle>
+          <SheetTitle className="flex items-center gap-2 text-xl font-extrabold">
+            {row && <ChallengeIcon challengeKey={row.key} />}
+            {row ? text.title(row.key, row.title) : ''}
+          </SheetTitle>
           <SheetDescription>{t('sheet.description')}</SheetDescription>
         </SheetHeader>
         {row && (

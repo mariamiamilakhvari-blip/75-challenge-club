@@ -13,6 +13,7 @@ import { DeleteAccountButton } from '@/features/profile/components/delete-accoun
 import { SettingsSection } from '@/features/profile/components/settings-section';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
 import { Button } from '@/shared/components/ui/button';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { PLANS_ROUTE } from '@/shared/const/billing.const';
 import { CHALLENGE_LENGTH_DAYS } from '@/shared/const/challenge.const';
 import { ONBOARDING_ROUTE } from '@/shared/const/routes.const';
@@ -104,7 +105,10 @@ export const ProfileView = () => {
           <ul className="divide-y divide-border">
             {profile.challenges.map((challenge) => (
               <li key={challenge.key} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
-                <span className="text-sm font-semibold text-foreground">{text.title(challenge.key, challenge.title)}</span>
+                <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                  <ChallengeIcon challengeKey={challenge.key} />
+                  {text.title(challenge.key, challenge.title)}
+                </span>
                 <DayLetters challengeKey={challenge.key} days={challenge.days} />
               </li>
             ))}

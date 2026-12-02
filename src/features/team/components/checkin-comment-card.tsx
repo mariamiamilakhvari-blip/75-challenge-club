@@ -1,4 +1,4 @@
-import { Hand } from 'lucide-react';
+import { Check, Hand } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { TeamComment } from '@/features/team/types/team.types';
@@ -39,7 +39,7 @@ export const CheckInCommentCard = ({ comment: c, today, pending, onToggle }: Che
             disabled={pending}
             onClick={() => onToggle(c.id)}
           >
-            <Hand aria-hidden />
+            {c.joinedByMe ? <Check aria-hidden /> : <Hand aria-hidden />}
             {c.joinedByMe ? t('common.imInDone') : t('common.imIn')}
           </Button>
         )}

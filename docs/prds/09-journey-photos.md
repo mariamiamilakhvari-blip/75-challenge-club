@@ -15,9 +15,9 @@ Optional Day 1 and Day 75 photos per attempt. Private by default; the owner deci
 - The Today prompt is hidden when Cloudinary isn't configured.
 
 ## Visibility
-- Upload dialog: preview + "🔒 Private – only me" (pre-selected) / "🌍 Public – visible on my profile", each with its explanation (`journey.visibility.*` in `messages/*.json`).
+- Upload dialog: preview + "Private – only me" (Lock icon, pre-selected) / "Public – visible on my profile" (Globe icon), each with its explanation (`journey.visibility.*` in `messages/*.json`).
 - Choosing Public (at upload or later) asks: "Everyone who views your profile will see this photo. Continue?"
-- Every photo shows a "🔒 Private" / "🌍 Public" badge. Owners can switch either way, replace (inside the window) or delete at any time. Nothing becomes public automatically.
+- Every photo shows a "Private" (Lock) / "Public" (Globe) badge. Owners can switch either way, replace (inside the window) or delete at any time. Nothing becomes public automatically.
 - Others see only public photos: Discover card and Team header (avatar with a camera badge → sheet).
 
 ## Day 75 card

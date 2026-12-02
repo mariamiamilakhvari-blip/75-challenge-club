@@ -7,7 +7,7 @@ Check off today's challenges, see teammates' progress.
 - Big counter: "Day N of 75" + progress ring/bar.
 - List of MY challenges scheduled today (by weekday in my tz). Each row: checkbox; when checking, optional comment sheet (≤140 chars, e.g. "Pilates at FitHub 18:00") → save. Uncheck allowed same day (deletes check-in).
 - Teammates strip: each member "Nino 3/5" with mini progress bar (their scheduled-today count vs done today in their tz).
-- If nothing scheduled today: "Rest day 🎉".
+- If nothing scheduled today: "Rest day" (PartyPopper icon).
 - Each row carries a small muted kind tag: "Daily", "Scheduled", "Monthly allowance" or "Custom".
 - Monthly rows (no-junk, no-alcohol): normal check-off = "Stayed clean today"; secondary action "Use monthly cheat" / "Use monthly drink" logs an exception check-in (no comment sheet). Status line: "Cheat available this month" or "Cheat used this month — another one resets your counter". When the allowance is already used, a confirm dialog warns: "This is your 2nd exception this month. It counts as a miss and your counter will restart at Day 1 tomorrow." Exception check-ins render done with a small "cheat"/"drink" badge.
 
@@ -20,7 +20,7 @@ Check off today's challenges, see teammates' progress.
 - `streakStart` set at publish. Day N = days between streakStart and today (inclusive) in user tz.
 - On every read of profile/today (lazy evaluation): for each date d from `lastEvaluated+1` to yesterday: if any challenge scheduled on weekday(d) lacks a counting check-in for d (see Monthly allowance) → `streakStart = d+1`. Then `lastEvaluated = yesterday`.
 - Reset never removes from team.
-- Day 75 complete → show "Challenge complete 🏆" banner (counter caps display at 75).
+- Day 75 complete → show "Challenge complete" banner (Trophy icon) (counter caps display at 75).
 - Pure function `evaluateStreak(...)` in `features/checkin/utils` style location → `src/shared/utils/streak.ts` with unit tests.
 
 ## API

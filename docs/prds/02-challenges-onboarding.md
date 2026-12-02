@@ -31,7 +31,7 @@ Rules live in `src/shared/utils/challenge-rules.ts` (`normalizeDays`) and are en
 - Daily and monthly cards: checkbox only ("Every day" label; monthly shows an info note). No day picker.
 - Scheduled cards: "Days of the week" label + Mon…Sun buttons; exact count enforced ("Pick 4 days (3/4)").
 - Custom cards: "Days of the week" + Mon…Sun + "Every day" button.
-- AI suggestions (PRD 06) appear as a "✨ Suggested" badge on optional cards only — no separate panel, no auto-select.
+- AI suggestions (PRD 06) appear as a "Suggested" badge (Sparkles icon) on optional cards only — no separate panel, no auto-select.
 - Sticky bottom bar: no minimum counter. Publish enabled once every selected challenge has valid days (e.g. Work out exactly 4, Social exactly 1); otherwise hint "Pick days for <title>".
 - Existing profiles missing a required challenge (or with invalid days) get `needsChallengeFix: true`: Profile shows a "Fix in Edit challenges" flag; the picker pre-adds the missing required cards and shows a notice listing them.
 - Same screen reused from `/profile` → "Edit challenges".

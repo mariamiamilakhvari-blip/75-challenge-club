@@ -29,6 +29,7 @@ export const RequiredChallengesSection = ({ challenges, onToggleDay }: RequiredC
         return (
           <ChallengeCard
             key={preset.key}
+            challengeKey={preset.key}
             title={text.title(preset.key, preset.key)}
             hint={text.hint(preset.key)}
             kind={preset.kind}

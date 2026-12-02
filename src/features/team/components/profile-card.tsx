@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { PublicJourneyStrip } from '@/features/journey/components/public-journey-strip';
 import { DiscoverCard } from '@/features/team/types/team.types';
 import { Badge } from '@/shared/components/ui/badge';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useInterestLabel } from '@/shared/hooks/use-interest-label';
 import { useWeekdays } from '@/shared/hooks/use-weekdays';
@@ -70,8 +71,9 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
               )}
             >
               <span className="flex min-w-0 items-center gap-2">
-                {isShared && <Check className="size-4 shrink-0" aria-label={t('shared')} />}
+                <ChallengeIcon challengeKey={c.key} />
                 <span className="truncate">{text.title(c.key, c.title)}</span>
+                {isShared && <Check className="size-4 shrink-0" aria-label={t('shared')} />}
               </span>
               <span className="flex shrink-0 gap-0.5 font-mono text-xs" aria-hidden>
                 {weekdays.letters.map((letter, d) => (
