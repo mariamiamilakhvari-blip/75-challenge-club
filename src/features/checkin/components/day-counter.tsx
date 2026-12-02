@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 
 import { BonusBadges } from '@/features/bonus/components/bonus-badges';
 import { BonusBadge } from '@/features/bonus/types/bonus.types';
+import { TodayRing } from '@/features/checkin/components/today-ring';
 import { JourneyCompare } from '@/features/journey/components/journey-compare';
 import { ShareProgressButton } from '@/features/journey/components/share-progress-button';
 import { JourneyPhoto } from '@/features/journey/types/journey.types';
@@ -17,9 +18,12 @@ type DayCounterProps = {
   // the viewer's own before/after photos for this attempt (private included: Today is owner-only)
   startPhoto?: JourneyPhoto | null;
   finishPhoto?: JourneyPhoto | null;
+  // today's check-offs, shown as a ring next to the counter
+  todayDone?: number;
+  todayTotal?: number;
 };
 
-export const DayCounter = ({ day, completed, badges = [], startPhoto = null, finishPhoto = null }: DayCounterProps) => {
+export const DayCounter = ({ day, completed, badges = [], startPhoto = null, finishPhoto = null, todayDone = 0, todayTotal = 0 }: DayCounterProps) => {
   const t = useTranslations();
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
@@ -30,12 +34,15 @@ export const DayCounter = ({ day, completed, badges = [], startPhoto = null, fin
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('common.day')}</p>
           <p className="font-mono text-7xl font-bold leading-none text-foreground">{day}</p>
         </div>
-        <p className="pb-1 text-sm text-muted-foreground">
-          {t.rich('today.counterOf', {
-            total: CHALLENGE_LENGTH_DAYS,
-            b: (chunks) => <span className="font-mono font-semibold text-foreground">{chunks}</span>,
-          })}
-        </p>
+        <div className="flex flex-col items-end gap-2">
+          {todayTotal > 0 && <TodayRing done={todayDone} total={todayTotal} />}
+          <p className="pb-1 text-sm text-muted-foreground">
+            {t.rich('today.counterOf', {
+              total: CHALLENGE_LENGTH_DAYS,
+              b: (chunks) => <span className="font-mono font-semibold text-foreground">{chunks}</span>,
+            })}
+          </p>
+        </div>
       </div>
       <Progress value={percent} aria-label={t('common.dayOfTotal', { day, total: CHALLENGE_LENGTH_DAYS })} className="h-3" />
       {completed && (

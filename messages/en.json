@@ -329,6 +329,11 @@
     "language": "Language",
     "languageHint": "Saved to your account, so every device shows the same language.",
     "languageFailed": "Could not change the language. Try again.",
+    "celebrations": "Celebrations",
+    "celebrationsOn": "On",
+    "celebrationsOff": "Off",
+    "celebrationsHint": "Confetti and milestone screens",
+    "celebrationsFailed": "Could not save. Try again.",
     "deleteAccount": "Delete account",
     "deleteTitle": "Delete your account?",
     "deleteDescription": "Your profile, check-ins, plans, badges and all journey photos are deleted for good. You leave your team.",
@@ -369,6 +374,31 @@
       "undo": "Undo"
     },
     "counterOf": "of <b>{total}</b>"
+  },
+  "celebration": {
+    "dayComplete": "Day {day} complete",
+    "lines": {
+      "showedUp": "You showed up today",
+      "stronger": "One more day stronger",
+      "teamProud": "Your team is proud of you",
+      "smallSteps": "Small steps, big change",
+      "keepGoing": "Keep going"
+    },
+    "dismiss": "Close",
+    "milestones": {
+      "day7": "One week strong",
+      "day21": "21 days – it's a habit",
+      "day30": "30 days strong",
+      "day50": "Almost at the finish",
+      "day75": "You did it"
+    },
+    "day": "Day {day}",
+    "share": "Share",
+    "continue": "Continue",
+    "shareFailed": "Could not share. Try again.",
+    "teamDayComplete": "{name}: Day {day} complete",
+    "teamDoneToday": "Done today",
+    "todayProgress": "{done} of {total} done today"
   },
   "billing": {
     "plans": {

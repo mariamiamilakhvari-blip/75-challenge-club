@@ -25,6 +25,8 @@ export type Profile = {
   // saved challenges break current rules (missing required or invalid days)
   needsChallengeFix: boolean;
   billing: BillingSummary;
+  // Profile → Settings → Celebrations (default on)
+  celebrations: boolean;
 };
 
 export type AboutInput = {

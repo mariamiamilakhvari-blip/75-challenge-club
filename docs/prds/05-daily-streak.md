@@ -4,7 +4,8 @@
 Check off today's challenges, see teammates' progress.
 
 ## Today screen
-- Big counter: "Day N of 75" + progress ring/bar.
+- Big counter: "Day N of 75" + progress bar, plus a ring with today's done / scheduled count.
+- Celebrations (checkbox pop, haptic, confetti, "Day N complete" card, milestone screens): see PRD 11.
 - List of MY challenges scheduled today (by weekday in my tz). Each row: checkbox; when checking, optional comment sheet (≤140 chars, e.g. "Pilates at FitHub 18:00") → save. Uncheck allowed same day (deletes check-in).
 - Teammates strip: each member "Nino 3/5" with mini progress bar (their scheduled-today count vs done today in their tz).
 - If nothing scheduled today: "Rest day 🎉".
@@ -24,6 +25,6 @@ Check off today's challenges, see teammates' progress.
 - Pure function `evaluateStreak(...)` in `features/checkin/utils` style location → `src/shared/utils/streak.ts` with unit tests.
 
 ## API
-- `GET /api/today` → `{ day, date, items:[{key,title,kind,done,exception,checkInId,comment,exceptionsUsed?,exceptionsAllowed?}], teammates:[{id,name,done,total}] }` (`exceptionsUsed`/`exceptionsAllowed` only on monthly items; `title` is the stored title; the client shows presets by key in the current language, see PRD 10).
+- `GET /api/today` → `{ day, date, items:[{key,title,kind,done,exception,checkInId,comment,exceptionsUsed?,exceptionsAllowed?}], teammates:[{id,name,done,total}], celebrations:{enabled,milestonesSeen} }` (`exceptionsUsed`/`exceptionsAllowed` only on monthly items; `title` is the stored title; the client shows presets by key in the current language, see PRD 10).
 - `POST /api/checkins` `{ challengeKey, comment?, exception? }` → creates for today (user tz); 400 `NOT_SCHEDULED_TODAY` if not scheduled today; 400 `NOT_MONTHLY` if `exception` is set on a non-monthly challenge. Exceptions over the allowance are accepted (they break the streak).
 - `DELETE /api/checkins/:id` (own, today only).

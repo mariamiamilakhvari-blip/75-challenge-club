@@ -2,6 +2,7 @@
 import { Languages } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { CelebrationsToggle } from '@/features/profile/components/celebrations-toggle';
 import { LanguageSwitcher } from '@/shared/components/layout/language-switcher';
 
 /** Profile → Settings. The language is saved on the profile, so it follows the user to every device. */
@@ -23,6 +24,7 @@ export const SettingsSection = () => {
         </div>
         <LanguageSwitcher className="shrink-0" showError />
       </div>
+      <CelebrationsToggle />
     </section>
   );
 };

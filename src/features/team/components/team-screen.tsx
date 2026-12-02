@@ -6,6 +6,7 @@ import { TeamBonusSection } from '@/features/bonus/components/team-bonus-section
 import { BoardViewToggle } from '@/features/team/components/board-view-toggle';
 import { CellSheet } from '@/features/team/components/cell-sheet';
 import { ChallengeSheet } from '@/features/team/components/challenge-sheet';
+import { DayCompleteNotes } from '@/features/team/components/day-complete-notes';
 import { LeaveTeamButton } from '@/features/team/components/leave-team-button';
 import { MemberDaySheet } from '@/features/team/components/member-day-sheet';
 import { NoTeamState } from '@/features/team/components/no-team-state';
@@ -66,6 +67,7 @@ export const TeamScreen = () => {
       <PageHeader title={t('team.title')} subtitle={t('team.members', { count: board.members.length, max: MAX_TEAM_SIZE })} />
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} onSelect={setViewingMember} />
+        <DayCompleteNotes members={board.members} />
         {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}
         <section aria-label={t('team.week')} className="flex flex-col gap-4 animate-rise animate-rise-2">
           {board.grid.length > 0 ? (
