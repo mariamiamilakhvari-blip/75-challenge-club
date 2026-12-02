@@ -70,6 +70,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           token.name = dbUser.name;
           token.avatar = dbUser.avatar ?? (token.avatar as string | null | undefined);
           token.role = (dbUser.role as 'admin' | 'user') ?? 'user';
+          // saved UI language ('' until the first signed-in visit stores one)
+          token.language = dbUser.language ?? '';
         } else {
           token.role = 'user';
         }
@@ -84,12 +86,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           id: string;
           role: 'admin' | 'user';
           avatar?: string | null;
+          language: string;
         };
         user.id = token.id as string;
         user.email = token.email as string;
         user.name = token.name as string;
         user.avatar = (token.avatar as string | null | undefined) ?? null;
         user.role = (token.role as 'admin' | 'user' | undefined) ?? 'user';
+        user.language = (token.language as string | undefined) ?? '';
       }
       return session;
     },

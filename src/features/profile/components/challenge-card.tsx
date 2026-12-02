@@ -1,11 +1,10 @@
 'use client';
 import { Check, Info, Lock, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { DayToggles } from '@/features/profile/components/day-toggles';
 import { ALL_DAYS, ChallengeKind } from '@/shared/const/challenge.const';
 import { cn } from '@/shared/lib/utils';
-
-const DAILY_HINT = 'Every day';
 
 type ChallengeCardProps = {
   title: string;
@@ -32,17 +31,18 @@ type DayPickerProps = {
 };
 
 const DayPicker = ({ kind, days, requiredDays, onToggleDay, onSelectAllDays }: DayPickerProps) => {
+  const t = useTranslations();
   const scheduled = kind === 'scheduled' && requiredDays !== undefined;
   const valid = scheduled ? days.length === requiredDays : days.length > 0;
   const everyDay = days.length === ALL_DAYS.length;
   const hint = scheduled
-    ? `Pick ${requiredDays} ${requiredDays === 1 ? 'day' : 'days'} (${days.length}/${requiredDays})`
-    : 'Pick at least 1 day';
+    ? t('picker.pickDays', { required: requiredDays, picked: days.length })
+    : t('picker.pickAtLeastOne');
 
   return (
     <div className="space-y-2 border-t border-border px-4 pb-4 pt-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold text-foreground">Days of the week</p>
+        <p className="text-xs font-semibold text-foreground">{t('picker.daysOfWeek')}</p>
         {(scheduled || !valid) && (
           <p className={cn('text-xs font-medium', valid ? 'text-muted-foreground' : 'text-primary')}>{hint}</p>
         )}
@@ -58,7 +58,7 @@ const DayPicker = ({ kind, days, requiredDays, onToggleDay, onSelectAllDays }: D
             everyDay ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground hover:bg-muted/70'
           )}
         >
-          Every day
+          {t('common.everyDay')}
         </button>
       )}
     </div>
@@ -79,10 +79,11 @@ export const ChallengeCard = ({
   onToggleDay,
   onSelectAllDays,
 }: ChallengeCardProps) => {
+  const t = useTranslations();
   const custom = kind === 'custom';
   const showDays = selected && (kind === 'scheduled' || custom);
   // the "Every day" pill already says it for daily cards
-  const visibleHint = kind === 'daily' && hint === DAILY_HINT ? undefined : hint;
+  const visibleHint = kind === 'daily' && hint === t('common.everyDay') ? undefined : hint;
 
   const header = (
     <>
@@ -101,29 +102,29 @@ export const ChallengeCard = ({
           {required && (
             <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
               <Lock className="size-3" aria-hidden="true" />
-            Required
+              {t('picker.requiredBadge')}
             </span>
           )}
           {!required && suggested && (
             <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
-            ✨ Suggested
+              {t('picker.suggestedBadge')}
             </span>
           )}
         </span>
         {kind === 'monthly' ? (
           <span className="mt-1 flex items-start gap-1 text-xs text-muted-foreground">
             <Info className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-            <span>Follow every day · {hint}</span>
+            <span>{t('picker.followEveryDay', { hint: hint ?? '' })}</span>
           </span>
         ) : (
           visibleHint && <span className="mt-0.5 block text-xs text-muted-foreground">{visibleHint}</span>
         )}
-        {custom && <span className="mt-0.5 block text-xs text-muted-foreground">Custom · tap to remove</span>}
+        {custom && <span className="mt-0.5 block text-xs text-muted-foreground">{t('picker.customRemove')}</span>}
         {!required && suggested && reason && <span className="mt-1 block truncate text-xs italic text-muted-foreground">{reason}</span>}
       </span>
       {kind === 'daily' && (
         <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-muted-foreground">
-        Every day
+          {t('common.everyDay')}
         </span>
       )}
       {custom && <X className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />}

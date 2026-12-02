@@ -17,7 +17,7 @@ export const CreatePlanSchema = z.object({
 export type CreatePlanType = z.infer<typeof CreatePlanSchema>;
 
 export const PlanReplySchema = z.object({
-  text: z.string().trim().min(1, 'Write a reply').max(MAX_REPLY_LENGTH, `Max ${MAX_REPLY_LENGTH} characters`),
+  text: z.string().trim().min(1).max(MAX_REPLY_LENGTH),
 });
 
 export type PlanReplyType = z.infer<typeof PlanReplySchema>;

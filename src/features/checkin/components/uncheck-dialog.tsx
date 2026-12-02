@@ -1,4 +1,6 @@
 'use client';
+import { useTranslations } from 'next-intl';
+
 import { TodayItem } from '@/features/checkin/types/checkin.types';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -9,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 
 type UncheckDialogProps = {
   item: TodayItem | null;
@@ -17,6 +20,9 @@ type UncheckDialogProps = {
 };
 
 export const UncheckDialog = ({ item, onClose, onConfirm }: UncheckDialogProps) => {
+  const t = useTranslations('today.uncheck');
+  const text = useChallengeText();
+  const title = item ? text.title(item.key, item.title) : '';
   const confirm = () => {
     if (!item) return;
     onConfirm(item);
@@ -27,17 +33,15 @@ export const UncheckDialog = ({ item, onClose, onConfirm }: UncheckDialogProps) 
     <Dialog open={item !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-2xl">
         <DialogHeader>
-          <DialogTitle>Undo check-in?</DialogTitle>
-          <DialogDescription>
-            &ldquo;{item?.title}&rdquo; will be marked as not done{item?.comment ? ' and its note removed' : ''}.
-          </DialogDescription>
+          <DialogTitle>{t('title')}</DialogTitle>
+          <DialogDescription>{t(item?.comment ? 'descriptionWithNote' : 'description', { title })}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
           <Button variant="outline" className="rounded-full" onClick={onClose}>
-            Keep it
+            {t('keep')}
           </Button>
           <Button variant="destructive" className="rounded-full" onClick={confirm}>
-            Undo
+            {t('undo')}
           </Button>
         </DialogFooter>
       </DialogContent>

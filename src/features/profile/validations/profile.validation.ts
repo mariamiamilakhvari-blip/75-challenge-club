@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { SignUpSchema } from '@/features/auth/validations/auth.validation';
 import { MAX_CHALLENGES } from '@/shared/const/challenge.const';
+import { LOCALES } from '@/shared/const/locale.const';
 
 export const UserChallengeInputSchema = z.object({
   key: z.string().min(1).max(80),
@@ -21,7 +22,7 @@ export type UserChallengeInput = z.infer<typeof UserChallengeInputSchema>;
 export type UpdateChallengesType = z.infer<typeof UpdateChallengesSchema>;
 
 export const CustomChallengeSchema = z.object({
-  title: z.string().trim().min(2, 'At least 2 characters').max(60, 'Max 60 characters'),
+  title: z.string().trim().min(2).max(60),
 });
 
 export type CustomChallengeType = z.infer<typeof CustomChallengeSchema>;
@@ -34,3 +35,9 @@ export const AboutYouSchema = SignUpSchema.pick({
 });
 
 export type AboutYouType = z.infer<typeof AboutYouSchema>;
+
+export const LanguageSchema = z.object({
+  language: z.enum(LOCALES),
+});
+
+export type LanguageType = z.infer<typeof LanguageSchema>;

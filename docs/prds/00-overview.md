@@ -13,13 +13,15 @@ Mobile-first web app (Next.js 16, MongoDB, NextAuth credentials). Max width ~`ma
 4. Team board: shared challenges × weekdays → PRD 04
 5. Daily view: check off, streak counter, comments, "I'm in" → PRD 05
 6. AI challenge suggestions during onboarding → PRD 06
+7. Georgian (default) and English UI → PRD 10
 
 ## Decisions (locked)
 - Auth: email + password, plus Google OAuth. Google users missing age/city/interests get an "About you" step at onboarding start.
 - AI: OpenRouter (`OPENROUTER_MODEL`, default `openrouter/free`) used ONLY for challenge suggestions in onboarding (PRD 06). No other AI features.
 - DB: MongoDB Atlas via `MONGO_URI`.
 - Teams: user in max ONE team at a time; team max 6 members; can leave.
-- Design: warm & energetic — off-white base, coral accent, Plus Jakarta Sans.
+- Design: warm & energetic — off-white base, coral accent, Plus Jakarta Sans (+ Noto Sans Georgian for Georgian text).
+- Languages: Georgian (default) and English, chosen per user and saved on the profile (PRD 10).
 - Timezone: stored per user (browser `Intl` tz at signup); "today" and "midnight" evaluated in user tz.
 
 ## Routes
@@ -34,7 +36,7 @@ Mobile-first web app (Next.js 16, MongoDB, NextAuth credentials). Max width ~`ma
 | `/profile` | protected | Own profile, edit, sign out |
 
 ## Data model
-- `User` — auth + profile: name, email, passwordHash, age, city, interests[], timezone, challenges[{key, title, custom, days[0-6]}], published, teamId, streakStart (YYYY-MM-DD), lastEvaluated (YYYY-MM-DD), skipped[userId].
+- `User` — auth + profile: name, email, passwordHash, age, city, interests[], timezone, language ('' | ka | en), challenges[{key, title, custom, days[0-6]}], published, teamId, streakStart (YYYY-MM-DD), lastEvaluated (YYYY-MM-DD), skipped[userId].
 - `Team` — members[userId] (≤6), createdAt.
 - `CheckIn` — userId, teamId?, date (YYYY-MM-DD), challengeKey, comment?, joiners[userId]. Unique (userId, date, challengeKey).
 

@@ -1,6 +1,7 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Plus } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
 import {
@@ -10,6 +11,7 @@ import {
 import { Button } from '@/shared/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 type CustomChallengeInputProps = {
   disabled?: boolean;
@@ -17,8 +19,10 @@ type CustomChallengeInputProps = {
 };
 
 export const CustomChallengeInput = ({ disabled = false, onAdd }: CustomChallengeInputProps) => {
+  const t = useTranslations('picker');
+  const zodErrors = useZodErrors();
   const form = useForm<CustomChallengeType>({
-    resolver: zodResolver(CustomChallengeSchema),
+    resolver: zodResolver(CustomChallengeSchema, zodErrors),
     defaultValues: { title: '' },
   });
 
@@ -30,7 +34,7 @@ export const CustomChallengeInput = ({ disabled = false, onAdd }: CustomChalleng
   return (
     <Form {...form}>
       <div className="rounded-2xl border border-dashed border-border bg-card p-4">
-        <p className="mb-2 text-sm font-semibold text-foreground">Add custom challenge</p>
+        <p className="mb-2 text-sm font-semibold text-foreground">{t('addCustom')}</p>
         <div className="flex items-start gap-2">
           <FormField
             control={form.control}
@@ -39,7 +43,7 @@ export const CustomChallengeInput = ({ disabled = false, onAdd }: CustomChalleng
               <FormItem className="flex-1">
                 <FormControl>
                   <Input
-                    placeholder="e.g. Walk the dog"
+                    placeholder={t('customPlaceholder')}
                     maxLength={60}
                     disabled={disabled}
                     className="h-11 rounded-full px-4"
@@ -62,7 +66,7 @@ export const CustomChallengeInput = ({ disabled = false, onAdd }: CustomChalleng
             className="h-11 rounded-full px-4 font-semibold"
           >
             <Plus className="size-4" />
-            Add
+            {t('add')}
           </Button>
         </div>
       </div>

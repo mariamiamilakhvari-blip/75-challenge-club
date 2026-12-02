@@ -1,10 +1,17 @@
 'use client'
 
 import { XIcon } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { Dialog as SheetPrimitive } from 'radix-ui'
 import * as React from 'react'
 
 import { cn } from '@/shared/lib/utils'
+
+// screen-reader label for the corner close button, in the current language
+function CloseLabel() {
+  const t = useTranslations('common')
+  return <span className="sr-only">{t('close')}</span>
+}
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
@@ -84,7 +91,7 @@ function SheetContent({
             'disabled:pointer-events-none data-[state=open]:bg-secondary'
           )}>
             <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
+            <CloseLabel />
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Content>

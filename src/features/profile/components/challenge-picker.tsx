@@ -1,6 +1,7 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 
@@ -26,6 +27,8 @@ import {
   MAX_CHALLENGES,
   PresetChallenge,
 } from '@/shared/const/challenge.const';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 import { getPreset, initialDays, isRequired, missingRequired, normalizeDays } from '@/shared/utils/challenge-rules';
 
 const SLUG_MAX_LENGTH = 40;
@@ -43,21 +46,16 @@ const customKey = (title: string): string => {
   return `custom-${slug}-${rand}`;
 };
 
-// Bring saved challenges in line with the current rules (fixed days, canonical titles).
-// Scheduled challenges with an outdated day count are kept as-is so the user can fix them.
-const toFormChallenge = (challenge: UserChallenge): UserChallenge => ({
-  ...challenge,
-  title: getPreset(challenge.key)?.title ?? challenge.title,
-  days: normalizeDays(challenge.key, challenge.days) ?? [...challenge.days],
-});
-
-// Saved challenges plus any required ones the profile is missing (added at the top).
+// Saved challenges in line with the current rules (fixed days), plus any required ones the profile
+// is missing (added at the top). Scheduled challenges with an outdated day count are kept as-is so the
+// user can fix them. Preset titles are shown by key in the current language, and the server stores
+// its own canonical title, so the form only carries the key for them.
 const toFormChallenges = (saved: UserChallenge[]): UserChallenge[] => {
-  const added = missingRequired(saved.map((challenge) => challenge.key)).flatMap((key) => {
-    const preset = getPreset(key);
-    return preset ? [{ key, title: preset.title, custom: false, days: initialDays(key) }] : [];
-  });
-  return [...added, ...saved.map(toFormChallenge)];
+  const added = missingRequired(saved.map((challenge) => challenge.key)).flatMap((key) =>
+    getPreset(key) ? [{ key, title: key, custom: false, days: initialDays(key) }] : []
+  );
+  const kept = saved.map((challenge) => ({ ...challenge, days: normalizeDays(challenge.key, challenge.days) ?? [...challenge.days] }));
+  return [...added, ...kept];
 };
 
 const startingDays = (preset: PresetChallenge, suggestion?: ChallengeSuggestion): number[] => {
@@ -67,21 +65,25 @@ const startingDays = (preset: PresetChallenge, suggestion?: ChallengeSuggestion)
   return initialDays(preset.key);
 };
 
-const submitHint = (challenges: UserChallenge[]): string | null => {
-  if (missingRequired(challenges.map((challenge) => challenge.key)).length > 0) return 'Add the required challenges';
+// why the form cannot be submitted yet, as a message key + values; null when ready
+const submitHint = (challenges: UserChallenge[], titleOf: (key: string, fallback: string) => string): { key: string; title?: string } | null => {
+  if (missingRequired(challenges.map((challenge) => challenge.key)).length > 0) return { key: 'addRequired' };
   const invalid = challenges.find((challenge) => normalizeDays(challenge.key, challenge.days) === null);
-  return invalid ? `Pick days for ${invalid.title}` : null;
+  return invalid ? { key: 'pickDaysFor', title: titleOf(invalid.key, invalid.title) } : null;
 };
 
 export const ChallengePicker = () => {
   const router = useRouter();
+  const t = useTranslations('picker');
+  const text = useChallengeText();
+  const zodErrors = useZodErrors();
   const { profile, loading, error: loadError } = useMyProfile();
   const { saveChallenges, saving, error: saveError } = useSaveChallenges();
   const { publish, publishing, error: publishError } = usePublish();
   const { suggestions, error: suggestionsError } = useChallengeSuggestions(true);
 
   const form = useForm<UpdateChallengesType>({
-    resolver: zodResolver(UpdateChallengesSchema),
+    resolver: zodResolver(UpdateChallengesSchema, zodErrors),
     defaultValues: { challenges: [] },
   });
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'challenges' });
@@ -98,7 +100,8 @@ export const ChallengePicker = () => {
   );
   const published = profile?.published ?? false;
   const full = fields.length >= MAX_CHALLENGES;
-  const hint = submitHint(values);
+  const blocker = submitHint(values, text.title);
+  const hint = blocker ? t(blocker.key, { title: blocker.title ?? '' }) : null;
   const customFields = fields
     .map((field, index) => ({ field, index }))
     .filter(({ field }) => field.custom);
@@ -119,7 +122,7 @@ export const ChallengePicker = () => {
     if (full) return;
     append({
       key: preset.key,
-      title: preset.title,
+      title: preset.key,
       custom: false,
       days: startingDays(preset, suggestionByKey.get(preset.key)),
     });
@@ -152,7 +155,7 @@ export const ChallengePicker = () => {
   };
 
   if (loading && !profile) {
-    return <p className="animate-rise text-sm text-muted-foreground">Loading your challenges…</p>;
+    return <p className="animate-rise text-sm text-muted-foreground">{t('loading')}</p>;
   }
 
   const error = loadError ?? saveError ?? publishError;
@@ -166,15 +169,15 @@ export const ChallengePicker = () => {
         onToggleDay={(index, day, max) => toggleDay(index, day, max)}
       />
 
-      <ChallengeSection title="Add more (optional)" description="Pick any extras — or none.">
+      <ChallengeSection title={t('optionalTitle')} description={t('optionalDescription')}>
         {OPTIONAL_PRESETS.map((preset) => {
           const index = indexOfKey(preset.key);
           const suggestion = suggestionByKey.get(preset.key);
           return (
             <ChallengeCard
               key={preset.key}
-              title={preset.title}
-              hint={preset.hint}
+              title={text.title(preset.key, preset.key)}
+              hint={text.hint(preset.key)}
               kind={preset.kind}
               selected={index >= 0}
               days={values[index]?.days ?? []}
@@ -201,16 +204,14 @@ export const ChallengePicker = () => {
         <CustomChallengeInput disabled={full} onAdd={addCustom} />
       </ChallengeSection>
 
-      {full && (
-        <p className="text-xs text-muted-foreground">You can pick up to {MAX_CHALLENGES} challenges.</p>
-      )}
+      {full && <p className="text-xs text-muted-foreground">{t('maxReached', { max: MAX_CHALLENGES })}</p>}
       {error && <p className="text-sm font-medium text-destructive">{error}</p>}
 
       <PublishBar
         count={values.length}
         hint={hint}
         busy={saving || publishing}
-        label={published ? 'Save changes' : 'Publish'}
+        label={published ? t('saveChanges') : t('publish')}
       />
     </form>
   );

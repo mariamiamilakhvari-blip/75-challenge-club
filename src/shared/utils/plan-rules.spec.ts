@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { isJoinablePlan, normalizePlanDetails, planPrompt } from '@/shared/utils/plan-rules';
 
 describe('plan rules', () => {
-  it('has a question per special challenge and a default for the rest', () => {
-    expect(planPrompt('social').question).toBe('Where are you planning to go?');
-    expect(planPrompt('workout').question).toBe('Where and what are you training?');
-    expect(planPrompt('read').question).toBe('What are you reading?');
-    expect(planPrompt('water').question).toBe('Share a note with your team');
+  it('has a prompt per special challenge and a default for the rest', () => {
+    expect(planPrompt('social').id).toBe('social');
+    expect(planPrompt('workout').id).toBe('workout');
+    expect(planPrompt('read').id).toBe('read');
+    expect(planPrompt('water').id).toBe('default');
   });
 
   it('allows "I\'m in" only on social and workout plans', () => {

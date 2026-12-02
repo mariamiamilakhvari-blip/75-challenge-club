@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { CheckInSheet } from '@/features/checkin/components/check-in-sheet';
@@ -15,6 +16,7 @@ type TodayListProps = {
 };
 
 export const TodayList = ({ items, onCheckIn, onUncheck }: TodayListProps) => {
+  const t = useTranslations('today');
   const [checking, setChecking] = useState<TodayItemType | null>(null);
   const [undoing, setUndoing] = useState<TodayItemType | null>(null);
   const [excepting, setExcepting] = useState<TodayItemType | null>(null);
@@ -23,8 +25,8 @@ export const TodayList = ({ items, onCheckIn, onUncheck }: TodayListProps) => {
     return (
       <Card className="items-center rounded-2xl px-6 py-10 text-center animate-rise animate-rise-2">
         <p className="text-4xl">🎉</p>
-        <p className="text-lg font-extrabold">Rest day 🎉</p>
-        <p className="text-sm text-muted-foreground">Nothing scheduled today</p>
+        <p className="text-lg font-extrabold">{t('restDayTitle')}</p>
+        <p className="text-sm text-muted-foreground">{t('restDayText')}</p>
       </Card>
     );
   }
@@ -49,7 +51,7 @@ export const TodayList = ({ items, onCheckIn, onUncheck }: TodayListProps) => {
   return (
     <section className="space-y-3 animate-rise animate-rise-2">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-lg font-extrabold">My challenges</h2>
+        <h2 className="text-lg font-extrabold">{t('myChallenges')}</h2>
         <span className="font-mono text-sm text-muted-foreground">
           {doneCount}/{items.length}
         </span>

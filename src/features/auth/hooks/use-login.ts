@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { signIn, getSession } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 
 import { useAuthStore } from '@/features/auth/hooks/useAuthStore';
 import { User } from '@/features/auth/types/auth.types';
@@ -10,6 +11,7 @@ import { HOME_AFTER_LOGIN } from '@/shared/const/routes.const';
 export const useLogin = () => {
   const { setUser, setLoading, setError } = useAuthStore();
   const router = useRouter();
+  const t = useTranslations('auth.login');
 
   const login = async (data: LoginType) => {
     setLoading(true);
@@ -22,7 +24,7 @@ export const useLogin = () => {
       });
 
       if (result?.error) {
-        setError('Invalid email or password');
+        setError(t('invalid'));
         return;
       }
 
@@ -39,8 +41,8 @@ export const useLogin = () => {
       }
       router.push(HOME_AFTER_LOGIN);
       router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed');
+    } catch {
+      setError(t('failed'));
     } finally {
       setLoading(false);
     }

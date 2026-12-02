@@ -4,6 +4,7 @@ import { checkInBonusService } from '@/features/bonus/service/bonus.service';
 import { BonusCheckInSchema } from '@/features/bonus/validations/bonus.validation';
 import { sessionReader } from '@/shared/lib/session';
 import { validateBody } from '@/shared/middleware/validate-body';
+import { localeFromRequest } from '@/shared/utils/locale';
 
 type RouteContext = { params: Promise<{ key: string }> };
 
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest, { params }: RouteContext) {
     if (validated instanceof NextResponse) return validated;
 
     const { key } = await params;
-    const { data, status } = await checkInBonusService(userId, key, validated.data);
+    const { data, status } = await checkInBonusService(userId, key, validated.data, localeFromRequest(req));
     return NextResponse.json(data, { status });
   } catch {
     return NextResponse.json({ error: 'INTERNAL_ERROR' }, { status: 500 });

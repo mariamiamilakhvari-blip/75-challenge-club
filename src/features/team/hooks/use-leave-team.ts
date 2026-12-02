@@ -1,9 +1,11 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { http } from '@/shared/lib/http';
 
 export const useLeaveTeam = (onLeft: () => Promise<void> | void) => {
+  const t = useTranslations('team.leave');
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -14,7 +16,7 @@ export const useLeaveTeam = (onLeft: () => Promise<void> | void) => {
       await http.post('/teams/leave');
       await onLeft();
     } catch {
-      setError('Could not leave the team. Try again.');
+      setError(t('failed'));
     } finally {
       setLeaving(false);
     }

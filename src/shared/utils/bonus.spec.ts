@@ -33,7 +33,7 @@ describe('bonus list', () => {
   it('gives one-day bonuses 48 hours and the 5 AM bonus 7 check-ins over 7 days', () => {
     for (const bonus of BONUS_CHALLENGES.filter((b) => b.kind === 'single')) expect(bonus.windowDays).toBe(2);
     expect(getBonus('early-riser')).toMatchObject({ kind: 'streak', windowDays: 7, requiredCount: 7 });
-    expect(getBonus('early-riser')?.tip).toContain('22:00');
+    expect(getBonus('early-riser')?.hasTip).toBe(true);
   });
 });
 

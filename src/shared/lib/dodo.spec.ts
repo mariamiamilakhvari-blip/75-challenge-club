@@ -44,7 +44,7 @@ describe('dodo client', () => {
     dodo = await freshClient();
     expect(dodo.environment).toBe('live_mode');
     create.mockResolvedValueOnce({ session_id: 's', checkout_url: 'u' });
-    await dodo.createCheckout({ productId: 'p', email: 'e', name: 'n', userId: 'u', returnUrl: 'r', trialDays: 0 });
+    await dodo.createCheckout({ productId: 'p', email: 'e', name: 'n', userId: 'u', returnUrl: 'r', trialDays: 0, language: 'en' });
     expect(ctor).toHaveBeenCalledWith(expect.objectContaining({ environment: 'live_mode', bearerToken: 'key' }));
   });
 
@@ -60,11 +60,11 @@ describe('dodo client', () => {
     expect((await freshClient()).appUrl('/plans?checkout=success')).toBe('https://club.example/plans?checkout=success');
   });
 
-  it('creates a checkout session with customer, metadata, return url and trial override', async () => {
+  it('creates a checkout session with customer, metadata, return url, trial override and language', async () => {
     const dodo = await freshClient();
     create.mockResolvedValueOnce({ session_id: 'cks_1', checkout_url: 'https://test.checkout.dodopayments.com/cks_1' });
     const url = await dodo.createCheckout({
-      productId: 'pdt_year', email: 'a@b.c', name: 'Ana', userId: 'u1', returnUrl: 'https://club.example/plans', trialDays: 4,
+      productId: 'pdt_year', email: 'a@b.c', name: 'Ana', userId: 'u1', returnUrl: 'https://club.example/plans', trialDays: 4, language: 'ka',
     });
     expect(url).toBe('https://test.checkout.dodopayments.com/cks_1');
     expect(create).toHaveBeenCalledWith({
@@ -73,6 +73,7 @@ describe('dodo client', () => {
       metadata: { userId: 'u1' },
       return_url: 'https://club.example/plans',
       subscription_data: { trial_period_days: 4 },
+      customization: { force_language: 'ka' },
     });
   });
 

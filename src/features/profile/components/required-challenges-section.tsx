@@ -1,7 +1,10 @@
+import { useTranslations } from 'next-intl';
+
 import { ChallengeCard } from '@/features/profile/components/challenge-card';
 import { ChallengeSection } from '@/features/profile/components/challenge-section';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { REQUIRED_CHALLENGE_KEYS } from '@/shared/const/challenge.const';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { getPreset } from '@/shared/utils/challenge-rules';
 
 const REQUIRED_PRESETS = REQUIRED_CHALLENGE_KEYS.flatMap((key) => {
@@ -16,15 +19,18 @@ type RequiredChallengesSectionProps = {
 };
 
 export const RequiredChallengesSection = ({ challenges, onToggleDay }: RequiredChallengesSectionProps) => {
+  const t = useTranslations('picker');
+  const text = useChallengeText();
+
   return (
-    <ChallengeSection title="Required" description="Everyone does these five. Set the days where asked.">
+    <ChallengeSection title={t('requiredTitle')} description={t('requiredDescription')}>
       {REQUIRED_PRESETS.map((preset) => {
         const index = challenges.findIndex((challenge) => challenge.key === preset.key);
         return (
           <ChallengeCard
             key={preset.key}
-            title={preset.title}
-            hint={preset.hint}
+            title={text.title(preset.key, preset.key)}
+            hint={text.hint(preset.key)}
             kind={preset.kind}
             selected
             required

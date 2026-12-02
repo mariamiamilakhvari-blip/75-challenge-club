@@ -36,6 +36,6 @@ describe('POST /api/bonuses/[key]/check-in', () => {
     vi.mocked(validateBody).mockResolvedValueOnce({ data: { comment: 'Done' } } as never);
     vi.mocked(checkInBonusService).mockResolvedValueOnce({ data: { error: 'NOT_FOUND' }, status: 404 });
     expect((await call()).status).toBe(404);
-    expect(checkInBonusService).toHaveBeenCalledWith('me', 'digital-detox', { comment: 'Done' });
+    expect(checkInBonusService).toHaveBeenCalledWith('me', 'digital-detox', { comment: 'Done' }, 'ka');
   });
 });

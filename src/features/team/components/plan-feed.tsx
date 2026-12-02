@@ -1,10 +1,12 @@
 'use client';
 import { ChevronRight, MessageCircle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { CheckInCommentCard } from '@/features/team/components/checkin-comment-card';
 import { PlanCard } from '@/features/team/components/plan-card';
 import { usePlanActions } from '@/features/team/hooks/use-plan-actions';
 import { TeamBoard } from '@/features/team/types/team.types';
+import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 
 type PlanFeedProps = {
   board: TeamBoard;
@@ -16,15 +18,19 @@ type PlanFeedProps = {
 
 // Latest plans and check-in comments, grouped by challenge in board order.
 export const PlanFeed = ({ board, plans, joinPendingId, onToggleCheckInJoin, onOpenChallenge }: PlanFeedProps) => {
+  const t = useTranslations('team');
+  const text = useChallengeText();
   const keys = [...new Set([...board.grid.map((r) => r.key), ...board.plans.map((p) => p.challengeKey), ...board.comments.map((c) => c.challengeKey)])];
   const groups = keys
     .map((key) => ({
       key,
-      title:
-        board.grid.find((r) => r.key === key)?.title ??
-        board.plans.find((p) => p.challengeKey === key)?.challengeTitle ??
-        board.comments.find((c) => c.challengeKey === key)?.challengeTitle ??
+      title: text.title(
         key,
+        board.grid.find((r) => r.key === key)?.title ??
+          board.plans.find((p) => p.challengeKey === key)?.challengeTitle ??
+          board.comments.find((c) => c.challengeKey === key)?.challengeTitle ??
+          key
+      ),
       inGrid: board.grid.some((r) => r.key === key),
       plans: board.plans.filter((p) => p.challengeKey === key),
       comments: board.comments.filter((c) => c.challengeKey === key),
@@ -35,7 +41,7 @@ export const PlanFeed = ({ board, plans, joinPendingId, onToggleCheckInJoin, onO
     return (
       <p className="flex items-start gap-2 rounded-2xl border border-dashed px-4 py-6 text-sm text-muted-foreground">
         <MessageCircle className="mt-0.5 size-4 shrink-0" aria-hidden />
-        No plans yet. Tap a challenge on the board to share where you&apos;re training, what you&apos;re reading or where you&apos;re going.
+        {t('feedEmpty')}
       </p>
     );
   }

@@ -1,15 +1,18 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useProfileStore } from '@/features/profile/hooks/useProfileStore';
 import { Profile } from '@/features/profile/types/profile.types';
 import { http } from '@/shared/lib/http';
 
-const ERROR_MESSAGES: Record<string, string> = {
-  MISSING_REQUIRED: 'Add all required challenges and fix their days first',
+// API error code → message key (picker.*)
+const ERROR_KEYS: Record<string, string> = {
+  MISSING_REQUIRED: 'publishMissing',
 };
 
 export const usePublish = () => {
+  const t = useTranslations('picker');
   const { setProfile } = useProfileStore();
   const [publishing, setPublishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -22,8 +25,8 @@ export const usePublish = () => {
       setProfile(data);
       return data;
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not publish';
-      setError(ERROR_MESSAGES[message] ?? message);
+      const code = err instanceof Error ? err.message : '';
+      setError(t(ERROR_KEYS[code] ?? 'publishFailed'));
       return null;
     } finally {
       setPublishing(false);

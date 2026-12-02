@@ -1,5 +1,6 @@
 'use client';
 import { Check, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { type PointerEvent, useRef, useState } from 'react';
 
 import { ProfileCard } from '@/features/team/components/profile-card';
@@ -45,6 +46,7 @@ function stampOpacity(distance: number): string {
 }
 
 export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckProps) => {
+  const t = useTranslations('discover.deck');
   const startX = useRef<number | null>(null);
   const [dx, setDx] = useState(0);
   const [exit, setExit] = useState<Direction | null>(null);
@@ -86,7 +88,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
         )}
         <div
           role="group"
-          aria-label={`${card.name}. Swipe right to join, left to skip.`}
+          aria-label={t('swipeLabel', { name: card.name })}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
@@ -106,7 +108,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
             )}
             aria-hidden
           >
-            JOIN
+            {t('joinStamp')}
           </span>
           <span
             className={cn(
@@ -116,7 +118,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
             )}
             aria-hidden
           >
-            SKIP
+            {t('skipStamp')}
           </span>
         </div>
       </div>
@@ -124,7 +126,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
       <div className="grid grid-cols-2 gap-3 animate-rise animate-rise-2">
         <Button variant="outline" size="lg" className="h-14 rounded-full text-base" onClick={() => commit('left')} disabled={locked}>
           <X className="size-5" aria-hidden />
-          Skip
+          {t('skip')}
         </Button>
         <Button
           size="lg"
@@ -133,7 +135,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
           disabled={locked}
         >
           <Check className="size-5" aria-hidden />
-          Join
+          {t('join')}
         </Button>
       </div>
     </div>

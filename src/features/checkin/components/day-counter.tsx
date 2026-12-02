@@ -1,4 +1,5 @@
 import { Trophy } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { BonusBadges } from '@/features/bonus/components/bonus-badges';
 import { BonusBadge } from '@/features/bonus/types/bonus.types';
@@ -19,29 +20,33 @@ type DayCounterProps = {
 };
 
 export const DayCounter = ({ day, completed, badges = [], startPhoto = null, finishPhoto = null }: DayCounterProps) => {
+  const t = useTranslations();
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
   return (
     <Card className="gap-4 rounded-2xl border-0 bg-primary/10 px-6 py-6 shadow-none animate-rise animate-rise-1">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Day</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('common.day')}</p>
           <p className="font-mono text-7xl font-bold leading-none text-foreground">{day}</p>
         </div>
         <p className="pb-1 text-sm text-muted-foreground">
-          of <span className="font-mono font-semibold text-foreground">{CHALLENGE_LENGTH_DAYS}</span>
+          {t.rich('today.counterOf', {
+            total: CHALLENGE_LENGTH_DAYS,
+            b: (chunks) => <span className="font-mono font-semibold text-foreground">{chunks}</span>,
+          })}
         </p>
       </div>
-      <Progress value={percent} aria-label={`Day ${day} of ${CHALLENGE_LENGTH_DAYS}`} className="h-3" />
+      <Progress value={percent} aria-label={t('common.dayOfTotal', { day, total: CHALLENGE_LENGTH_DAYS })} className="h-3" />
       {completed && (
         <div className="flex items-center gap-2 rounded-xl bg-success px-4 py-3 text-sm font-bold text-success-foreground">
           <Trophy className="size-4" />
-          Challenge complete 🏆
+          {t('today.complete')}
         </div>
       )}
       {completed && badges.length > 0 && (
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Bonus badges</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t('today.bonusBadges')}</p>
           <BonusBadges badges={badges} />
         </div>
       )}

@@ -13,6 +13,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@messages': path.resolve(__dirname, './messages'),
       // tests run outside React Server Components; the guard itself is checked by `next build`
       'server-only': path.resolve(__dirname, './node_modules/server-only/empty.js'),
     },

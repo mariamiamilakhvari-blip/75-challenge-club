@@ -1,4 +1,6 @@
 'use client';
+import { useTranslations } from 'next-intl';
+
 import { TodayItem } from '@/features/checkin/types/checkin.types';
 import { Button } from '@/shared/components/ui/button';
 import {
@@ -18,6 +20,7 @@ type ExceptionDialogProps = {
 };
 
 export const ExceptionDialog = ({ item, onClose, onConfirm }: ExceptionDialogProps) => {
+  const t = useTranslations('allowance');
   const noun = item ? exceptionNoun(item.key) : 'cheat';
 
   const confirm = () => {
@@ -30,18 +33,15 @@ export const ExceptionDialog = ({ item, onClose, onConfirm }: ExceptionDialogPro
     <Dialog open={item !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="rounded-2xl">
         <DialogHeader>
-          <DialogTitle>Use another {noun}?</DialogTitle>
-          <DialogDescription>
-            This is your 2nd exception this month. It counts as a miss and your counter will restart at Day 1
-            tomorrow.
-          </DialogDescription>
+          <DialogTitle>{t('dialogTitle', { noun })}</DialogTitle>
+          <DialogDescription>{t('dialogDescription')}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="gap-2">
           <Button variant="outline" className="rounded-full" onClick={onClose}>
-            Stay clean
+            {t('stayClean')}
           </Button>
           <Button variant="destructive" className="rounded-full" onClick={confirm}>
-            Log it anyway
+            {t('logAnyway')}
           </Button>
         </DialogFooter>
       </DialogContent>

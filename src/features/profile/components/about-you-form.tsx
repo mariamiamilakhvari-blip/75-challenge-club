@@ -1,5 +1,6 @@
 'use client';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
 import { InterestPicker } from '@/features/auth/components/interest-picker';
@@ -16,6 +17,7 @@ import {
   FormMessage,
 } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
+import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 type AboutYouFormProps = {
   profile: Profile;
@@ -30,10 +32,12 @@ const browserTimezone = (): string => {
 };
 
 export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
+  const t = useTranslations();
+  const zodErrors = useZodErrors();
   const { saveAbout, saving, error } = useSaveAbout();
 
   const form = useForm<AboutYouType>({
-    resolver: zodResolver(AboutYouSchema),
+    resolver: zodResolver(AboutYouSchema, zodErrors),
     defaultValues: {
       age: profile.age ?? undefined,
       city: profile.city,
@@ -58,14 +62,14 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
             name="age"
             render={({ field }) => (
               <FormItem className="col-span-1">
-                <FormLabel>Age</FormLabel>
+                <FormLabel>{t('auth.fields.age')}</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
                     inputMode="numeric"
                     min={13}
                     max={100}
-                    placeholder="25"
+                    placeholder={t('auth.placeholders.age')}
                     className="h-12 rounded-xl px-4"
                     name={field.name}
                     ref={field.ref}
@@ -83,9 +87,9 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
             name="city"
             render={({ field }) => (
               <FormItem className="col-span-2">
-                <FormLabel>City</FormLabel>
+                <FormLabel>{t('auth.fields.city')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="Tbilisi" autoComplete="address-level2" className="h-12 rounded-xl px-4" {...field} />
+                  <Input placeholder={t('auth.placeholders.city')} autoComplete="address-level2" className="h-12 rounded-xl px-4" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -97,7 +101,7 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
           name="interests"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Interests</FormLabel>
+              <FormLabel>{t('auth.fields.interests')}</FormLabel>
               <InterestPicker value={field.value} onChange={field.onChange} />
               <FormMessage />
             </FormItem>
@@ -111,7 +115,7 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
           disabled={saving}
           className="h-12 w-full rounded-full text-base font-semibold shadow-sm active:scale-95"
         >
-          {saving ? 'Saving...' : 'Continue'}
+          {saving ? t('common.saving') : t('common.continue')}
         </Button>
       </form>
     </Form>

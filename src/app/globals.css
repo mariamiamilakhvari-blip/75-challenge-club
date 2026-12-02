@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-jakarta), var(--font-georgian), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-heading);
+  --font-heading: var(--font-jakarta-heading), var(--font-georgian), ui-sans-serif, system-ui, sans-serif;
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -128,7 +128,8 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    /* long Georgian words wrap instead of pushing the phone layout sideways */
+    @apply bg-background text-foreground wrap-break-word;
   }
   html {
     @apply font-sans;
@@ -137,6 +138,10 @@
   h2,
   h3 {
     @apply font-heading tracking-tight;
+  }
+  /* Georgian has no letter case: keep Mkhedruli as written instead of switching to Mtavruli capitals */
+  :lang(ka) .uppercase {
+    text-transform: none;
   }
 }
 

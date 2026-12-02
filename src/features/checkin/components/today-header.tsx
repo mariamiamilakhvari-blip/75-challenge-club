@@ -1,25 +1,21 @@
+import { useFormatter, useTranslations } from 'next-intl';
+
 import { PageHeader } from '@/shared/components/layout/page-header';
+import { utcDate } from '@/shared/utils/date';
 
 type TodayHeaderProps = {
   date: string;
 };
 
-function formatDate(date: string): string {
-  return new Intl.DateTimeFormat('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${date}T00:00:00Z`));
-}
-
 export const TodayHeader = ({ date }: TodayHeaderProps) => {
+  const t = useTranslations('today');
+  const format = useFormatter();
+  const subtitle = format.dateTime(utcDate(date), { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
   return (
     <div className="space-y-1">
-      <PageHeader title="Today" subtitle={formatDate(date)} />
-      <p className="-mt-4 mb-4 text-xs text-muted-foreground animate-rise">
-        Miss a scheduled challenge by midnight and your counter restarts at Day 1
-      </p>
+      <PageHeader title={t('title')} subtitle={subtitle} />
+      <p className="-mt-4 mb-4 text-xs text-muted-foreground animate-rise">{t('rule')}</p>
     </div>
   );
 };

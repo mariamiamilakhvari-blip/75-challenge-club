@@ -1,5 +1,6 @@
 import { CheckCircle2, Lock } from 'lucide-react';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 import { TeamBonus } from '@/features/bonus/types/bonus.types';
 import { TeamMember } from '@/features/team/types/team.types';
@@ -10,18 +11,20 @@ type TeamBonusSectionProps = {
   members: TeamMember[];
 };
 
-const STATUS_TEXT = { active: 'Not yet', completed: 'Done', missed: 'Missed' } as const;
+const STATUS_KEYS = { active: 'notYet', completed: 'done', missed: 'missed' } as const;
 
 export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) => {
+  const t = useTranslations('bonus.team');
+  const tc = useTranslations('common');
   const nameOf = (id: string) => {
     const member = members.find((m) => m.id === id);
-    return member?.isMe ? 'You' : (member?.name ?? 'Teammate');
+    return member?.isMe ? tc('you') : (member?.name ?? tc('teammate'));
   };
 
   return (
     <section aria-labelledby="team-bonus-heading" className="flex flex-col gap-3 animate-rise animate-rise-2">
       <h2 id="team-bonus-heading" className="text-lg font-bold">
-        🎁 Bonus challenge
+        {t('heading')}
       </h2>
       {bonuses.map((bonus) => (
         <div key={bonus.key} className="space-y-3 rounded-2xl border-2 border-primary bg-primary/10 p-4">
@@ -36,7 +39,7 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
                   {m.status === 'locked' ? (
                     <span className="flex items-center gap-1 text-xs text-muted-foreground">
                       <Lock className="size-3.5" aria-hidden />
-                      Not unlocked yet
+                      {t('locked')}
                     </span>
                   ) : (
                     <span
@@ -46,15 +49,15 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
                       )}
                     >
                       {m.status === 'completed' && <CheckCircle2 className="size-3.5" aria-hidden />}
-                      {bonus.kind === 'streak' && m.status !== 'completed' ? `${m.progress}/${bonus.requiredCount}` : STATUS_TEXT[m.status]}
+                      {bonus.kind === 'streak' && m.status !== 'completed' ? `${m.progress}/${bonus.requiredCount}` : t(STATUS_KEYS[m.status])}
                     </span>
                   )}
                 </div>
-                {m.comment && <p className="mt-1 text-sm text-muted-foreground">“{m.comment}”</p>}
+                {m.comment && <p className="mt-1 text-sm text-muted-foreground">{tc('quoted', { text: m.comment })}</p>}
                 {m.photoUrl && (
                   <Image
                     src={m.photoUrl}
-                    alt={`${nameOf(m.userId)}'s bonus photo`}
+                    alt={t('photoAlt', { name: nameOf(m.userId) })}
                     width={240}
                     height={160}
                     unoptimized

@@ -1,5 +1,6 @@
 'use client';
 import { Loader2 } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { SubscribeWall } from '@/features/billing/components/subscribe-wall';
 import { TrialBanner } from '@/features/billing/components/trial-banner';
@@ -17,6 +18,7 @@ import { JourneyPromptCard } from '@/features/journey/components/journey-prompt-
 import { Button } from '@/shared/components/ui/button';
 
 export const TodayScreen = () => {
+  const t = useTranslations('common');
   const { view, loading, error, locked, reload, update } = useToday();
   const { checkIn, error: checkInError } = useCheckIn(update, reload);
   const { uncheck, error: uncheckError } = useUncheck(update, reload);
@@ -37,7 +39,7 @@ export const TodayScreen = () => {
       <div className="flex min-h-96 flex-col items-center justify-center gap-4 text-center">
         <p className="text-sm text-muted-foreground">{error}</p>
         <Button className="rounded-full" onClick={() => void reload()}>
-          Try again
+          {t('tryAgain')}
         </Button>
       </div>
     );

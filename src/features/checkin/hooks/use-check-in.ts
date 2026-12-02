@@ -1,4 +1,5 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { TodayUpdater } from '@/features/checkin/hooks/use-today';
@@ -12,6 +13,7 @@ function patchItem(key: string, patch: Partial<TodayItem>) {
 }
 
 export const useCheckIn = (update: TodayUpdater, reload: () => Promise<void>) => {
+  const t = useTranslations('today');
   const [error, setError] = useState<string | null>(null);
 
   const checkIn = async (challengeKey: string, comment?: string, exception = false) => {
@@ -39,7 +41,7 @@ export const useCheckIn = (update: TodayUpdater, reload: () => Promise<void>) =>
       });
       update((view) => ({ ...view, items: view.items.map(patchItem(challengeKey, { checkInId: id })) }));
     } catch {
-      setError('Could not save that check-in. Try again.');
+      setError(t('checkInFailed'));
       await reload();
     }
   };

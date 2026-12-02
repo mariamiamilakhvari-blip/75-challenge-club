@@ -1,6 +1,7 @@
 'use client';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
 import { BillingStatusLine } from '@/features/billing/components/billing-status-line';
@@ -14,6 +15,7 @@ const POLL_MS = 3000;
 const MAX_POLLS = 10;
 
 export const PlansScreen = () => {
+  const t = useTranslations();
   const { profile, loading, reload } = useMyProfile();
   const justPaid = useSearchParams().get(CHECKOUT_SUCCESS_PARAM) === 'success';
   const polls = useRef(0);
@@ -32,26 +34,26 @@ export const PlansScreen = () => {
 
   return (
     <>
-      <PageHeader title="Plans" subtitle="Full access to check-ins, your team and Discover." />
+      <PageHeader title={t('profile.plans')} subtitle={t('billing.screen.subtitle')} />
       <div className="space-y-5">
         {justPaid && (
           <div role="status" className="animate-rise flex items-start gap-3 rounded-2xl bg-success/15 p-4 text-sm">
             <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" aria-hidden />
             <div>
-              <p className="font-bold text-foreground">Payment successful — welcome to the club!</p>
+              <p className="font-bold text-foreground">{t('billing.screen.paid')}</p>
               <p className="text-muted-foreground">
-                {subscribed ? 'Your plan is active.' : 'Activating your plan, this takes a few seconds…'}
+                {subscribed ? t('billing.screen.active') : t('billing.screen.activating')}
               </p>
             </div>
           </div>
         )}
 
         {!billing ? (
-          loading && <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" aria-label="Loading" />
+          loading && <Loader2 className="mx-auto size-6 animate-spin text-muted-foreground" aria-label={t('common.loading')} />
         ) : (
           <>
             <div className="rounded-2xl border bg-card p-4 shadow-sm">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Your plan</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t('billing.screen.yourPlan')}</p>
               <BillingStatusLine billing={billing} className="mt-1 text-base" />
             </div>
             {subscribed ? (

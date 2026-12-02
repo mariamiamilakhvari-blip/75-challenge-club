@@ -62,7 +62,7 @@ describe('createCheckoutService', () => {
   it('sends the remaining in-app trial days so trials never stack', async () => {
     vi.mocked(billingRepository.findById).mockResolvedValueOnce(user({ createdAt: daysAgo(3) }));
     vi.mocked(dodo.createCheckout).mockResolvedValueOnce('https://checkout');
-    const result = await createCheckoutService(USER_ID, { plan: 'yearly' }, NOW);
+    const result = await createCheckoutService(USER_ID, { plan: 'yearly' }, 'ka', NOW);
     expect(result).toEqual({ data: { checkoutUrl: 'https://checkout' }, status: 200 });
     expect(dodo.createCheckout).toHaveBeenCalledWith({
       productId: 'pdt_year',
@@ -71,31 +71,32 @@ describe('createCheckoutService', () => {
       userId: USER_ID,
       returnUrl: 'https://club.example/plans?checkout=success',
       trialDays: 4,
+      language: 'ka',
     });
   });
 
   it('charges immediately (trial 0) once the trial is over or a subscription existed', async () => {
     vi.mocked(billingRepository.findById).mockResolvedValueOnce(user({ createdAt: daysAgo(20) }));
     vi.mocked(dodo.createCheckout).mockResolvedValueOnce('u');
-    await createCheckoutService(USER_ID, { plan: 'monthly' }, NOW);
-    expect(dodo.createCheckout).toHaveBeenCalledWith(expect.objectContaining({ productId: 'pdt_month', trialDays: 0 }));
+    await createCheckoutService(USER_ID, { plan: 'monthly' }, 'en', NOW);
+    expect(dodo.createCheckout).toHaveBeenCalledWith(expect.objectContaining({ productId: 'pdt_month', trialDays: 0, language: 'en' }));
 
     vi.mocked(billingRepository.findById).mockResolvedValueOnce(user({ createdAt: daysAgo(1), subscriptionStatus: 'expired' }));
     vi.mocked(dodo.createCheckout).mockResolvedValueOnce('u');
-    await createCheckoutService(USER_ID, { plan: 'monthly' }, NOW);
+    await createCheckoutService(USER_ID, { plan: 'monthly' }, 'en', NOW);
     expect(dodo.createCheckout).toHaveBeenLastCalledWith(expect.objectContaining({ trialDays: 0 }));
   });
 
   it('rejects users who are already subscribed', async () => {
     vi.mocked(billingRepository.findById).mockResolvedValueOnce(user({ subscriptionStatus: 'active' }));
-    expect(await createCheckoutService(USER_ID, { plan: 'yearly' }, NOW)).toEqual({ data: { error: 'ALREADY_SUBSCRIBED' }, status: 409 });
+    expect(await createCheckoutService(USER_ID, { plan: 'yearly' }, 'ka', NOW)).toEqual({ data: { error: 'ALREADY_SUBSCRIBED' }, status: 409 });
     expect(dodo.createCheckout).not.toHaveBeenCalled();
   });
 
   it('returns 502 when Dodo gives no checkout url', async () => {
     vi.mocked(billingRepository.findById).mockResolvedValueOnce(user());
     vi.mocked(dodo.createCheckout).mockResolvedValueOnce(null);
-    expect((await createCheckoutService(USER_ID, { plan: 'yearly' }, NOW)).status).toBe(502);
+    expect((await createCheckoutService(USER_ID, { plan: 'yearly' }, 'ka', NOW)).status).toBe(502);
   });
 });
 

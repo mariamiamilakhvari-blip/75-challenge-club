@@ -3,7 +3,7 @@
 ## Goal
 Every 15 days of the current attempt a secret bonus unlocks. Nothing about it is visible before then.
 
-## List (`src/shared/const/bonus.const.ts`, server-only)
+## List (`src/shared/const/bonus.const.ts`, server-only; texts in `messages/*.json` → `bonuses.<key>`, translated on the server — PRD 10)
 | Day | Key | Bonus | Window |
 |---|---|---|---|
 | 15 | `digital-detox` | 24-hour digital detox (essential calls allowed) | 48 h |

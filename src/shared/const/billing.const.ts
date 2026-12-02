@@ -1,18 +1,19 @@
 export const APP_TRIAL_DAYS = 7;
 
+// names, details and badges: messages/*.json → billing.plans.<id>; amounts are formatted per language
 export type PlanOption = {
   id: 'monthly' | 'yearly';
-  name: string;
-  price: string;
-  period: string;
-  // small line under the price
-  detail: string;
-  badge: string | null;
+  amount: number;
+  // yearly: what it works out to per month
+  monthlyEquivalent: number | null;
+  hasBadge: boolean;
 };
 
+export const PLAN_CURRENCY = 'USD';
+
 export const PLAN_OPTIONS: PlanOption[] = [
-  { id: 'yearly', name: 'Yearly', price: '$39.99', period: 'year', detail: 'Just $3.33 a month', badge: 'Save 33%' },
-  { id: 'monthly', name: 'Monthly', price: '$4.99', period: 'month', detail: 'Cancel anytime', badge: null },
+  { id: 'yearly', amount: 39.99, monthlyEquivalent: 3.33, hasBadge: true },
+  { id: 'monthly', amount: 4.99, monthlyEquivalent: null, hasBadge: false },
 ];
 
 export const PLANS_ROUTE = '/plans';

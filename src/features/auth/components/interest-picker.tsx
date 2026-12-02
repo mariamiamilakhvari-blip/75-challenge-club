@@ -1,10 +1,12 @@
 'use client';
 import { Plus, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { type KeyboardEvent, useState } from 'react';
 
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { INTERESTS, MAX_INTERESTS } from '@/shared/const/interests.const';
+import { useInterestLabel } from '@/shared/hooks/use-interest-label';
 import { cn } from '@/shared/lib/utils';
 
 type InterestPickerProps = {
@@ -15,6 +17,8 @@ type InterestPickerProps = {
 const MAX_INTEREST_LENGTH = 30;
 
 export const InterestPicker = ({ value, onChange }: InterestPickerProps) => {
+  const t = useTranslations('auth.interestPicker');
+  const label = useInterestLabel();
   const [draft, setDraft] = useState('');
   const full = value.length >= MAX_INTERESTS;
   const customInterests = value.filter((interest) => !INTERESTS.includes(interest));
@@ -60,7 +64,7 @@ export const InterestPicker = ({ value, onChange }: InterestPickerProps) => {
                   : 'border-border bg-card text-foreground hover:border-primary/50'
               )}
             >
-              {interest}
+              {label(interest)}
               {selected && !INTERESTS.includes(interest) && <X className="size-3.5" aria-hidden="true" />}
             </button>
           );
@@ -73,10 +77,10 @@ export const InterestPicker = ({ value, onChange }: InterestPickerProps) => {
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={onKeyDown}
           maxLength={MAX_INTEREST_LENGTH}
-          placeholder="Add your own"
+          placeholder={t('placeholder')}
           disabled={full}
           className="h-11 rounded-full px-4"
-          aria-label="Add your own interest"
+          aria-label={t('inputLabel')}
         />
         <Button
           type="button"
@@ -85,14 +89,14 @@ export const InterestPicker = ({ value, onChange }: InterestPickerProps) => {
           onClick={addDraft}
           disabled={full || !draft.trim()}
           className="size-11 rounded-full"
-          aria-label="Add interest"
+          aria-label={t('add')}
         >
           <Plus className="size-4" />
         </Button>
       </div>
 
       <p className="text-xs text-muted-foreground">
-        {value.length}/{MAX_INTERESTS} picked
+        {t('picked', { count: value.length, max: MAX_INTERESTS })}
       </p>
     </div>
   );

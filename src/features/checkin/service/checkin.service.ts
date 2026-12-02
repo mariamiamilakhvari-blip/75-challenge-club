@@ -9,9 +9,10 @@ import { profileRepository } from '@/features/profile/repository/profile.reposit
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { teamRepository } from '@/features/team/repository/team.repository';
 import { CHALLENGE_LENGTH_DAYS, MONTHLY_EXCEPTIONS_ALLOWED } from '@/shared/const/challenge.const';
+import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
 import { subscriptionGuard } from '@/shared/utils/access';
-import { challengeKind, getPreset, isMonthly } from '@/shared/utils/challenge-rules';
+import { challengeKind, isMonthly } from '@/shared/utils/challenge-rules';
 import { todayInTimezone, weekdayIndex } from '@/shared/utils/date';
 import { buildDoneByDate, exceptionsUsedInMonth, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
@@ -41,7 +42,8 @@ function buildItems(user: UserDocument, today: string, monthCheckIns: CheckInDoc
       const checkIn = byKey.get(c.key);
       const item: TodayItem = {
         key: c.key,
-        title: getPreset(c.key)?.title ?? c.title,
+        // presets are shown by key in the viewer's language; custom titles as written
+        title: c.title,
         kind: challengeKind(c.key),
         done: Boolean(checkIn),
         exception: Boolean(checkIn?.exception),
@@ -89,7 +91,7 @@ async function buildTeammates(user: UserDocument): Promise<TeammateProgress[]> {
   });
 }
 
-export async function getTodayService(userId: string): Promise<ServiceResult<TodayView>> {
+export async function getTodayService(userId: string, locale: Locale): Promise<ServiceResult<TodayView>> {
   const loaded = await loadPublishedUser(userId);
   if ('error' in loaded) return loaded.error;
 
@@ -97,7 +99,7 @@ export async function getTodayService(userId: string): Promise<ServiceResult<Tod
   const [monthCheckIns, teammates, bonus, journey] = await Promise.all([
     checkInRepository.findByUserBetween(userId, firstOfMonth(today), today),
     buildTeammates(user),
-    buildTodayBonus(user, today),
+    buildTodayBonus(user, today, locale),
     buildTodayJourney(userId, user.streakStart ?? '', day),
   ]);
 

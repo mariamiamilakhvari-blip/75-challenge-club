@@ -1,5 +1,6 @@
+import { useFormatter, useTranslations } from 'next-intl';
+
 import { BillingSummary } from '@/features/billing/types/billing.types';
-import { PLAN_OPTIONS } from '@/shared/const/billing.const';
 import { cn } from '@/shared/lib/utils';
 
 type BillingStatusLineProps = {
@@ -7,30 +8,37 @@ type BillingStatusLineProps = {
   className?: string;
 };
 
-const formatDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+/** "Free trial · 5 days left", "Yearly · renews Mar 3, 2027", … in the current language. */
+export const useBillingStatusText = () => {
+  const t = useTranslations('billing');
+  const tc = useTranslations('common');
+  const format = useFormatter();
 
-export function billingStatusText(billing: BillingSummary): string {
-  const plan = PLAN_OPTIONS.find((option) => option.id === billing.plan)?.name ?? 'Plan';
-  const days = `${billing.daysLeft} ${billing.daysLeft === 1 ? 'day' : 'days'} left`;
-  switch (billing.state) {
-    case 'trial':
-      return `Free trial · ${days}`;
-    case 'trialing':
-      return `${plan} · trial, ${days}`;
-    case 'active':
-      return billing.periodEnd ? `${plan} · renews ${formatDate(billing.periodEnd)}` : `${plan} · active`;
-    case 'cancelled':
-      return `${plan} cancelled · access until ${formatDate(billing.periodEnd)}`;
-    default:
-      return billing.status === 'expired' ? 'Subscription ended' : 'Free trial ended';
-  }
-}
+  return (billing: BillingSummary): string => {
+    const plan = billing.plan ? t(`plans.${billing.plan}.name`) : t('status.plan');
+    const days = tc('daysLeft', { count: billing.daysLeft });
+    const date = billing.periodEnd ? format.dateTime(new Date(billing.periodEnd), { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    switch (billing.state) {
+      case 'trial':
+        return t('status.trial', { days });
+      case 'trialing':
+        return t('status.trialing', { plan, days });
+      case 'active':
+        return billing.periodEnd ? t('status.renews', { plan, date }) : t('status.active', { plan });
+      case 'cancelled':
+        return t('status.cancelled', { plan, date });
+      default:
+        return billing.status === 'expired' ? t('status.ended') : t('status.trialEnded');
+    }
+  };
+};
 
 export const BillingStatusLine = ({ billing, className }: BillingStatusLineProps) => {
+  const statusText = useBillingStatusText();
+
   return (
     <p className={cn('text-sm font-semibold', billing.hasAccess ? 'text-foreground' : 'text-destructive', className)}>
-      {billingStatusText(billing)}
+      {statusText(billing)}
     </p>
   );
 };

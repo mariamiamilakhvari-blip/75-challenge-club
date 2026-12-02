@@ -24,6 +24,6 @@ Check off today's challenges, see teammates' progress.
 - Pure function `evaluateStreak(...)` in `features/checkin/utils` style location → `src/shared/utils/streak.ts` with unit tests.
 
 ## API
-- `GET /api/today` → `{ day, date, items:[{key,title,kind,done,exception,checkInId,comment,exceptionsUsed?,exceptionsAllowed?}], teammates:[{id,name,done,total}] }` (`exceptionsUsed`/`exceptionsAllowed` only on monthly items; title comes from the preset when the key is a preset).
+- `GET /api/today` → `{ day, date, items:[{key,title,kind,done,exception,checkInId,comment,exceptionsUsed?,exceptionsAllowed?}], teammates:[{id,name,done,total}] }` (`exceptionsUsed`/`exceptionsAllowed` only on monthly items; `title` is the stored title; the client shows presets by key in the current language, see PRD 10).
 - `POST /api/checkins` `{ challengeKey, comment?, exception? }` → creates for today (user tz); 400 `NOT_SCHEDULED_TODAY` if not scheduled today; 400 `NOT_MONTHLY` if `exception` is set on a non-monthly challenge. Exceptions over the allowance are accepted (they break the streak).
 - `DELETE /api/checkins/:id` (own, today only).

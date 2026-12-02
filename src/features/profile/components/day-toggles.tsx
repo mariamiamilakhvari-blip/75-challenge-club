@@ -1,5 +1,7 @@
 'use client';
-import { WEEKDAYS } from '@/shared/const/challenge.const';
+import { useTranslations } from 'next-intl';
+
+import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { cn } from '@/shared/lib/utils';
 
 type DayTogglesProps = {
@@ -10,16 +12,18 @@ type DayTogglesProps = {
 };
 
 export const DayToggles = ({ days, onToggle, max }: DayTogglesProps) => {
+  const t = useTranslations('picker');
+  const weekdays = useWeekdays();
   const full = max !== undefined && days.length >= max;
 
   return (
-    <div className="grid grid-cols-7 gap-1" role="group" aria-label="Days of the week">
-      {WEEKDAYS.map((label, day) => {
+    <div className="grid grid-cols-7 gap-1" role="group" aria-label={t('daysOfWeek')}>
+      {weekdays.short.map((label, day) => {
         const on = days.includes(day);
         const disabled = full && !on;
         return (
           <button
-            key={label}
+            key={day}
             type="button"
             aria-pressed={on}
             disabled={disabled}

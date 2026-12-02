@@ -78,7 +78,7 @@ describe('getTeamBoardService', () => {
 
   it('returns 404 NO_TEAM without a team', async () => {
     vi.mocked(profileRepository.findById).mockResolvedValueOnce(fakeUser('me', null));
-    expect((await getTeamBoardService('me')).status).toBe(404);
+    expect((await getTeamBoardService('me', 'en')).status).toBe(404);
   });
 
   it('builds per-cell member status, today progress, proposals and plans', async () => {
@@ -127,7 +127,7 @@ describe('getTeamBoardService', () => {
       },
     ] as never);
 
-    const result = await getTeamBoardService('me');
+    const result = await getTeamBoardService('me', 'en');
     expect(result.status).toBe(200);
     const board = result.data as TeamBoard;
 
@@ -141,7 +141,7 @@ describe('getTeamBoardService', () => {
     expect(board.grid.map((row) => row.key)).toEqual(['water', 'workout', 'no-junk', 'my-own']);
 
     const water = board.grid[0];
-    expect(water).toMatchObject({ label: 'Every day', requiredDays: null, proposal: null });
+    expect(water).toMatchObject({ kind: 'daily', requiredDays: null, proposal: null });
     expect(water.cells[0].members).toEqual([
       { userId: 'me', status: 'done', comment: '' },
       { userId: 'mate', status: 'missed', comment: '' },
@@ -181,7 +181,7 @@ describe('getTeamBoardService', () => {
         userName: 'mate',
         isMine: false,
         challengeKey: 'workout',
-        challengeTitle: 'Work out 45 min',
+        challengeTitle: 'T-workout',
         details: { place: 'Vake park', when: 'Sat 9:00', activity: 'Running', book: '', author: '', note: '' },
         createdAt: '2026-11-25T08:00:00.000Z',
         joinable: true,

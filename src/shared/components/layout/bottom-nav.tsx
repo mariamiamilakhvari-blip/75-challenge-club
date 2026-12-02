@@ -2,11 +2,12 @@
 import { CalendarCheck, Compass, User, Users } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import { BOTTOM_NAV_ITEMS, BottomNavItem } from '@/shared/const/navigation.const';
 import { cn } from '@/shared/lib/utils';
 
-const ICONS: Record<BottomNavItem['icon'], typeof CalendarCheck> = {
+const ICONS: Record<BottomNavItem['key'], typeof CalendarCheck> = {
   today: CalendarCheck,
   team: Users,
   discover: Compass,
@@ -15,15 +16,16 @@ const ICONS: Record<BottomNavItem['icon'], typeof CalendarCheck> = {
 
 export const BottomNav = () => {
   const pathname = usePathname();
+  const t = useTranslations('nav');
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={t('label')}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur"
     >
       <ul className="mx-auto flex max-w-md items-stretch justify-around px-2 pb-safe">
         {BOTTOM_NAV_ITEMS.map((item) => {
-          const Icon = ICONS[item.icon];
+          const Icon = ICONS[item.key];
           const active = pathname.startsWith(item.href);
           return (
             <li key={item.href} className="flex-1">
@@ -36,7 +38,7 @@ export const BottomNav = () => {
                 )}
               >
                 <Icon className="size-5" strokeWidth={active ? 2.5 : 2} />
-                {item.label}
+                {t(item.key)}
               </Link>
             </li>
           );

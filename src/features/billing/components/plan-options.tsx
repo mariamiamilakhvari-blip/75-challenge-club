@@ -1,11 +1,12 @@
 'use client';
 import { Check } from 'lucide-react';
+import { useFormatter, useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useCheckout } from '@/features/billing/hooks/use-checkout';
 import { BillingPlan } from '@/features/billing/types/billing.types';
 import { Button } from '@/shared/components/ui/button';
-import { PLAN_OPTIONS } from '@/shared/const/billing.const';
+import { PLAN_CURRENCY, PLAN_OPTIONS } from '@/shared/const/billing.const';
 import { cn } from '@/shared/lib/utils';
 
 type PlanOptionsProps = {
@@ -14,13 +15,15 @@ type PlanOptionsProps = {
 };
 
 export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
+  const t = useTranslations('billing');
+  const format = useFormatter();
   const [selected, setSelected] = useState<BillingPlan>('yearly');
   const { startCheckout, pendingPlan, error } = useCheckout();
-  const option = PLAN_OPTIONS.find((plan) => plan.id === selected);
+  const money = (amount: number) => format.number(amount, { style: 'currency', currency: PLAN_CURRENCY });
 
   return (
     <div className="space-y-3">
-      <div role="radiogroup" aria-label="Choose a plan" className="space-y-3">
+      <div role="radiogroup" aria-label={t('choosePlan')} className="space-y-3">
         {PLAN_OPTIONS.map((plan) => {
           const on = plan.id === selected;
           return (
@@ -46,16 +49,18 @@ export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
-                  <span className="font-bold">{plan.name}</span>
-                  {plan.badge && (
-                    <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-success">{plan.badge}</span>
+                  <span className="font-bold">{t(`plans.${plan.id}.name`)}</span>
+                  {plan.hasBadge && (
+                    <span className="rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-success">{t(`plans.${plan.id}.badge`)}</span>
                   )}
                 </span>
-                <span className="block text-xs text-muted-foreground">{plan.detail}</span>
+                <span className="block text-xs text-muted-foreground">
+                  {t(`plans.${plan.id}.detail`, { monthly: plan.monthlyEquivalent === null ? '' : money(plan.monthlyEquivalent) })}
+                </span>
               </span>
               <span className="shrink-0 text-right">
-                <span className="block font-mono text-lg font-bold">{plan.price}</span>
-                <span className="block text-xs text-muted-foreground">/ {plan.period}</span>
+                <span className="block font-mono text-lg font-bold">{money(plan.amount)}</span>
+                <span className="block text-xs text-muted-foreground">{t('perPeriod', { period: t(`plans.${plan.id}.period`) })}</span>
               </span>
             </button>
           );
@@ -68,13 +73,10 @@ export const PlanOptions = ({ trialDaysLeft }: PlanOptionsProps) => {
         onClick={() => void startCheckout(selected)}
         className="h-12 w-full rounded-full text-base font-semibold active:scale-95"
       >
-        {pendingPlan ? 'Opening checkout…' : `Continue with ${option?.name ?? 'plan'}`}
+        {pendingPlan ? t('openingCheckout') : t('continueWith', { plan: t(`plans.${selected}.name`) })}
       </Button>
       <p className="text-center text-xs text-muted-foreground">
-        {trialDaysLeft > 0
-          ? `No charge until your free trial ends in ${trialDaysLeft} ${trialDaysLeft === 1 ? 'day' : 'days'}.`
-          : 'Billed today.'}{' '}
-        Secure checkout by Dodo Payments. Cancel anytime.
+        {trialDaysLeft > 0 ? t('noChargeUntil', { count: trialDaysLeft }) : t('billedToday')} {t('secure')}
       </p>
     </div>
   );

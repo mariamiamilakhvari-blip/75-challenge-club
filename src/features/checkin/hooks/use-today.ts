@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 
 import { TodayView } from '@/features/checkin/types/checkin.types';
@@ -10,6 +11,7 @@ export type TodayUpdater = (updater: (view: TodayView) => TodayView) => void;
 
 export const useToday = () => {
   const router = useRouter();
+  const t = useTranslations('today');
   const [view, setView] = useState<TodayView | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -32,11 +34,11 @@ export const useToday = () => {
         setLocked(true);
         return;
       }
-      setError('Could not load today.');
+      setError(t('loadFailed'));
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, [router, t]);
 
   useEffect(() => {
     void load();
