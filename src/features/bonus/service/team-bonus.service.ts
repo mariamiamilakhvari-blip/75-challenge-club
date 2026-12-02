@@ -6,7 +6,6 @@ import { BonusBadge, TeamBonusData } from '@/features/bonus/types/bonus.types';
 import { BONUS_CHALLENGES } from '@/shared/const/bonus.const';
 import { Locale } from '@/shared/const/locale.const';
 import { bonusState, isOpen, isUnlocked } from '@/shared/utils/bonus';
-import { bonusPlanKey } from '@/shared/utils/plan-rules';
 
 // a team badge needs a real team, not a member left on their own
 const MIN_TEAM_FOR_BADGE = 2;
@@ -38,7 +37,6 @@ export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMem
     title: textOf(bonus, locale).title,
     kind: bonus.kind,
     requiredCount: bonus.requiredCount,
-    planKey: bonus.teamPlan ? bonusPlanKey(bonus.key) : null,
     members: members.map(({ user, today }) => {
       const id = user._id.toString();
       const start = user.streakStart ?? '';

@@ -1,6 +1,7 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { PageHeader } from '@/shared/components/layout/page-header';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { utcDate } from '@/shared/utils/date';
 
 type TodayHeaderProps = {
@@ -9,8 +10,8 @@ type TodayHeaderProps = {
 
 export const TodayHeader = ({ date }: TodayHeaderProps) => {
   const t = useTranslations('today');
-  const format = useFormatter();
-  const subtitle = format.dateTime(utcDate(date), { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const dates = useDateText();
+  const subtitle = dates.weekdayDayMonth(utcDate(date));
 
   return (
     <div className="space-y-1">

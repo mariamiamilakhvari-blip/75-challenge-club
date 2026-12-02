@@ -322,7 +322,7 @@ Signature:  Max-w-md phone column, bottom tab bar (Today · Team · Discover · 
 Full spec: `docs/prds/10-i18n.md`.
 
 - **No hard-coded UI text.** Every user-facing string lives in `messages/ka.json` and `messages/en.json` (same keys — `messages/messages.spec.ts` fails otherwise). Add a key to both files in the same change. Write Georgian naturally, informal "შენ".
-- Client/shared components: `useTranslations('<namespace>')` / `useFormatter()` from `next-intl`. Server components and metadata: `getTranslations`. Page metadata: `export const generateMetadata = () => pageMetadata('<page>')` (`src/shared/utils/page-metadata.ts`).
+- Client/shared components: `useTranslations('<namespace>')` from `next-intl`; dates via `useDateText()` (never `useFormatter().dateTime` — Chrome lacks Georgian date data); numbers/prices via `useFormatter()`. Server components and metadata: `getTranslations`. Page metadata: `export const generateMetadata = () => pageMetadata('<page>')` (`src/shared/utils/page-metadata.ts`).
 - Constants hold ids and numbers only (no text). Preset challenges: `useChallengeText().title(key, storedTitle)`; weekdays: `useWeekdays()`; preset interests: `useInterestLabel()`.
 - Forms: `zodResolver(Schema, useZodErrors())`. Do not put English messages in Zod schemas.
 - Hooks map API error codes to message keys (`ERROR_KEYS`), never to English strings.

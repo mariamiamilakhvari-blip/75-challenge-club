@@ -32,14 +32,7 @@ export type UnlockedBonus = {
   journalFields: BonusJournalField[];
   // nature day: the letter saved on the Day 15 bonus of this attempt
   savedLetter: string | null;
-  logsMinutes: boolean;
-  minutes: BonusMinutesEntry[];
-  minutesToday: number;
-  minutesTotal: number;
-  teamPlan: boolean;
 };
-
-export type BonusMinutesEntry = { date: string; minutes: number };
 
 export type BonusReflection = { key: string; icon: BonusIconId; title: string; question: string; answer: string };
 
@@ -79,8 +72,6 @@ export type TeamBonus = {
   title: string;
   kind: BonusKind;
   requiredCount: number;
-  // plan key for a "team session" on the board; null when the bonus has none
-  planKey: string | null;
   members: TeamBonusMember[];
 };
 

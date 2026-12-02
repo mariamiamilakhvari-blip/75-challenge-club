@@ -461,12 +461,12 @@
     "yourPhoto": "შენი ბონუს ფოტო",
     "lastDay": "ბოლო დღეა — დაასრულე შუაღამემდე",
     "untilTomorrow": "ღიაა ხვალ შუაღამემდე",
-    "until": "ღიაა {date}-მდე",
+    "until": "ღიაა {day} {month, select, m0 {იანვრამდე} m1 {თებერვლამდე} m2 {მარტამდე} m3 {აპრილამდე} m4 {მაისამდე} m5 {ივნისამდე} m6 {ივლისამდე} m7 {აგვისტომდე} m8 {სექტემბრამდე} m9 {ოქტომბრამდე} m10 {ნოემბრამდე} m11 {დეკემბრამდე} other {}}",
     "morningChecked": "დღევანდელი დილა მონიშნულია. ხვალ 5:00-ზე შევხვდეთ!",
     "upAtFive": "დღეს 5:00-ზე ავდექი",
     "markDone": "შესრულებულად მონიშვნა",
-    "placeholderStreak": "როგორ ჩაიარა? (არასავალდებულო)",
-    "placeholderSingle": "სად / როგორ ჩაიარა? (არასავალდებულო)",
+    "placeholderStreak": "როგორ ჩაიარა?",
+    "placeholderSingle": "როგორ ჩაიარა?",
     "commentLabel": "კომენტარი (არასავალდებულო)",
     "selectedPhoto": "არჩეული ფოტო",
     "removePhoto": "ფოტოს წაშლა",
@@ -501,14 +501,7 @@
     "dayFifteenLetter": "შენი 15-ე დღის წერილი",
     "saveJournal": "შენახვა",
     "journalSaved": "შენახულია.",
-    "minutesLabel": "დღევანდელი წუთები",
-    "minutesUnit": "წთ",
-    "logMinutes": "ჩაწერა",
-    "minutesTotal": "სულ: {total} წთ",
-    "minutesTotalFinal": "{total} წუთი 7 დილაში",
-    "minutesDay": "{date}: {minutes} წთ",
     "notCompleted": "ჯერ ბონუსი დაასრულე.",
-    "teamSession": "დაგეგმე გუნდური სესია",
     "teamBadges": "გუნდის ნიშნები",
     "teamBadgeHint": "გუნდის ყველა წევრმა შეასრულა",
     "tipLabel": "რჩევა",
@@ -716,17 +709,6 @@
       "note": {
         "label": "შენიშვნა",
         "placeholder": "რაც თანაგუნდელებმა უნდა იცოდნენ"
-      },
-      "teamSession": {
-        "question": "როდის და სად იქნება გუნდური სესია?",
-        "place": {
-          "label": "ადგილი",
-          "placeholder": "პარკი, სტუდია, ვინმეს სახლი…"
-        },
-        "when": {
-          "label": "დღე / დრო",
-          "placeholder": "შაბ 10:00"
-        }
       }
     },
     "sharedDays": {
@@ -862,5 +844,35 @@
       "grow": "წაიკითხე 15-ე დღის წერილი და დასახე ახალი მიზანი.",
       "question": "რა შეიცვალა შენში?"
     }
+  },
+  "dates": {
+    "months": {
+      "m0": "იან",
+      "m1": "თებ",
+      "m2": "მარ",
+      "m3": "აპრ",
+      "m4": "მაი",
+      "m5": "ივნ",
+      "m6": "ივლ",
+      "m7": "აგვ",
+      "m8": "სექ",
+      "m9": "ოქტ",
+      "m10": "ნოე",
+      "m11": "დეკ"
+    },
+    "weekdaysLong": {
+      "mon": "ორშაბათი",
+      "tue": "სამშაბათი",
+      "wed": "ოთხშაბათი",
+      "thu": "ხუთშაბათი",
+      "fri": "პარასკევი",
+      "sat": "შაბათი",
+      "sun": "კვირა"
+    },
+    "dayMonth": "{day} {month}",
+    "dayMonthYear": "{day} {month}, {year}",
+    "weekdayDayMonth": "{weekday}, {day} {month}",
+    "weekdayDay": "{weekday} {day}",
+    "weekdayTime": "{weekday} {time}"
   }
 }

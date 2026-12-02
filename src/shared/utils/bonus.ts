@@ -61,16 +61,6 @@ export function daysUntilNextBonus(streakStart: string, today: string): number |
   return next ? next.day - day : null;
 }
 
-export type MinutesEntry = { date: string; minutes: number };
-
-/** Sets one day's logged minutes (replacing that day's earlier value), sorted by date. */
-export function withMinutes(entries: MinutesEntry[], date: string, minutes: number): MinutesEntry[] {
-  return [...entries.filter((e) => e.date !== date), { date, minutes }].sort((a, b) => (a.date < b.date ? -1 : 1));
-}
-
-export function totalMinutes(entries: MinutesEntry[]): number {
-  return entries.reduce((sum, e) => sum + e.minutes, 0);
-}
 
 /** The bonus whose journal holds the given field (e.g. the Day 15 letter). */
 export function bonusWithJournalField(field: BonusJournalField): BonusDefinition | undefined {

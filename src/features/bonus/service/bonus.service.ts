@@ -21,7 +21,6 @@ import {
   isOpen,
   isUnlocked,
   lastOpenDate,
-  totalMinutes,
   unlockDate,
   unlockedBonuses,
   windowDates,
@@ -35,8 +34,6 @@ export const photoUrl = (photoId: { toString(): string } | null | undefined): st
 
 export const toProgress = (doc: BonusCompletionDocument | undefined | null): BonusProgress | null =>
   doc ? { completedAt: doc.completedAt ?? null, dates: [...doc.dates] } : null;
-
-export const minutesOf = (doc: BonusCompletionDocument | undefined | null) => (doc?.minutes ?? []).map((m) => ({ date: m.date, minutes: m.minutes }));
 
 // bonus texts are translated here, never shipped to the browser ahead of time
 export const textOf = (bonus: BonusDefinition, locale: Locale) =>
@@ -52,7 +49,6 @@ export function toUnlockedBonus(
 ): UnlockedBonus {
   const dates = new Set(doc?.dates ?? []);
   const text = textOf(bonus, locale);
-  const minutes = bonus.logsMinutes ? minutesOf(doc) : [];
   return {
     key: bonus.key,
     icon: bonus.icon,
@@ -76,11 +72,6 @@ export function toUnlockedBonus(
     journal: { reflection: doc?.reflection ?? '', letter: doc?.letter ?? '', goal: doc?.goal ?? '' },
     journalFields: [...bonus.journalFields],
     savedLetter: bonus.showsLetter ? savedLetter || null : null,
-    logsMinutes: bonus.logsMinutes,
-    minutes,
-    minutesToday: minutes.find((m) => m.date === today)?.minutes ?? 0,
-    minutesTotal: totalMinutes(minutes),
-    teamPlan: bonus.teamPlan,
   };
 }
 

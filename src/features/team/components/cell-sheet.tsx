@@ -1,11 +1,11 @@
 'use client';
-import { useFormatter } from 'next-intl';
 
 import { MemberStatusList } from '@/features/team/components/member-status-list';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
 import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { utcDate } from '@/shared/utils/date';
 
@@ -17,11 +17,11 @@ type CellSheetProps = {
 };
 
 export const CellSheet = ({ row, dayIndex, members, onClose }: CellSheetProps) => {
-  const format = useFormatter();
+  const dates = useDateText();
   const text = useChallengeText();
   const weekdays = useWeekdays();
   const cell = row?.cells[dayIndex];
-  const date = cell ? format.dateTime(utcDate(cell.date), { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+  const date = cell ? dates.dayMonth(utcDate(cell.date)) : '';
 
   return (
     <Sheet open={row !== null} onOpenChange={(open) => !open && onClose()}>

@@ -71,13 +71,6 @@ describe('buildTeamBonuses', () => {
     expect(result.teamBadges).toEqual([{ key: 'digital-detox', icon: 'monitor-off', title: '24h digital detox' }]);
   });
 
-  it('adds a team-session plan key only to bonuses that have one', async () => {
-    const me = member('me', START, '2026-12-30'); // day 60
-    vi.mocked(bonusRepository.findByUsers).mockResolvedValueOnce([]);
-    const result = await buildTeamBonuses(me, [me], 'en');
-    expect(result.bonuses.map((b) => [b.key, b.planKey])).toEqual([['neuro-board', 'bonus:neuro-board']]);
-  });
-
   it('shows teammates who reached it and locks the others', async () => {
     const me = member('me', START, '2026-11-15');
     const mate = member('mate', START, '2026-11-15');
@@ -87,7 +80,7 @@ describe('buildTeamBonuses', () => {
     ]);
     const { bonuses } = await buildTeamBonuses(me, [me, mate, late], 'en');
     expect(bonuses).toHaveLength(1);
-    expect(bonuses[0]).toMatchObject({ key: 'digital-detox', requiredCount: 1, planKey: null });
+    expect(bonuses[0]).toMatchObject({ key: 'digital-detox', requiredCount: 1 });
     expect(bonuses[0].members).toEqual([
       { userId: 'me', status: 'active', progress: 0, comment: '', photoUrl: null },
       { userId: 'mate', status: 'completed', progress: 1, comment: 'Lake day', photoUrl: `/api/bonuses/photos/${'c'.repeat(24)}` },

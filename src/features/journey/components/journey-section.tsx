@@ -1,19 +1,19 @@
 'use client';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { JourneySlot } from '@/features/journey/components/journey-slot';
 import { useMyJourney } from '@/features/journey/hooks/use-my-journey';
 import { JourneyAttempt } from '@/features/journey/types/journey.types';
 import { JOURNEY_FINISH_DAY, JOURNEY_START_LAST_DAY } from '@/shared/const/journey.const';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { utcDate } from '@/shared/utils/date';
 
 /** Profile → My journey: the current attempt's Day 1 / Day 75 photos plus earlier attempts. */
 export const JourneySection = () => {
   const t = useTranslations('journey.section');
-  const format = useFormatter();
+  const dates = useDateText();
   const { journey, error, pendingId, reload, setVisibility, remove } = useMyJourney();
-  const startedOn = (attempt: JourneyAttempt) =>
-    format.dateTime(utcDate(attempt.attemptStart), { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const startedOn = (attempt: JourneyAttempt) => dates.dayMonthYear(utcDate(attempt.attemptStart));
   if (!journey) return error ? <p className="text-sm text-destructive">{error}</p> : null;
 
   const slot = (attempt: JourneyAttempt, current: boolean) => (

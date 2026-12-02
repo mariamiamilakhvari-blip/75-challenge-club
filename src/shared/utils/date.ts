@@ -41,3 +41,42 @@ export function deviceTimeZone(): string {
     return 'UTC';
   }
 }
+
+export type DateParts = {
+  year: number;
+  // 0 = January
+  month: number;
+  day: number;
+  // 0 = Monday
+  weekday: number;
+  hour: number;
+  minute: number;
+};
+
+const WEEKDAY_SHORT_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/**
+ * Calendar parts of a moment in a time zone. Numbers only, so it works in browsers without
+ * Georgian locale data; words come from messages/*.json (useDateText).
+ */
+export function dateParts(date: Date, timeZone: string = 'UTC'): DateParts {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    weekday: 'short',
+    hour: 'numeric',
+    minute: 'numeric',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
+  return {
+    year: Number(get('year')),
+    month: Number(get('month')) - 1,
+    day: Number(get('day')),
+    weekday: WEEKDAY_SHORT_EN.indexOf(get('weekday')),
+    hour: Number(get('hour')) % 24,
+    minute: Number(get('minute')),
+  };
+}

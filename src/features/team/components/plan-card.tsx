@@ -1,12 +1,13 @@
 'use client';
 import { Check, Hand, Trash2 } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { ReplyForm } from '@/features/team/components/reply-form';
 import { TeamPlan } from '@/features/team/types/team.types';
 import { PlanReplyType } from '@/features/team/validations/plan.validation';
 import { Button } from '@/shared/components/ui/button';
 import { PlanFieldName } from '@/shared/const/plan.const';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { deviceTimeZone } from '@/shared/utils/date';
 import { planPrompt } from '@/shared/utils/plan-rules';
 
@@ -28,10 +29,10 @@ export function planHeadline(plan: TeamPlan, byAuthor: (author: string) => strin
 
 export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: PlanCardProps) => {
   const t = useTranslations();
-  const format = useFormatter();
+  const dates = useDateText();
   const title = planHeadline(plan, (author) => t('team.plan.byAuthor', { author }));
   const question = t(`team.planPrompts.${planPrompt(plan.challengeKey).id}.question`);
-  const postedAt = format.dateTime(new Date(plan.createdAt), { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: deviceTimeZone() });
+  const postedAt = dates.weekdayTime(new Date(plan.createdAt), deviceTimeZone());
 
   return (
     <li className="rounded-2xl border bg-card p-4">

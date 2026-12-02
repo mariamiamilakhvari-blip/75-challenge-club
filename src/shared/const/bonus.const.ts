@@ -27,10 +27,6 @@ export type BonusDefinition = {
   hasNote: boolean;
   // has a `safety` note in the translations, always shown on the card
   hasSafety: boolean;
-  // the user logs minutes per day while the bonus is open (total shown on the card)
-  logsMinutes: boolean;
-  // teammates can post a "team session" plan on the team board
-  teamPlan: boolean;
   journalFields: BonusJournalField[];
   // shows the user's saved letter from the `letter` bonus of the same attempt
   showsLetter: boolean;
@@ -44,8 +40,6 @@ const SINGLE = {
   requiredCount: 1,
   hasNote: false,
   hasSafety: false,
-  logsMinutes: false,
-  teamPlan: false,
   journalFields: [] as BonusJournalField[],
   showsLetter: false,
 };
@@ -62,8 +56,7 @@ export const BONUS_CHALLENGES: BonusDefinition[] = [
     windowDays: 7,
     requiredCount: 7,
     hasNote: true,
-    logsMinutes: true,
   },
-  { ...SINGLE, key: 'neuro-board', day: 60, icon: 'brain', hasSafety: true, logsMinutes: true, teamPlan: true },
+  { ...SINGLE, key: 'neuro-board', day: 60, icon: 'brain', hasSafety: true },
   { ...SINGLE, key: 'nature-day', day: 75, icon: 'trees', journalFields: ['goal'], showsLetter: true },
 ];

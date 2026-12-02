@@ -10,5 +10,3 @@ export const MAX_BONUS_REFLECTION_LENGTH = 500;
 export const MAX_BONUS_LETTER_LENGTH = 500;
 export const MAX_BONUS_GOAL_LENGTH = 300;
 
-// minutes logged per day (morning goal hour, neuro board)
-export const MAX_BONUS_MINUTES_PER_DAY = 240;

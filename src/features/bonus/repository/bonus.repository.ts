@@ -10,7 +10,6 @@ export type BonusCompletionUpdate = {
   reflection?: string;
   letter?: string;
   goal?: string;
-  minutes?: { date: string; minutes: number }[];
 };
 
 export const bonusRepository = {

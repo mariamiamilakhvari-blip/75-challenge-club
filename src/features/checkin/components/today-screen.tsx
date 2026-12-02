@@ -8,7 +8,6 @@ import { BonusCard } from '@/features/bonus/components/bonus-card';
 import { BonusTeaser } from '@/features/bonus/components/bonus-teaser';
 import { useBonusCheckIn } from '@/features/bonus/hooks/use-bonus-check-in';
 import { useBonusJournal } from '@/features/bonus/hooks/use-bonus-journal';
-import { useBonusMinutes } from '@/features/bonus/hooks/use-bonus-minutes';
 import { CelebrationLayer } from '@/features/celebration/components/celebration-layer';
 import { useCelebrate } from '@/features/celebration/hooks/use-celebrate';
 import { DayCounter } from '@/features/checkin/components/day-counter';
@@ -30,7 +29,6 @@ export const TodayScreen = () => {
   const { uncheck, error: uncheckError } = useUncheck(update, reload);
   const { checkIn: checkInBonus, pendingKey: bonusPending, error: bonusError } = useBonusCheckIn(reload);
   const journal = useBonusJournal(reload);
-  const minutes = useBonusMinutes(reload);
   const { active: celebration, celebrate, close: closeCelebration } = useCelebrate();
 
   if (locked) return <SubscribeWall />;
@@ -54,7 +52,7 @@ export const TodayScreen = () => {
     );
   }
 
-  const actionError = checkInError ?? uncheckError ?? bonusError ?? journal.error ?? minutes.error;
+  const actionError = checkInError ?? uncheckError ?? bonusError ?? journal.error;
   const items = view.items;
   const doneCount = items.filter((item) => item.done).length;
 
@@ -83,10 +81,8 @@ export const TodayScreen = () => {
           busy={bonusPending === bonus.key}
           journalBusy={journal.pendingKey === bonus.key}
           journalSaved={journal.savedKey === bonus.key}
-          minutesBusy={minutes.pendingKey === bonus.key}
           onCheckIn={checkInBonus}
           onSaveJournal={journal.save}
-          onLogMinutes={minutes.log}
         />
       ))}
       {view.journey.prompt && (

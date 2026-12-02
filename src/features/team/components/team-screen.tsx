@@ -70,9 +70,7 @@ export const TeamScreen = () => {
         <TeamHeader members={board.members} onSelect={setViewingMember} />
         <DayCompleteNotes members={board.members} />
         {board.teamBadges.length > 0 && <TeamBadges badges={board.teamBadges} />}
-        {board.bonuses.length > 0 && (
-          <TeamBonusSection bonuses={board.bonuses} members={board.members} planBusy={plans.pending === 'create'} onCreatePlan={plans.createPlan} />
-        )}
+        {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}
         <section aria-label={t('team.week')} className="flex flex-col gap-4 animate-rise animate-rise-2">
           {board.grid.length > 0 ? (
             <>

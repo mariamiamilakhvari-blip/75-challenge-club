@@ -15,12 +15,6 @@ const BonusCompletionSchema = new Schema(
     reflection: { type: String, required: false, default: '' },
     letter: { type: String, required: false, default: '' },
     goal: { type: String, required: false, default: '' },
-    // minutes logged per day (YYYY-MM-DD, user timezone)
-    minutes: {
-      type: [{ _id: false, date: { type: String, required: true }, minutes: { type: Number, required: true } }],
-      required: true,
-      default: [],
-    },
   },
   { timestamps: true }
 );

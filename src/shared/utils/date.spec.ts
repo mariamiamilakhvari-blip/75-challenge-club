@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addDays, diffDays, todayInTimezone, weekdayIndex } from '@/shared/utils/date';
+import { addDays, dateParts, diffDays, todayInTimezone, utcDate, weekdayIndex } from '@/shared/utils/date';
 
 describe('date utils', () => {
   it('formats today in a timezone', () => {
@@ -23,5 +23,11 @@ describe('date utils', () => {
   it('maps weekday with Monday = 0', () => {
     expect(weekdayIndex('2026-11-23')).toBe(0);
     expect(weekdayIndex('2026-11-29')).toBe(6);
+  });
+
+  it('splits a date into numeric parts for a time zone', () => {
+    expect(dateParts(utcDate('2026-12-08'))).toEqual({ year: 2026, month: 11, day: 8, weekday: 1, hour: 0, minute: 0 });
+    // 22:30 UTC on Dec 31 is already Jan 1 in Tbilisi (UTC+4)
+    expect(dateParts(new Date('2026-12-31T22:30:00Z'), 'Asia/Tbilisi')).toEqual({ year: 2027, month: 0, day: 1, weekday: 4, hour: 2, minute: 30 });
   });
 });

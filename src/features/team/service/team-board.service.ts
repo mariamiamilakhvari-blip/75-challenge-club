@@ -8,7 +8,7 @@ import { syncStreak } from '@/features/profile/service/streak.service';
 import { dayProposalRepository } from '@/features/team/repository/day-proposal.repository';
 import { DayProposalDocument } from '@/features/team/schema/day-proposal.schema';
 import { toUserChallenges } from '@/features/team/service/discover.service';
-import { buildComments, buildPlans, withBonusPlans } from '@/features/team/service/team-feed.service';
+import { buildComments, buildPlans } from '@/features/team/service/team-feed.service';
 import { loadTeamContext } from '@/features/team/service/team.service';
 import {
   CellStatus,
@@ -148,7 +148,7 @@ export async function getTeamBoardService(userId: string, locale: Locale, now: D
     todayIndex: weekdayIndex(today),
     weekDates,
     comments,
-    plans: withBonusPlans(plans, viewerDay.user.streakStart ?? '', viewerDay.today, locale),
+    plans: plans,
     bonuses: bonusData.bonuses,
     teamBadges: bonusData.teamBadges,
   };

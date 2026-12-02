@@ -15,7 +15,6 @@ vi.mock('@/features/profile/service/streak.service', () => ({ syncStreak: vi.fn(
 
 import { bonusRepository } from '@/features/bonus/repository/bonus.repository';
 import {
-  logBonusMinutesService,
   saveBonusJournalService,
 } from '@/features/bonus/service/bonus-journal.service';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
@@ -83,31 +82,3 @@ describe('saveBonusJournalService', () => {
   });
 });
 
-describe('logBonusMinutesService', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it("logs and replaces today's minutes and returns the total", async () => {
-    sync('2026-12-31');
-    vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(
-      doc({ bonusKey: 'neuro-board', minutes: [{ date: '2026-12-30', minutes: 3 }, { date: '2026-12-31', minutes: 2 }] })
-    );
-    const result = await logBonusMinutesService(USER, 'neuro-board', { minutes: 5 }, 'en', NOW);
-    expect(bonusRepository.upsert).toHaveBeenCalledWith(USER, START, 'neuro-board', {
-      minutes: [{ date: '2026-12-30', minutes: 3 }, { date: '2026-12-31', minutes: 5 }],
-    });
-    expect(result.data).toMatchObject({ minutesToday: 5, minutesTotal: 8 });
-  });
-
-  it('refuses bonuses without minutes, closed ones and a missed 5 AM run', async () => {
-    sync('2026-11-15');
-    vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(null);
-    expect((await logBonusMinutesService(USER, 'digital-detox', { minutes: 5 }, 'en', NOW)).status).toBe(404);
-
-    sync('2027-01-02');
-    expect((await logBonusMinutesService(USER, 'neuro-board', { minutes: 5 }, 'en', NOW)).status).toBe(404);
-
-    sync('2026-12-18');
-    vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(doc({ bonusKey: 'early-riser', dates: ['2026-12-15'] }));
-    expect((await logBonusMinutesService(USER, 'early-riser', { minutes: 30 }, 'en', NOW)).data).toEqual({ error: 'BONUS_MISSED' });
-  });
-});

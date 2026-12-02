@@ -461,7 +461,7 @@
     "yourPhoto": "Your bonus photo",
     "lastDay": "Last day — finish by midnight",
     "untilTomorrow": "Open until tomorrow, midnight",
-    "until": "Open until {date}",
+    "until": "Open until {month, select, m0 {Jan} m1 {Feb} m2 {Mar} m3 {Apr} m4 {May} m5 {Jun} m6 {Jul} m7 {Aug} m8 {Sep} m9 {Oct} m10 {Nov} m11 {Dec} other {}} {day}",
     "morningChecked": "Today's morning is checked off. See you tomorrow at 5:00!",
     "upAtFive": "I was up at 5:00 AM today",
     "markDone": "Mark as done",
@@ -501,14 +501,7 @@
     "dayFifteenLetter": "Your Day 15 letter",
     "saveJournal": "Save",
     "journalSaved": "Saved.",
-    "minutesLabel": "Minutes today",
-    "minutesUnit": "min",
-    "logMinutes": "Log",
-    "minutesTotal": "Total: {total} min",
-    "minutesTotalFinal": "{total} minutes in 7 mornings",
-    "minutesDay": "{date}: {minutes} min",
     "notCompleted": "Finish the bonus first.",
-    "teamSession": "Plan a team session",
     "teamBadges": "Team badges",
     "teamBadgeHint": "Everyone on the team completed it",
     "tipLabel": "Tip",
@@ -716,17 +709,6 @@
       "note": {
         "label": "Note",
         "placeholder": "Anything teammates should know"
-      },
-      "teamSession": {
-        "question": "When and where is the team session?",
-        "place": {
-          "label": "Place",
-          "placeholder": "Park, studio, someone’s home…"
-        },
-        "when": {
-          "label": "Day / time",
-          "placeholder": "Sat 10:00"
-        }
       }
     },
     "sharedDays": {
@@ -862,5 +844,35 @@
       "grow": "Read your Day 15 letter. Set your next goal.",
       "question": "What changed in you?"
     }
+  },
+  "dates": {
+    "months": {
+      "m0": "Jan",
+      "m1": "Feb",
+      "m2": "Mar",
+      "m3": "Apr",
+      "m4": "May",
+      "m5": "Jun",
+      "m6": "Jul",
+      "m7": "Aug",
+      "m8": "Sep",
+      "m9": "Oct",
+      "m10": "Nov",
+      "m11": "Dec"
+    },
+    "weekdaysLong": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    },
+    "dayMonth": "{month} {day}",
+    "dayMonthYear": "{month} {day}, {year}",
+    "weekdayDayMonth": "{weekday}, {month} {day}",
+    "weekdayDay": "{weekday} {day}",
+    "weekdayTime": "{weekday} {time}"
   }
 }

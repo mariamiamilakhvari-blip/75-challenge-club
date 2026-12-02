@@ -4,9 +4,7 @@ import { loadTeamContext } from '@/features/team/service/team.service';
 import { CreatePlanType, PlanReplyType } from '@/features/team/validations/plan.validation';
 import { ObjectIdSchema } from '@/features/team/validations/team.validation';
 import { ServiceResult } from '@/shared/types/common';
-import { getBonus, isOpen } from '@/shared/utils/bonus';
-import { todayInTimezone } from '@/shared/utils/date';
-import { bonusKeyFromPlan, isJoinablePlan, normalizePlanDetails } from '@/shared/utils/plan-rules';
+import { isJoinablePlan, normalizePlanDetails } from '@/shared/utils/plan-rules';
 
 type PlanAccess = { ok: true; plan: PlanDocument } | { ok: false; error: ServiceResult<never> };
 
@@ -30,13 +28,7 @@ export async function createPlanService(userId: string, input: CreatePlanType): 
   if (!loaded.ok) return loaded.error;
   const { viewer, teamId } = loaded.context;
 
-  const bonusKey = bonusKeyFromPlan(input.challengeKey);
-  if (bonusKey) {
-    // team sessions only for a bonus that has them and is open for the poster right now
-    const bonus = getBonus(bonusKey);
-    const open = bonus?.teamPlan && isOpen(bonus, viewer.streakStart ?? '', todayInTimezone(viewer.timezone));
-    if (!open) return { data: { error: 'NOT_YOUR_CHALLENGE' }, status: 400 };
-  } else if (!viewer.challenges.some((c) => c.key === input.challengeKey)) {
+  if (!viewer.challenges.some((c) => c.key === input.challengeKey)) {
     return { data: { error: 'NOT_YOUR_CHALLENGE' }, status: 400 };
   }
 

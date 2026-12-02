@@ -1,8 +1,9 @@
 import { Check, Hand } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { TeamComment } from '@/features/team/types/team.types';
 import { Button } from '@/shared/components/ui/button';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { addDays, utcDate } from '@/shared/utils/date';
 
 type CheckInCommentCardProps = {
@@ -14,11 +15,11 @@ type CheckInCommentCardProps = {
 
 export const CheckInCommentCard = ({ comment: c, today, pending, onToggle }: CheckInCommentCardProps) => {
   const t = useTranslations();
-  const format = useFormatter();
+  const dates = useDateText();
   const dateLabel = (date: string): string => {
     if (date === today) return t('team.comment.today');
     if (date === addDays(today, -1)) return t('team.comment.yesterday');
-    return format.dateTime(utcDate(date), { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+    return dates.weekdayDay(utcDate(date));
   };
 
   return (

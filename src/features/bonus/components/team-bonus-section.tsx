@@ -1,30 +1,22 @@
 'use client';
-import { CheckCircle2, Lock, Users } from 'lucide-react';
+import { CheckCircle2, Lock } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 import { BonusIcon } from '@/features/bonus/components/bonus-icon';
 import { TeamBonus } from '@/features/bonus/types/bonus.types';
-import { PlanForm } from '@/features/team/components/plan-form';
 import { TeamMember } from '@/features/team/types/team.types';
-import { CreatePlanType } from '@/features/team/validations/plan.validation';
-import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/lib/utils';
 
 type TeamBonusSectionProps = {
   bonuses: TeamBonus[];
   members: TeamMember[];
-  planBusy: boolean;
-  onCreatePlan: (input: CreatePlanType) => Promise<boolean>;
 };
 
 const STATUS_KEYS = { active: 'notYet', completed: 'done', missed: 'missed' } as const;
 
-export const TeamBonusSection = ({ bonuses, members, planBusy, onCreatePlan }: TeamBonusSectionProps) => {
+export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) => {
   const t = useTranslations('bonus.team');
-  const tb = useTranslations('bonus');
-  const [planning, setPlanning] = useState<string | null>(null);
   const tc = useTranslations('common');
   const nameOf = (id: string) => {
     const member = members.find((m) => m.id === id);
@@ -78,25 +70,6 @@ export const TeamBonusSection = ({ bonuses, members, planBusy, onCreatePlan }: T
               </li>
             ))}
           </ul>
-          {bonus.planKey &&
-            (planning === bonus.planKey ? (
-              <div className="rounded-xl bg-card p-3">
-                <PlanForm
-                  challengeKey={bonus.planKey}
-                  busy={planBusy}
-                  onSubmit={async (input) => {
-                    const ok = await onCreatePlan(input);
-                    if (ok) setPlanning(null);
-                    return ok;
-                  }}
-                />
-              </div>
-            ) : (
-              <Button variant="outline" className="h-10 w-full rounded-full bg-card font-semibold active:scale-95" onClick={() => setPlanning(bonus.planKey)}>
-                <Users className="size-4" aria-hidden />
-                {tb('teamSession')}
-              </Button>
-            ))}
         </div>
       ))}
     </section>

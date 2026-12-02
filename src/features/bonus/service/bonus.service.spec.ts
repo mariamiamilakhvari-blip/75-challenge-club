@@ -87,20 +87,17 @@ describe('buildTodayBonus', () => {
       safety: null,
       journalFields: ['letter'],
       savedLetter: null,
-      logsMinutes: false,
-      teamPlan: false,
     });
     expect(leaked(result, ['24h digital detox'])).toEqual([]);
   });
 
-  it('always shows the safety note on the neuro board bonus and offers a team session', async () => {
+  it('always shows the safety note on the neuro board bonus', async () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([
-      doc({ bonusKey: 'neuro-board', minutes: [{ date: '2026-12-30', minutes: 3 }] }),
+      doc({ bonusKey: 'neuro-board' }),
     ]);
     const result = await buildTodayBonus(user(), '2026-12-31', 'en'); // day 61
     const neuro = result.open.find((b) => b.key === 'neuro-board');
     expect(neuro?.safety).toContain('doctor');
-    expect(neuro).toMatchObject({ logsMinutes: true, teamPlan: true, minutesToday: 0, minutesTotal: 3 });
   });
 
   it('shows the Day 15 letter on the nature day card and the full journal from Day 75', async () => {

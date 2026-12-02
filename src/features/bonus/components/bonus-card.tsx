@@ -1,19 +1,17 @@
 'use client';
-import { CheckCircle2, Mail, Users } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { BonusDoneForm } from '@/features/bonus/components/bonus-done-form';
 import { BonusGuide } from '@/features/bonus/components/bonus-guide';
 import { BonusIcon } from '@/features/bonus/components/bonus-icon';
 import { BonusJournalForm } from '@/features/bonus/components/bonus-journal-form';
-import { MinutesLogger } from '@/features/bonus/components/minutes-logger';
 import { MorningTracker } from '@/features/bonus/components/morning-tracker';
 import { useBonusReveal } from '@/features/bonus/hooks/use-bonus-reveal';
 import { UnlockedBonus } from '@/features/bonus/types/bonus.types';
-import { BonusCheckInType, BonusJournalType, BonusMinutesType } from '@/features/bonus/validations/bonus.validation';
-import { Button } from '@/shared/components/ui/button';
+import { BonusCheckInType, BonusJournalType } from '@/features/bonus/validations/bonus.validation';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { cn } from '@/shared/lib/utils';
 import { addDays, utcDate } from '@/shared/utils/date';
 
@@ -24,10 +22,8 @@ type BonusCardProps = {
   busy: boolean;
   journalBusy: boolean;
   journalSaved: boolean;
-  minutesBusy: boolean;
   onCheckIn: (key: string, input: BonusCheckInType) => Promise<boolean>;
   onSaveJournal: (key: string, input: BonusJournalType) => Promise<boolean>;
-  onLogMinutes: (key: string, input: BonusMinutesType) => Promise<boolean>;
 };
 
 export const BonusCard = ({
@@ -37,18 +33,16 @@ export const BonusCard = ({
   busy,
   journalBusy,
   journalSaved,
-  minutesBusy,
   onCheckIn,
   onSaveJournal,
-  onLogMinutes,
 }: BonusCardProps) => {
   const t = useTranslations('bonus');
   const tc = useTranslations('common');
-  const format = useFormatter();
+  const dates = useDateText();
   const deadline = (() => {
     if (bonus.lastOpenDate === today) return t('lastDay');
     if (bonus.lastOpenDate === addDays(today, 1)) return t('untilTomorrow');
-    return t('until', { date: format.dateTime(utcDate(bonus.lastOpenDate), { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }) });
+    return t('until', dates.monthDay(utcDate(bonus.lastOpenDate)));
   })();
   const fresh = useBonusReveal(attemptId, bonus.key);
   const completed = bonus.state === 'completed';
@@ -87,26 +81,6 @@ export const BonusCard = ({
           </p>
           <p className="whitespace-pre-line text-sm">{bonus.savedLetter}</p>
         </div>
-      )}
-      {bonus.logsMinutes && (
-        <MinutesLogger
-          key={`${bonus.key}:${today}`}
-          entries={bonus.minutes}
-          today={bonus.minutesToday}
-          total={bonus.minutesTotal}
-          finalTotal={streak && completed}
-          canLog={bonus.state !== 'missed'}
-          busy={minutesBusy}
-          onLog={(input) => onLogMinutes(bonus.key, input)}
-        />
-      )}
-      {bonus.teamPlan && (
-        <Button asChild variant="outline" className="h-10 w-full rounded-full font-semibold active:scale-95">
-          <Link href="/team">
-            <Users className="size-4" aria-hidden />
-            {t('teamSession')}
-          </Link>
-        </Button>
       )}
 
       {completed ? (

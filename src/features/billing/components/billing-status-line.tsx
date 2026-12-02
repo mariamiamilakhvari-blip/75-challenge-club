@@ -1,7 +1,9 @@
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { BillingSummary } from '@/features/billing/types/billing.types';
+import { useDateText } from '@/shared/hooks/use-date-text';
 import { cn } from '@/shared/lib/utils';
+import { deviceTimeZone } from '@/shared/utils/date';
 
 type BillingStatusLineProps = {
   billing: BillingSummary;
@@ -12,12 +14,12 @@ type BillingStatusLineProps = {
 export const useBillingStatusText = () => {
   const t = useTranslations('billing');
   const tc = useTranslations('common');
-  const format = useFormatter();
+  const dates = useDateText();
 
   return (billing: BillingSummary): string => {
     const plan = billing.plan ? t(`plans.${billing.plan}.name`) : t('status.plan');
     const days = tc('daysLeft', { count: billing.daysLeft });
-    const date = billing.periodEnd ? format.dateTime(new Date(billing.periodEnd), { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    const date = billing.periodEnd ? dates.dayMonthYear(new Date(billing.periodEnd), deviceTimeZone()) : '';
     switch (billing.state) {
       case 'trial':
         return t('status.trial', { days });
