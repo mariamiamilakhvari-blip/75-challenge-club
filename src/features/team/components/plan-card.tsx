@@ -19,7 +19,7 @@ type PlanCardProps = {
 };
 
 // "Running · Vake park · Sat 9:00" style headline from the plan's fields (user text, shown as written)
-function headline(plan: TeamPlan, byAuthor: (author: string) => string): string {
+export function planHeadline(plan: TeamPlan, byAuthor: (author: string) => string): string {
   const order: PlanFieldName[] = ['book', 'activity', 'place', 'when'];
   const parts = order.map((name) => plan.details[name]).filter(Boolean);
   if (plan.details.book && plan.details.author) parts.splice(1, 0, byAuthor(plan.details.author));
@@ -29,7 +29,7 @@ function headline(plan: TeamPlan, byAuthor: (author: string) => string): string 
 export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: PlanCardProps) => {
   const t = useTranslations();
   const format = useFormatter();
-  const title = headline(plan, (author) => t('team.plan.byAuthor', { author }));
+  const title = planHeadline(plan, (author) => t('team.plan.byAuthor', { author }));
   const question = t(`team.planPrompts.${planPrompt(plan.challengeKey).id}.question`);
   const postedAt = format.dateTime(new Date(plan.createdAt), { weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: deviceTimeZone() });
 

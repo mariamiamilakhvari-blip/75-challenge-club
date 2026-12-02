@@ -556,14 +556,13 @@
     },
     "header": {
       "membersLabel": "გუნდის წევრები",
-      "seeJourney": "ფოტოები: {name}",
-      "today": "დღეს {done}/{total}"
+      "today": "დღეს {done}/{total}",
+      "openDay": "{name} — დღის პროგრესი"
     },
     "grid": {
       "caption": "ვინ შეასრულა თითოეული საერთო გამოწვევა ამ კვირის ყოველ დღეს",
       "challenge": "გამოწვევა",
       "together": "ერთად: {days} · თანახმაა {accepted}/{total}",
-      "pickTogether": "შეეხე და ერთად აირჩიეთ დღეები",
       "monthlyLabel": "ყოველდღე · თვეში {count} გამონაკლისი",
       "voteNeeded": "საჭიროა შენი ხმა",
       "cellLabel": "{title}, {day}: {members}",
@@ -576,9 +575,9 @@
         "missed": "გამოტოვა",
         "upcoming": "დაგეგმილია"
       },
-      "legendDone": "შესრულდა",
-      "legendNotYet": "ჯერ არა",
-      "legendShared": "საერთო დღეები"
+      "legendAll": "ყველამ შეასრულა",
+      "legendSome": "ზოგმა შეასრულა",
+      "legendNone": "ჯერ არავინ"
     },
     "status": {
       "done": "შესრულდა",
@@ -671,7 +670,6 @@
       "title": "საერთო გამოწვევები ჯერ არ არის",
       "text": "აი, ვინ რაზე მუშაობს."
     },
-    "memberJourney": "დღე {day} · საჯარო ფოტოები",
     "errors": {
       "missingFields": "შეავსე სავალდებულო ველები",
       "invalidDays": "აირჩიე დღეების სწორი რაოდენობა",
@@ -679,6 +677,23 @@
       "notYourChallenge": "ეს გამოწვევა შენ არ გაქვს",
       "notTeammate": "ეს სხვა გუნდს ეკუთვნის",
       "generic": "რაღაც შეცდომა მოხდა. სცადე თავიდან."
+    },
+    "view": {
+      "label": "დაფის ხედი",
+      "today": "დღეს",
+      "week": "ეს კვირა"
+    },
+    "today": {
+      "empty": "დღეს საერთო გამოწვევა არ გაქვთ დაგეგმილი. დაისვენე!",
+      "notToday": "დღეს არა",
+      "cardLabel": "{title}: შესრულებულია {total}-დან {done}",
+      "latest": "{name}: {text}"
+    },
+    "memberDay": {
+      "description": "დღე {day} · დღეს {done}/{total}",
+      "shared": "დღევანდელი საერთო გამოწვევები",
+      "empty": "დღეს საერთო გამოწვევა არ აქვს დაგეგმილი.",
+      "photos": "ფოტოები"
     }
   },
   "discover": {

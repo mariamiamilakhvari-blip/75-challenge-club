@@ -4,16 +4,27 @@
 See what the team does together this week, plan together, and agree on shared days.
 
 ## Header
-- Each member: avatar (initials), name ("You" for the viewer), **today's progress** ("3/5 today", own timezone, monthly allowance counts as done) and **Day N**.
+- Each member: avatar (initials) inside a **progress ring** (coral, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
+- Tap an avatar → member's day sheet: Day N, today's progress, their shared challenges scheduled today (Done / Not yet + check-in comment) and their public journey photos.
 
-## Board (this week, Mon–Sun of the viewer's week)
-- Rows = challenges ALL members share. Row title uses the preset title in the viewer's language (custom: as written). Every row has 7 day cells (daily/monthly rows too; the client shows "Every day" / "Every day · 1/month allowance" under the title).
-- Cell = one mini avatar per member scheduled that weekday: **filled = done**, outlined = not yet (faded for days still ahead). "–" when nobody is scheduled.
-- Tap a cell → sheet listing each scheduled member: Done / Not yet / Missed / Scheduled + their check-in comment (monthly exception comments are hidden).
-- Tap a row title → challenge sheet (plans, comments, shared days). A coral dot marks rows with a proposal the viewer hasn't answered.
-- Shared days of a row's proposal are tinted; subtitle "Together: Mon, Wed, Fri, Sun · 2/3 in".
-- Legend under the table: Done · Not yet · Shared days.
-- Empty intersection: "No shared challenges yet" + each member's own list.
+## Board — toggle "Today" (default) | "This week"
+- Rows = challenges ALL members share. Title uses the preset title in the viewer's language (custom: as written), with a preset emoji (`CHALLENGE_EMOJI`, custom → ✨). Titles wrap to 2 lines, never truncated to one.
+- A coral dot marks challenges with a shared-days proposal the viewer hasn't answered.
+- Empty intersection: "No shared challenges yet" + each member's own list (no toggle).
+
+### Today
+- One card per challenge someone is scheduled for today: emoji + title, "Together: …" line when a proposal exists, a row of mini avatars (**green = done**, grey = not yet), count "1/2" (green when everyone is done), and the newest plan or check-in comment as one line.
+- Challenges not scheduled today are listed as chips under "Not today".
+- Tap a card/chip → challenge sheet.
+
+### This week (Mon–Sun of the viewer's week)
+- Grid with emoji + title and 7 day columns; today's column softly tinted.
+- One circle per day: **filled = everyone done**, **half = some done**, empty = nobody yet (fainter for days ahead), no circle = nobody scheduled.
+- Tap a circle → sheet listing each scheduled member: Done / Not yet / Missed / Scheduled + their check-in comment (monthly exception comments are hidden).
+- Minimal legend: Everyone done · Some done · Not yet.
+
+### Challenge sheet
+- Today: who is scheduled and who is done (with comments), shared-days planning (scheduled presets), then plans & comments with "I'm in".
 
 ## Plans (posted from the board, not only at check-in)
 | Challenge | Question | Fields (* required) | "I'm in" |

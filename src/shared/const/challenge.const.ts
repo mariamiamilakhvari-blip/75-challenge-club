@@ -42,3 +42,19 @@ export const CHALLENGES: PresetChallenge[] = [
 
 // every user must have these (cannot be unselected); order = "Required" section order
 export const REQUIRED_CHALLENGE_KEYS = ['water', 'workout', 'no-junk', 'read', 'social'];
+
+// board icons per preset; custom challenges use the default
+export const CHALLENGE_EMOJI: Record<string, string> = {
+  water: '💧',
+  read: '📖',
+  doomscroll: '📵',
+  meditate: '🧘',
+  workout: '🏋️',
+  sleep: '😴',
+  skill: '🎯',
+  social: '🤝',
+  'no-junk': '🥗',
+  'no-alcohol': '🚫',
+};
+
+export const DEFAULT_CHALLENGE_EMOJI = '✨';

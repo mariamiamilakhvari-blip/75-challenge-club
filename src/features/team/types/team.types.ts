@@ -118,3 +118,5 @@ export type TeamBoard = {
   // bonuses open for the viewer only; teammates who haven't reached one show as locked
   bonuses: TeamBonus[];
 };
+
+export type BoardView = 'today' | 'week';

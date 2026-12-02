@@ -42,14 +42,14 @@ export const SharedDaysPanel = ({ row, members, pending, onPropose, onRespond }:
   const bold = (chunks: ReactNode) => <span className="font-semibold">{chunks}</span>;
 
   return (
-    <div className="space-y-3 rounded-2xl border p-4">
+    <div className="space-y-3 rounded-2xl bg-muted/50 p-4">
       <p className="flex items-center gap-2 font-bold">
         <CalendarCheck className="size-4 text-primary" aria-hidden />
         {t('team.sharedDays.title')}
       </p>
 
       {proposal && (
-        <div className="space-y-2 rounded-xl bg-primary/10 p-3">
+        <div className="space-y-2 rounded-xl bg-background p-3">
           <p className="text-sm">
             {proposal.isMine
               ? t.rich('team.sharedDays.proposedByMe', { days: list(proposal.days.map((d) => weekdays.short[d])), b: bold })

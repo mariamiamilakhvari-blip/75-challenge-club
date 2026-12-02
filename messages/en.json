@@ -556,14 +556,13 @@
     },
     "header": {
       "membersLabel": "Team members",
-      "seeJourney": "See {name}'s journey photos",
-      "today": "{done}/{total} today"
+      "today": "{done}/{total} today",
+      "openDay": "See {name}'s day"
     },
     "grid": {
       "caption": "Who did each shared challenge on each day this week",
       "challenge": "Challenge",
       "together": "Together: {days} · {accepted}/{total} in",
-      "pickTogether": "Tap to pick days together",
       "monthlyLabel": "Every day · {count}/month allowance",
       "voteNeeded": "Vote needed",
       "cellLabel": "{title}, {day}: {members}",
@@ -576,9 +575,9 @@
         "missed": "missed",
         "upcoming": "scheduled"
       },
-      "legendDone": "Done",
-      "legendNotYet": "Not yet",
-      "legendShared": "Shared days"
+      "legendAll": "Everyone done",
+      "legendSome": "Some done",
+      "legendNone": "Not yet"
     },
     "status": {
       "done": "Done",
@@ -671,7 +670,6 @@
       "title": "No shared challenges yet",
       "text": "Here is what everyone is working on."
     },
-    "memberJourney": "Day {day} · public journey photos",
     "errors": {
       "missingFields": "Fill in the required fields",
       "invalidDays": "Pick the right number of days",
@@ -679,6 +677,23 @@
       "notYourChallenge": "You don't have this challenge",
       "notTeammate": "This belongs to another team",
       "generic": "Something went wrong. Try again."
+    },
+    "view": {
+      "label": "Board view",
+      "today": "Today",
+      "week": "This week"
+    },
+    "today": {
+      "empty": "No shared challenges scheduled today. Enjoy the rest!",
+      "notToday": "Not today",
+      "cardLabel": "{title}: {done} of {total} done",
+      "latest": "{name}: {text}"
+    },
+    "memberDay": {
+      "description": "Day {day} · {done}/{total} today",
+      "shared": "Shared challenges today",
+      "empty": "No shared challenges scheduled today.",
+      "photos": "Journey photos"
     }
   },
   "discover": {
