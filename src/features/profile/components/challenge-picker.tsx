@@ -176,6 +176,7 @@ export const ChallengePicker = () => {
           return (
             <ChallengeCard
               key={preset.key}
+              challengeKey={preset.key}
               title={text.title(preset.key, preset.key)}
               hint={text.hint(preset.key)}
               kind={preset.kind}
@@ -192,6 +193,7 @@ export const ChallengePicker = () => {
         {customFields.map(({ field, index }) => (
           <ChallengeCard
             key={field.id}
+            challengeKey={field.key}
             title={field.title}
             kind="custom"
             selected

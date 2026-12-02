@@ -3,11 +3,11 @@ import { useFormatter } from 'next-intl';
 
 import { MemberStatusList } from '@/features/team/components/member-status-list';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { utcDate } from '@/shared/utils/date';
-import { challengeEmoji } from '@/shared/utils/team-view';
 
 type CellSheetProps = {
   row: TeamGridRow | null;
@@ -27,7 +27,10 @@ export const CellSheet = ({ row, dayIndex, members, onClose }: CellSheetProps) =
     <Sheet open={row !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl pb-8">
         <SheetHeader>
-          <SheetTitle className="text-xl font-extrabold">{row ? `${challengeEmoji(row.key)} ${text.title(row.key, row.title)}` : ''}</SheetTitle>
+          <SheetTitle className="flex items-center gap-2 text-xl font-extrabold">
+            {row && <ChallengeIcon challengeKey={row.key} className="size-6" />}
+            {row ? text.title(row.key, row.title) : ''}
+          </SheetTitle>
           <SheetDescription>
             {weekdays.short[dayIndex]} · {date}
           </SheetDescription>

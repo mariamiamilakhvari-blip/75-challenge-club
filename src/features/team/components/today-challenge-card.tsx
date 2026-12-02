@@ -5,10 +5,11 @@ import { useTranslations } from 'next-intl';
 import { MemberAvatar } from '@/features/team/components/member-avatar';
 import { planHeadline } from '@/features/team/components/plan-card';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { cn } from '@/shared/lib/utils';
-import { challengeEmoji, doneCount, LatestActivity } from '@/shared/utils/team-view';
+import { doneCount, LatestActivity } from '@/shared/utils/team-view';
 
 type TodayChallengeCardProps = {
   row: TeamGridRow;
@@ -54,8 +55,8 @@ export const TodayChallengeCard = ({ row, todayIndex, members, latest, onOpen }:
         className="flex w-full flex-col gap-3 rounded-2xl bg-card p-4 text-left shadow-sm transition-transform active:scale-98"
       >
         <span className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl" aria-hidden>
-            {challengeEmoji(row.key)}
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10" aria-hidden>
+            <ChallengeIcon challengeKey={row.key} />
           </span>
           <span className="min-w-0 flex-1 pt-0.5">
             <span className="flex items-start gap-1.5">

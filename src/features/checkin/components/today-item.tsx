@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { TodayItem as TodayItemType } from '@/features/checkin/types/checkin.types';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { MONTHLY_EXCEPTIONS_ALLOWED } from '@/shared/const/challenge.const';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { cn } from '@/shared/lib/utils';
@@ -61,6 +62,7 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
         <span className="min-w-0 flex-1">
           <span className="block text-xs font-medium text-muted-foreground">{t(`challengeKinds.${item.kind}`)}</span>
           <span className="flex items-center gap-2">
+            <ChallengeIcon challengeKey={item.key} />
             <span className={cn('block truncate font-semibold', item.done && 'text-muted-foreground line-through')}>
               {text.title(item.key, item.title)}
             </span>

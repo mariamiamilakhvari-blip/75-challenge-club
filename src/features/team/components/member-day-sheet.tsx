@@ -5,10 +5,11 @@ import { useTranslations } from 'next-intl';
 import { PublicJourneyStrip } from '@/features/journey/components/public-journey-strip';
 import { ProgressAvatar } from '@/features/team/components/progress-avatar';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { cn } from '@/shared/lib/utils';
-import { challengeEmoji, memberDay } from '@/shared/utils/team-view';
+import { memberDay } from '@/shared/utils/team-view';
 
 type MemberDaySheetProps = {
   member: TeamMember | null;
@@ -54,7 +55,7 @@ export const MemberDaySheet = ({ member, grid, todayIndex, onOpenChallenge, onCl
                             onClick={() => onOpenChallenge(row.key)}
                             className="flex w-full items-start gap-3 rounded-2xl px-2 py-2.5 text-left transition-colors hover:bg-muted/60 active:bg-muted"
                           >
-                            <span className="text-xl leading-none" aria-hidden>{challengeEmoji(row.key)}</span>
+                            <ChallengeIcon challengeKey={row.key} className="mt-0.5" />
                             <span className="min-w-0 flex-1">
                               <span className="block font-semibold leading-snug">{text.title(row.key, row.title)}</span>
                               {entry.comment && (

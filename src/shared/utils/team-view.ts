@@ -1,5 +1,5 @@
 import type { TeamCell, TeamCellMember, TeamComment, TeamGridRow, TeamPlan } from '@/features/team/types/team.types';
-import { CHALLENGE_EMOJI, DEFAULT_CHALLENGE_EMOJI } from '@/shared/const/challenge.const';
+import { CHALLENGE_ICON, ChallengeIconId, DEFAULT_CHALLENGE_ICON } from '@/shared/const/challenge.const';
 
 // all: everyone scheduled is done · some: at least one done · none: nobody yet · off: nobody scheduled
 export type DaySummary = 'all' | 'some' | 'none' | 'off';
@@ -20,8 +20,8 @@ export function initials(name: string): string {
     .join('');
 }
 
-export function challengeEmoji(key: string): string {
-  return CHALLENGE_EMOJI[key] ?? DEFAULT_CHALLENGE_EMOJI;
+export function challengeIconId(key: string): ChallengeIconId {
+  return CHALLENGE_ICON[key] ?? DEFAULT_CHALLENGE_ICON;
 }
 
 export function doneCount(cell: TeamCell): number {

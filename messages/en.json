@@ -62,7 +62,7 @@
     "daysLeft": "{count, plural, one {# day left} other {# days left}}",
     "joining": "Joining: {names}",
     "imIn": "I'm in",
-    "imInDone": "I'm in ✓",
+    "imInDone": "I'm in",
     "quoted": "“{text}”",
     "listSeparator": ", "
   },
@@ -292,7 +292,7 @@
     "pickDays": "{required, plural, one {Pick # day} other {Pick # days}} ({picked}/{required})",
     "pickAtLeastOne": "Pick at least 1 day",
     "requiredBadge": "Required",
-    "suggestedBadge": "✨ Suggested",
+    "suggestedBadge": "Suggested",
     "followEveryDay": "Follow every day · {hint}",
     "customRemove": "Custom · tap to remove",
     "addCustom": "Add custom challenge",
@@ -344,9 +344,9 @@
     "loadFailed": "Could not load today.",
     "checkInFailed": "Could not save that check-in. Try again.",
     "uncheckFailed": "Could not undo that check-in. Try again.",
-    "complete": "Challenge complete 🏆",
+    "complete": "Challenge complete",
     "bonusBadges": "Bonus badges",
-    "restDayTitle": "Rest day 🎉",
+    "restDayTitle": "Rest day",
     "restDayText": "Nothing scheduled today",
     "myChallenges": "My challenges",
     "joinTeam": "Join a team to see their progress",
@@ -472,13 +472,13 @@
     "visibility": {
       "pickerLabel": "Who can see this photo",
       "private": {
-        "label": "🔒 Private – only me",
-        "badge": "🔒 Private",
+        "label": "Private – only me",
+        "badge": "Private",
         "explanation": "Only you can see this photo. You can make it public later."
       },
       "public": {
-        "label": "🌍 Public – visible on my profile",
-        "badge": "🌍 Public",
+        "label": "Public – visible on my profile",
+        "badge": "Public",
         "explanation": "Visible on your profile to other users (teammates and people who see your profile in Discover)."
       }
     },
@@ -513,7 +513,7 @@
     },
     "share": {
       "button": "Share my finish",
-      "text": "I finished all {days} days of the challenge! 🏆",
+      "text": "I finished all {days} days of the challenge!",
       "noFiles": "Photos can't be shared from this browser. Text copied instead.",
       "copied": "Copied to clipboard.",
       "failed": "Could not share. Try again.",

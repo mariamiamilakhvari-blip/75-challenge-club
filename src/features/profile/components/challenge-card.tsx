@@ -1,12 +1,14 @@
 'use client';
-import { Check, Info, Lock, X } from 'lucide-react';
+import { Check, Info, Lock, Sparkles, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { DayToggles } from '@/features/profile/components/day-toggles';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { ALL_DAYS, ChallengeKind } from '@/shared/const/challenge.const';
 import { cn } from '@/shared/lib/utils';
 
 type ChallengeCardProps = {
+  challengeKey: string;
   title: string;
   hint?: string;
   kind: ChallengeKind | 'custom';
@@ -66,6 +68,7 @@ const DayPicker = ({ kind, days, requiredDays, onToggleDay, onSelectAllDays }: D
 };
 
 export const ChallengeCard = ({
+  challengeKey,
   title,
   hint,
   kind,
@@ -98,7 +101,10 @@ export const ChallengeCard = ({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span className="font-semibold text-foreground">{title}</span>
+          <span className="inline-flex items-center gap-2 font-semibold text-foreground">
+            <ChallengeIcon challengeKey={challengeKey} />
+            {title}
+          </span>
           {required && (
             <span className="inline-flex items-center gap-1 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">
               <Lock className="size-3" aria-hidden="true" />
@@ -106,7 +112,8 @@ export const ChallengeCard = ({
             </span>
           )}
           {!required && suggested && (
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">
+              <Sparkles className="size-3" aria-hidden="true" />
               {t('picker.suggestedBadge')}
             </span>
           )}

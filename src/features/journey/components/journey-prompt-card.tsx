@@ -1,4 +1,5 @@
 'use client';
+import { Camera } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { JourneyPhotoButton } from '@/features/journey/components/journey-photo-button';
@@ -20,7 +21,10 @@ export const JourneyPromptCard = ({ kind, attemptId, onUploaded }: JourneyPrompt
   return (
     <section aria-label={t('promptLabel')} className="animate-rise space-y-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div>
-        <h2 className="text-lg font-bold text-foreground">📸 {t('promptTitle', { kind })}</h2>
+        <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
+          <Camera className="size-5 shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+          {t('promptTitle', { kind })}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('promptHint', { kind, lastDay: JOURNEY_START_LAST_DAY })}</p>
       </div>
       <div className="flex gap-2">

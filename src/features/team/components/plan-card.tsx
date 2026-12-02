@@ -1,5 +1,5 @@
 'use client';
-import { Hand, Trash2 } from 'lucide-react';
+import { Check, Hand, Trash2 } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { ReplyForm } from '@/features/team/components/reply-form';
@@ -67,7 +67,7 @@ export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: Pla
               disabled={pending === `join:${plan.id}`}
               onClick={() => onToggleJoin(plan.id)}
             >
-              <Hand aria-hidden />
+              {plan.joinedByMe ? <Check aria-hidden /> : <Hand aria-hidden />}
               {plan.joinedByMe ? t('common.imInDone') : t('common.imIn')}
             </Button>
           )}

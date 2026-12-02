@@ -3,8 +3,9 @@ import { useTranslations } from 'next-intl';
 
 import { TodayChallengeCard } from '@/features/team/components/today-challenge-card';
 import { TeamBoard } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
-import { challengeEmoji, latestActivity, rowsOffDay, rowsOnDay } from '@/shared/utils/team-view';
+import { latestActivity, rowsOffDay, rowsOnDay } from '@/shared/utils/team-view';
 
 type TodayBoardProps = {
   board: TeamBoard;
@@ -46,7 +47,7 @@ export const TodayBoard = ({ board, onOpenChallenge }: TodayBoardProps) => {
                   onClick={() => onOpenChallenge(row.key)}
                   className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-sm font-medium transition-transform active:scale-95"
                 >
-                  <span aria-hidden>{challengeEmoji(row.key)}</span>
+                  <ChallengeIcon challengeKey={row.key} className="size-4" />
                   {text.title(row.key, row.title)}
                   {row.proposal !== null && row.proposal.myResponse === null && <span className="size-2 rounded-full bg-primary" aria-hidden />}
                 </button>

@@ -15,7 +15,7 @@ Name, age, city, interest chips, challenge list (shared ones highlighted), overl
 
 ## Interaction
 - Drag/swipe card horizontally (pointer events, CSS transform via Tailwind classes + state; no inline style — use `translate-x-*`/`rotate-*` step classes or framer-free class switching). Threshold → commit.
-- Buttons below: ✕ Skip, ✓ Join (accessibility + desktop).
+- Buttons below: Skip (X icon), Join (Check icon) (accessibility + desktop).
 - Right = join: if C in team → V joins C's team; if C solo → new team [C, V]. V leaves old team first (if any). Redirect `/team`.
 - Left = skip: add to V.skipped.
 - Empty state: "No one else found" + **See skipped people** (reset skips) and **Invite a friend** (phone share sheet with the app link; copies the link when sharing is not available).

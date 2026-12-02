@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CellStatus, TeamCell, TeamComment, TeamGridRow, TeamPlan } from '@/features/team/types/team.types';
 import {
-  challengeEmoji,
+  challengeIconId,
   daySummary,
   doneCount,
   initials,
@@ -62,9 +62,9 @@ describe('team view', () => {
     expect(initials('a b c')).toBe('AB');
   });
 
-  it('maps presets to emoji and falls back for custom challenges', () => {
-    expect(challengeEmoji('water')).toBe('💧');
-    expect(challengeEmoji('custom-123')).toBe('✨');
+  it('maps presets to icon ids and falls back for custom challenges', () => {
+    expect(challengeIconId('water')).toBe('droplet');
+    expect(challengeIconId('custom-123')).toBe('target');
   });
 
   it('summarises a day for 2 to 6 members', () => {

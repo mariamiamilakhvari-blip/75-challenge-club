@@ -1,4 +1,5 @@
 'use client';
+import { PartyPopper } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -24,7 +25,7 @@ export const TodayList = ({ items, onCheckIn, onUncheck }: TodayListProps) => {
   if (items.length === 0) {
     return (
       <Card className="items-center rounded-2xl px-6 py-10 text-center animate-rise animate-rise-2">
-        <p className="text-4xl">🎉</p>
+        <PartyPopper className="size-10 text-primary" strokeWidth={2} aria-hidden="true" />
         <p className="text-lg font-extrabold">{t('restDayTitle')}</p>
         <p className="text-sm text-muted-foreground">{t('restDayText')}</p>
       </Card>

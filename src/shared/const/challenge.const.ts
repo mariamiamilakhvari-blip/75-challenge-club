@@ -43,18 +43,31 @@ export const CHALLENGES: PresetChallenge[] = [
 // every user must have these (cannot be unselected); order = "Required" section order
 export const REQUIRED_CHALLENGE_KEYS = ['water', 'workout', 'no-junk', 'read', 'social'];
 
-// board icons per preset; custom challenges use the default
-export const CHALLENGE_EMOJI: Record<string, string> = {
-  water: '💧',
-  read: '📖',
-  doomscroll: '📵',
-  meditate: '🧘',
-  workout: '🏋️',
-  sleep: '😴',
-  skill: '🎯',
-  social: '🤝',
-  'no-junk': '🥗',
-  'no-alcohol': '🚫',
+// icon ids per preset (mapped to Lucide icons in ChallengeIcon); custom challenges use the default
+export type ChallengeIconId =
+  | 'droplet'
+  | 'book-open'
+  | 'smartphone'
+  | 'wind'
+  | 'dumbbell'
+  | 'moon'
+  | 'graduation-cap'
+  | 'users'
+  | 'salad'
+  | 'wine-off'
+  | 'target';
+
+export const CHALLENGE_ICON: Record<string, ChallengeIconId> = {
+  water: 'droplet',
+  read: 'book-open',
+  doomscroll: 'smartphone',
+  meditate: 'wind',
+  workout: 'dumbbell',
+  sleep: 'moon',
+  skill: 'graduation-cap',
+  social: 'users',
+  'no-junk': 'salad',
+  'no-alcohol': 'wine-off',
 };
 
-export const DEFAULT_CHALLENGE_EMOJI = '✨';
+export const DEFAULT_CHALLENGE_ICON: ChallengeIconId = 'target';

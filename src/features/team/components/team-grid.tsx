@@ -2,10 +2,11 @@ import { useTranslations } from 'next-intl';
 
 import { DayCircle } from '@/features/team/components/day-circle';
 import { TeamGridRow, TeamMember } from '@/features/team/types/team.types';
+import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useWeekdays } from '@/shared/hooks/use-weekdays';
 import { cn } from '@/shared/lib/utils';
-import { challengeEmoji, daySummary, doneCount } from '@/shared/utils/team-view';
+import { daySummary, doneCount } from '@/shared/utils/team-view';
 
 type TeamGridProps = {
   rows: TeamGridRow[];
@@ -60,7 +61,7 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                       onClick={() => onOpenChallenge(row.key)}
                       className="flex w-full items-center gap-2 py-2.5 pr-1 pl-3 text-left transition-colors hover:bg-muted/50 active:bg-muted"
                     >
-                      <span className="text-base leading-none" aria-hidden>{challengeEmoji(row.key)}</span>
+                      <ChallengeIcon challengeKey={row.key} />
                       <span className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug">{title}</span>
                       {needsVote && <span className="size-2 shrink-0 rounded-full bg-primary" aria-label={t('team.grid.voteNeeded')} />}
                     </button>
