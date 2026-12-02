@@ -1,11 +1,12 @@
 'use client';
-import { CheckCircle2, Gift, Mail, Users } from 'lucide-react';
+import { CheckCircle2, Mail, Users } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { BonusDoneForm } from '@/features/bonus/components/bonus-done-form';
 import { BonusGuide } from '@/features/bonus/components/bonus-guide';
+import { BonusIcon } from '@/features/bonus/components/bonus-icon';
 import { BonusJournalForm } from '@/features/bonus/components/bonus-journal-form';
 import { MinutesLogger } from '@/features/bonus/components/minutes-logger';
 import { MorningTracker } from '@/features/bonus/components/morning-tracker';
@@ -63,12 +64,12 @@ export const BonusCard = ({
       )}
     >
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
-        <Gift className="size-4" aria-hidden />
+        <BonusIcon />
         {fresh ? t('unlocked') : t('dayBonus', { day: bonus.unlockDay })}
       </p>
       <div className="flex gap-3">
-        <span className="text-4xl leading-none" aria-hidden>
-          {bonus.emoji}
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-card">
+          <BonusIcon icon={bonus.icon} />
         </span>
         <div className="min-w-0">
           <h2 className="text-xl font-extrabold leading-tight">{bonus.title}</h2>
@@ -76,8 +77,8 @@ export const BonusCard = ({
         </div>
       </div>
 
-      {streak && <MorningTracker tracker={bonus.tracker} required={bonus.requiredCount} />}
       <BonusGuide bonus={bonus} />
+      {streak && <MorningTracker tracker={bonus.tracker} required={bonus.requiredCount} />}
       {bonus.savedLetter && (
         <div className="space-y-1 rounded-xl bg-card p-4">
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">

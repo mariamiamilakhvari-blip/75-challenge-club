@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { BonusIcon } from '@/features/bonus/components/bonus-icon';
 import { BonusBadge } from '@/features/bonus/types/bonus.types';
 import { cn } from '@/shared/lib/utils';
 
@@ -15,8 +16,10 @@ export const BonusBadges = ({ badges, className }: BonusBadgesProps) => {
   return (
     <ul className={cn('flex flex-wrap gap-2', className)} aria-label={t('badges')}>
       {badges.map((badge) => (
-        <li key={badge.key} className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-semibold shadow-sm">
-          <span aria-hidden>{badge.emoji}</span>
+        <li key={badge.key} className="flex items-center gap-2 rounded-full bg-card py-1 pr-3 pl-1 text-xs font-semibold shadow-sm">
+          <span className="flex size-8 items-center justify-center rounded-full bg-primary/10">
+            <BonusIcon icon={badge.icon} />
+          </span>
           {badge.title}
         </li>
       ))}

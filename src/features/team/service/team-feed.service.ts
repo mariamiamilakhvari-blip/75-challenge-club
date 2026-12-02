@@ -104,6 +104,6 @@ export function withBonusPlans(plans: TeamPlan[], viewerStart: string, viewerTod
     if (!bonusKey) return [plan];
     const bonus = getBonus(bonusKey);
     if (!bonus || !isUnlocked(viewerStart, viewerToday, bonus)) return [];
-    return [{ ...plan, challengeTitle: `${bonus.emoji} ${i18n.bonusText(locale, bonusKey)?.title ?? bonusKey}` }];
+    return [{ ...plan, challengeTitle: i18n.bonusText(locale, bonusKey)?.title ?? bonusKey }];
   });
 }

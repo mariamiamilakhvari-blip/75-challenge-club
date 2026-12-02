@@ -72,7 +72,7 @@ describe('buildTodayBonus', () => {
     expect(result.open).toHaveLength(1);
     expect(result.open[0]).toMatchObject({
       key: 'digital-detox',
-      title: '24-hour digital detox',
+      title: '24h digital detox',
       state: 'active',
       unlockDay: 15,
       unlockDate: '2026-11-15',
@@ -80,16 +80,17 @@ describe('buildTodayBonus', () => {
     });
     expect(result.nextInDays).toBe(15);
     expect(result.open[0]).toMatchObject({
-      enjoy: expect.stringContaining('book'),
+      tip: expect.stringContaining('Read'),
+      note: null,
       grow: expect.stringContaining('Day 75'),
-      question: expect.stringContaining('screen'),
+      question: expect.stringContaining('missed'),
       safety: null,
       journalFields: ['letter'],
       savedLetter: null,
       logsMinutes: false,
       teamPlan: false,
     });
-    expect(leaked(result, ['24-hour digital detox'])).toEqual([]);
+    expect(leaked(result, ['24h digital detox'])).toEqual([]);
   });
 
   it('always shows the safety note on the neuro board bonus and offers a team session', async () => {
@@ -115,7 +116,7 @@ describe('buildTodayBonus', () => {
       letter: 'Dear me',
       goal: 'Run a 10k',
       reflections: [
-        expect.objectContaining({ key: 'digital-detox', answer: 'Sunsets', question: expect.stringContaining('screen') }),
+        expect.objectContaining({ key: 'digital-detox', answer: 'Sunsets', question: expect.stringContaining('missed') }),
         expect.objectContaining({ key: 'nature-day', answer: 'Calmer' }),
       ],
     });
@@ -125,7 +126,7 @@ describe('buildTodayBonus', () => {
     vi.mocked(bonusRepository.findByUser).mockResolvedValueOnce([doc({ completedAt: NOW })]);
     const result = await buildTodayBonus(user(), '2026-11-17', 'en');
     expect(result.open).toEqual([]);
-    expect(result.badges).toEqual([{ key: 'digital-detox', emoji: '📵', title: '24-hour digital detox' }]);
+    expect(result.badges).toEqual([{ key: 'digital-detox', icon: 'monitor-off', title: '24h digital detox' }]);
   });
 
   it('hides bonuses again after a restart but keeps earned badges', async () => {
@@ -143,7 +144,8 @@ describe('buildTodayBonus', () => {
     const result = await buildTodayBonus(user(), '2026-12-17', 'en');
     const early = result.open.find((b) => b.key === 'early-riser');
     expect(early).toMatchObject({ state: 'active', checkedToday: false, tracker: [true, true, false, false, false, false, false] });
-    expect(early?.tip).toContain('22:00');
+    expect(early?.note).toContain('22:00');
+    expect(early?.tip).toContain('sunrise');
   });
 });
 

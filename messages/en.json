@@ -452,14 +452,13 @@
     "photoTooLarge": "That photo is too large. Try another one.",
     "saveFailed": "Could not save. Try again.",
     "team": {
-      "heading": "🎁 Bonus challenge",
+      "heading": "Bonus challenge",
       "notYet": "Not yet",
       "done": "Done",
       "missed": "Missed",
       "locked": "Not unlocked yet",
       "photoAlt": "{name}'s bonus photo"
     },
-    "enjoyLabel": "Make it enjoyable",
     "growLabel": "Grow",
     "safetyLabel": "Safety first",
     "reflectionLabel": "Reflection",
@@ -482,7 +481,10 @@
     "teamSession": "Plan a team session",
     "teamBadges": "Team badges",
     "teamBadgeHint": "Everyone on the team completed it",
-    "tipLabel": "Tip"
+    "tipLabel": "Tip",
+    "moreLabel": "More",
+    "lessLabel": "Less",
+    "questionLabel": "Question"
   },
   "journey": {
     "label": "{kind, select, start {Day 1} other {Day {day}}}",
@@ -563,7 +565,7 @@
       "letter": "Letter to me on Day 75",
       "goal": "My goal for the next 75 days",
       "empty": "Nothing written yet.",
-      "shareHeading": "📝 My journal",
+      "shareHeading": "My journal",
       "shareLetter": "Letter to me on Day 75: {text}",
       "shareGoal": "My goal for the next 75 days: {text}",
       "shareReflection": "{question} {answer}"
@@ -794,41 +796,41 @@
   },
   "bonuses": {
     "digital-detox": {
-      "title": "24-hour digital detox",
-      "description": "No phone, TV or laptop for 24 hours (essential calls allowed).",
-      "enjoy": "Spend the time on something you never have time for – a book, a walk, drawing, music.",
-      "grow": "At the end of the day, write a letter on paper to “me on Day 75”. Type a short version of it here – only you will see it.",
-      "question": "What would you have missed if you had been on your screen?"
+      "title": "24h digital detox",
+      "description": "No screens for 24 hours.",
+      "tip": "Read, walk or draw instead.",
+      "grow": "Write a letter to Day 75 you.",
+      "question": "What would you have missed?"
     },
     "family-dinner": {
       "title": "Dinner with family",
-      "description": "Plan and have a dinner with your family or relatives.",
-      "enjoy": "Cook a family recipe together – the one your grandmother or mother makes.",
-      "grow": "Do a “gratitude round” – everyone says one thing they’re grateful for – or ask an older relative to tell a story from their youth.",
-      "question": "What did you learn about your family that you didn’t know before?"
+      "description": "Have dinner with your family.",
+      "tip": "Cook a family recipe together.",
+      "grow": "Everyone shares one thing they're grateful for.",
+      "question": "What did you learn about them?"
     },
     "early-riser": {
-      "title": "Wake up at 5 AM for 7 days",
-      "description": "Wake up at 5:00 AM for 7 days in a row.",
-      "tip": "Go to bed by 22:00 so you still get 7 hours of sleep.",
-      "enjoy": "A morning ritual – tea or coffee at sunrise and 10 quiet minutes.",
-      "grow": "Use the first hour for one goal – reading, learning, a personal project. Log your minutes each morning.",
-      "question": "What would you do if you had this extra hour every day?"
+      "title": "5 AM for 7 days",
+      "description": "Wake up at 5:00, 7 days in a row.",
+      "tip": "Tea at sunrise, 10 quiet minutes.",
+      "grow": "Use the first hour for one goal.",
+      "question": "What will you do with this hour?",
+      "note": "Sleep by 22:00."
     },
     "neuro-board": {
-      "title": "Neuro board session",
-      "description": "Use a neuro board (nail / sadhu board) – stand on it for a few minutes.",
-      "enjoy": "Pair it with calm music or breathing: inhale for 4 seconds, exhale for 6.",
-      "grow": "Increase the time a little each day and log your minutes. Want company? Plan a team session on the team board.",
-      "question": "How did you feel at the start, and how at the end?",
-      "safety": "If you have any health condition (e.g. circulation, diabetes, pregnancy), check with a doctor first. Stop if you feel pain or dizziness."
+      "title": "Neuro board",
+      "description": "Stand on a neuro board for a few minutes.",
+      "tip": "Add calm music and slow breathing.",
+      "grow": "Add a little time each day.",
+      "question": "How did you feel at the end?",
+      "safety": "Health condition? Ask a doctor first. Stop if it hurts."
     },
     "nature-day": {
       "title": "A day in nature",
-      "description": "Spend one full day in nature.",
-      "enjoy": "A picnic with your team or family, or a place you’ve never been.",
-      "grow": "Re-read your Day 15 letter to yourself and write your goal for the next 75 days.",
-      "question": "What is the biggest change you’ve noticed in yourself?"
+      "description": "Spend one day in nature.",
+      "tip": "Picnic with your team or family.",
+      "grow": "Read your Day 15 letter. Set your next goal.",
+      "question": "What changed in you?"
     }
   }
 }

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { BonusIcon } from '@/features/bonus/components/bonus-icon';
 import { TeamBonus } from '@/features/bonus/types/bonus.types';
 import { PlanForm } from '@/features/team/components/plan-form';
 import { TeamMember } from '@/features/team/types/team.types';
@@ -37,8 +38,9 @@ export const TeamBonusSection = ({ bonuses, members, planBusy, onCreatePlan }: T
       </h2>
       {bonuses.map((bonus) => (
         <div key={bonus.key} className="space-y-3 rounded-2xl border-2 border-primary bg-primary/10 p-4">
-          <p className="font-bold">
-            <span aria-hidden>{bonus.emoji}</span> {bonus.title}
+          <p className="flex items-center gap-2 font-bold">
+            <BonusIcon icon={bonus.icon} />
+            {bonus.title}
           </p>
           <ul className="flex flex-col gap-2">
             {bonus.members.map((m) => (

@@ -25,10 +25,10 @@ describe('i18n catalog', () => {
         const text = i18n.bonusText(locale, bonus.key);
         expect(text?.title, `${locale}: ${bonus.key}`).toBeTruthy();
         expect(text?.description, `${locale}: ${bonus.key}`).toBeTruthy();
-        expect(text?.enjoy, `${locale}: ${bonus.key}`).toBeTruthy();
+        expect(text?.tip, `${locale}: ${bonus.key}`).toBeTruthy();
         expect(text?.grow, `${locale}: ${bonus.key}`).toBeTruthy();
         expect(text?.question, `${locale}: ${bonus.key}`).toBeTruthy();
-        expect(Boolean(text?.tip)).toBe(bonus.hasTip);
+        expect(Boolean(text?.note)).toBe(bonus.hasNote);
         expect(Boolean(text?.safety)).toBe(bonus.hasSafety);
       }
     }

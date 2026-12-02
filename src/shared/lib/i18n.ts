@@ -14,14 +14,15 @@ export type ClientMessages = Omit<Messages, ServerOnlyNamespace>;
 export type BonusText = {
   title: string;
   description: string;
-  enjoy: string;
+  tip: string;
   grow: string;
   question: string;
-  tip: string | null;
+  // short extra line under the description (e.g. "Sleep by 22:00.")
+  note: string | null;
   safety: string | null;
 };
 
-type BonusEntry = { title: string; description: string; enjoy: string; grow: string; question: string; tip?: string; safety?: string };
+type BonusEntry = { title: string; description: string; tip: string; grow: string; question: string; note?: string; safety?: string };
 
 type MessageTree = { [key: string]: string | MessageTree };
 
@@ -51,10 +52,10 @@ class I18nCatalog {
     return {
       title: entry.title,
       description: entry.description,
-      enjoy: entry.enjoy,
+      tip: entry.tip,
       grow: entry.grow,
       question: entry.question,
-      tip: entry.tip ?? null,
+      note: entry.note ?? null,
       safety: entry.safety ?? null,
     };
   }

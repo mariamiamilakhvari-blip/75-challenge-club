@@ -18,7 +18,7 @@ export function teamBadgesFrom(docs: BonusCompletionDocument[], memberIds: strin
   if (memberIds.length < MIN_TEAM_FOR_BADGE) return [];
   return BONUS_CHALLENGES.filter((bonus) =>
     memberIds.every((id) => docs.some((d) => d.userId.toString() === id && d.bonusKey === bonus.key && d.completedAt))
-  ).map((bonus) => ({ key: bonus.key, emoji: bonus.emoji, title: textOf(bonus, locale).title }));
+  ).map((bonus) => ({ key: bonus.key, icon: bonus.icon, title: textOf(bonus, locale).title }));
 }
 
 /**
@@ -34,7 +34,7 @@ export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMem
 
   const bonuses = open.map((bonus) => ({
     key: bonus.key,
-    emoji: bonus.emoji,
+    icon: bonus.icon,
     title: textOf(bonus, locale).title,
     kind: bonus.kind,
     requiredCount: bonus.requiredCount,

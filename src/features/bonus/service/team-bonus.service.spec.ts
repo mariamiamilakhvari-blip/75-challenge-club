@@ -68,7 +68,7 @@ describe('buildTeamBonuses', () => {
       doc({ userId: oid('me'), bonusKey: 'family-dinner', completedAt: NOW }),
     ]);
     const result = await buildTeamBonuses(me, [me, mate], 'en');
-    expect(result.teamBadges).toEqual([{ key: 'digital-detox', emoji: '📵', title: '24-hour digital detox' }]);
+    expect(result.teamBadges).toEqual([{ key: 'digital-detox', icon: 'monitor-off', title: '24h digital detox' }]);
   });
 
   it('adds a team-session plan key only to bonuses that have one', async () => {

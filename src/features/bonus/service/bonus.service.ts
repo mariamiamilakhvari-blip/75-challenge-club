@@ -40,7 +40,7 @@ export const minutesOf = (doc: BonusCompletionDocument | undefined | null) => (d
 
 // bonus texts are translated here, never shipped to the browser ahead of time
 export const textOf = (bonus: BonusDefinition, locale: Locale) =>
-  i18n.bonusText(locale, bonus.key) ?? { title: bonus.key, description: '', enjoy: '', grow: '', question: '', tip: null, safety: null };
+  i18n.bonusText(locale, bonus.key) ?? { title: bonus.key, description: '', tip: '', grow: '', question: '', note: null, safety: null };
 
 export function toUnlockedBonus(
   bonus: BonusDefinition,
@@ -55,13 +55,13 @@ export function toUnlockedBonus(
   const minutes = bonus.logsMinutes ? minutesOf(doc) : [];
   return {
     key: bonus.key,
-    emoji: bonus.emoji,
+    icon: bonus.icon,
     title: text.title,
     description: text.description,
-    enjoy: text.enjoy,
+    tip: text.tip,
     grow: text.grow,
     question: text.question,
-    tip: text.tip,
+    note: text.note,
     safety: text.safety,
     kind: bonus.kind,
     state: bonusState(bonus, streakStart, today, toProgress(doc)),
@@ -89,7 +89,7 @@ export function badgesFrom(docs: BonusCompletionDocument[], locale: Locale): Bon
   const done = new Set(docs.filter((doc) => doc.completedAt).map((doc) => doc.bonusKey));
   return BONUS_CHALLENGES.filter((bonus) => done.has(bonus.key)).map((bonus) => ({
     key: bonus.key,
-    emoji: bonus.emoji,
+    icon: bonus.icon,
     title: textOf(bonus, locale).title,
   }));
 }
@@ -108,7 +108,7 @@ export function journalFrom(current: Map<string, BonusCompletionDocument>, local
       const answer = current.get(bonus.key)?.reflection ?? '';
       if (!answer) return [];
       const text = textOf(bonus, locale);
-      return [{ key: bonus.key, emoji: bonus.emoji, title: text.title, question: text.question, answer }];
+      return [{ key: bonus.key, icon: bonus.icon, title: text.title, question: text.question, answer }];
     }),
     goal: (goalBonus && current.get(goalBonus.key)?.goal) || '',
   };

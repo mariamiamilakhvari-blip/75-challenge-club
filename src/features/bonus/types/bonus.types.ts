@@ -1,17 +1,20 @@
+import type { BonusIconId } from '@/shared/const/bonus-icons.const';
 import type { BonusJournalField, BonusKind } from '@/shared/const/bonus.const';
 import type { BonusState } from '@/shared/utils/bonus';
 
 // Only ever built for bonuses the user has unlocked in their current attempt.
 export type UnlockedBonus = {
   key: string;
-  emoji: string;
+  icon: BonusIconId;
   title: string;
   description: string;
-  enjoy: string;
+  // shown behind "More": tip, grow, question
+  tip: string;
   grow: string;
   // reflection question, answered privately after completion
   question: string;
-  tip: string | null;
+  // always visible: a short note (5 AM bonus) and a safety note (neuro board)
+  note: string | null;
   safety: string | null;
   kind: BonusKind;
   state: BonusState;
@@ -38,7 +41,7 @@ export type UnlockedBonus = {
 
 export type BonusMinutesEntry = { date: string; minutes: number };
 
-export type BonusReflection = { key: string; emoji: string; title: string; question: string; answer: string };
+export type BonusReflection = { key: string; icon: BonusIconId; title: string; question: string; answer: string };
 
 // Day 75 summary: private by default
 export type BonusJournal = {
@@ -47,7 +50,7 @@ export type BonusJournal = {
   goal: string;
 };
 
-export type BonusBadge = { key: string; emoji: string; title: string };
+export type BonusBadge = { key: string; icon: BonusIconId; title: string };
 
 export type TodayBonus = {
   // identifies the current attempt so the client can show the reveal once per attempt
@@ -72,7 +75,7 @@ export type TeamBonusMember = {
 
 export type TeamBonus = {
   key: string;
-  emoji: string;
+  icon: BonusIconId;
   title: string;
   kind: BonusKind;
   requiredCount: number;
