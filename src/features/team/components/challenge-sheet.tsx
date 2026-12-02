@@ -38,7 +38,7 @@ export const ChallengeSheet = ({ board, challengeKey, plans, proposals, joinPend
       <SheetContent side="bottom" className="mx-auto max-h-screen max-w-md overflow-y-auto rounded-t-3xl pb-8">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 text-xl font-extrabold">
-            {row && <ChallengeIcon challengeKey={row.key} className="size-6" />}
+            {row && <ChallengeIcon challengeKey={row.key} />}
             {row ? text.title(row.key, row.title) : ''}
           </SheetTitle>
           <SheetDescription>{t('sheet.description')}</SheetDescription>

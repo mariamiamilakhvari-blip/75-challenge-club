@@ -47,7 +47,7 @@ export const TodayBoard = ({ board, onOpenChallenge }: TodayBoardProps) => {
                   onClick={() => onOpenChallenge(row.key)}
                   className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-sm font-medium transition-transform active:scale-95"
                 >
-                  <ChallengeIcon challengeKey={row.key} className="size-4" />
+                  <ChallengeIcon challengeKey={row.key} />
                   {text.title(row.key, row.title)}
                   {row.proposal !== null && row.proposal.myResponse === null && <span className="size-2 rounded-full bg-primary" aria-hidden />}
                 </button>
