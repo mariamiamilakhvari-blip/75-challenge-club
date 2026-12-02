@@ -71,7 +71,7 @@ export const TodayItem = ({ item, onSelect, onException }: TodayItemProps) => {
             )}
           </span>
           {monthly && !item.done && (
-            <span className="mt-1 block text-sm text-muted-foreground">{t('today.tapClean')}</span>
+            <span className="mt-1 block text-sm text-muted-foreground">{t('today.tapClean', { noun })}</span>
           )}
           {item.comment && <span className="mt-1 block truncate text-sm text-muted-foreground">{item.comment}</span>}
         </span>

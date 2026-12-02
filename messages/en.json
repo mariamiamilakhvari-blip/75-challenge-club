@@ -353,7 +353,7 @@
     "joinTeamHint": "Find challenge buddies in Discover",
     "teamToday": "Team today",
     "restDay": "Rest day",
-    "tapClean": "Tap when you stayed clean today",
+    "tapClean": "{noun, select, drink {Tap when you stayed clean today} other {Tap when you stayed clean today}}",
     "sheet": {
       "description": "Add a note so teammates can join you — or just tick it off.",
       "placeholder": "Where / what? e.g. Pilates at FitHub 18:00 — teammates can join",
