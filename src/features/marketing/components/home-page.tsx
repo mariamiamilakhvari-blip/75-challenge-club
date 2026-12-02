@@ -49,7 +49,11 @@ export const HomePage = () => {
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
-            <Button asChild variant="outline" className="h-12 rounded-full text-base font-semibold active:scale-95">
+            <Button
+              asChild
+              variant="outline"
+              className="h-12 rounded-full border-spark-strong text-base font-semibold text-spark-text hover:bg-spark-soft active:scale-95"
+            >
               <Link href="/sign-in">{t('haveAccount')}</Link>
             </Button>
           </div>
