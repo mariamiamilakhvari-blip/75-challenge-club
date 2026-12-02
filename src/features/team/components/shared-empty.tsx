@@ -23,7 +23,7 @@ export const SharedEmpty = ({ memberChallenges }: SharedEmptyProps) => {
             <ul className="mt-1.5 flex flex-wrap gap-1.5">
               {m.challenges.map((c) => (
                 <li key={c.key} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs text-muted-foreground">
-                  <ChallengeIcon challengeKey={c.key} />
+                  <ChallengeIcon challengeKey={c.key} size="sm" />
                   {text.title(c.key, c.title)}
                 </li>
               ))}

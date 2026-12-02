@@ -29,7 +29,7 @@ export const BoardViewToggle = ({ view, onChange }: BoardViewToggleProps) => {
           onClick={() => onChange(v)}
           className={cn(
             'h-9 rounded-full text-sm font-semibold transition-all active:scale-95',
-            view === v ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+            view === v ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
           )}
         >
           {t(v)}

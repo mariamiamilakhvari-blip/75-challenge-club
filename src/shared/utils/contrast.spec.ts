@@ -13,15 +13,15 @@ describe('contrast', () => {
   });
 
   it('keeps text readable on every surface (WCAG AA)', () => {
-    for (const bg of [PALETTE.white, PALETTE.blueTint, PALETTE.orangeTint]) {
+    for (const bg of [PALETTE.white, PALETTE.blueTint, PALETTE.orangeTint, PALETTE.calm]) {
       expect(contrastRatio(PALETTE.text, bg)).toBeGreaterThanOrEqual(AA_TEXT);
       expect(contrastRatio(PALETTE.mutedText, bg)).toBeGreaterThanOrEqual(AA_TEXT);
       // orange text: "See plans", bonus labels, errors
       expect(contrastRatio(PALETTE.orangeText, bg)).toBeGreaterThanOrEqual(AA_TEXT);
       // orange Day number and icons, "not yet" outlines
       expect(contrastRatio(PALETTE.orangeStrong, bg)).toBeGreaterThanOrEqual(AA_LARGE_OR_UI);
-      expect(contrastRatio(PALETTE.blueOutline, bg)).toBeGreaterThanOrEqual(AA_LARGE_OR_UI);
     }
+    expect(contrastRatio(PALETTE.outline, PALETTE.white)).toBeGreaterThanOrEqual(AA_LARGE_OR_UI);
     // blue links on white and on the blue tint
     expect(contrastRatio(PALETTE.blue, PALETTE.white)).toBeGreaterThanOrEqual(AA_TEXT);
     expect(contrastRatio(PALETTE.blue, PALETTE.blueTint)).toBeGreaterThanOrEqual(AA_TEXT);

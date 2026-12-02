@@ -55,7 +55,7 @@ export const MemberDaySheet = ({ member, grid, todayIndex, onOpenChallenge, onCl
                             onClick={() => onOpenChallenge(row.key)}
                             className="flex w-full items-start gap-3 rounded-2xl px-2 py-2.5 text-left transition-colors hover:bg-muted/60 active:bg-muted"
                           >
-                            <ChallengeIcon challengeKey={row.key} className="mt-0.5" />
+                            <ChallengeIcon challengeKey={row.key} />
                             <span className="min-w-0 flex-1">
                               <span className="block font-semibold leading-snug">{text.title(row.key, row.title)}</span>
                               {entry.comment && (

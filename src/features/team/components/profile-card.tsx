@@ -71,7 +71,7 @@ export const ProfileCard = ({ card }: ProfileCardProps) => {
               )}
             >
               <span className="flex min-w-0 items-center gap-2">
-                <ChallengeIcon challengeKey={c.key} />
+                <ChallengeIcon challengeKey={c.key} size="sm" />
                 <span className="truncate">{text.title(c.key, c.title)}</span>
                 {isShared && <Check className="size-4 shrink-0" aria-label={t('shared')} />}
               </span>

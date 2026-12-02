@@ -106,7 +106,7 @@ export const ProfileView = () => {
             {profile.challenges.map((challenge) => (
               <li key={challenge.key} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
                 <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                  <ChallengeIcon challengeKey={challenge.key} />
+                  <ChallengeIcon challengeKey={challenge.key} size="sm" />
                   {text.title(challenge.key, challenge.title)}
                 </span>
                 <DayLetters challengeKey={challenge.key} days={challenge.days} />

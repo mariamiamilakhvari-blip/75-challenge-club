@@ -58,11 +58,11 @@ export const BonusCard = ({
       )}
     >
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-spark-text">
-        <BonusIcon className="text-spark-strong" />
+        <BonusIcon />
         {fresh ? t('unlocked') : t('dayBonus', { day: bonus.unlockDay })}
       </p>
       <div className="flex gap-3">
-        <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-full', completed ? 'bg-card' : 'bg-accent')}>
+        <span className={cn('flex size-12 shrink-0 items-center justify-center rounded-full', completed ? 'bg-card' : 'bg-spark-soft')}>
           <BonusIcon icon={bonus.icon} />
         </span>
         <div className="min-w-0">

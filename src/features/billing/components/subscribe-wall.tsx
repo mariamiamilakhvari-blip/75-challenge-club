@@ -10,7 +10,7 @@ export const SubscribeWall = () => {
   return (
     <div className="animate-rise space-y-6 pt-4">
       <div className="space-y-2 text-center">
-        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent text-brand">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-spark-soft text-spark-strong">
           <Lock className="size-6" aria-hidden />
         </span>
         <h2 className="text-2xl font-extrabold">{t('title')}</h2>

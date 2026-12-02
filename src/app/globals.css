@@ -64,8 +64,8 @@
 
 /* Palette: white + Blue #3A6DAF (main) + Orange #E57D37 (small playful accent) + Green #4E9A5B (completion only), with shades.
    brand/primary = blue: buttons, active nav, progress, rings, links, toggles, selected states, challenge icons
-   · accent/secondary/muted = light blue tint #EBF1F9 (Day counter, trial banner, inputs, panels) · border #D6E2F1
-   · veil = mid blue "not yet" outlines (3:1) · spark = orange accent: decoration #E57D37, spark-strong #D07232 for the
+   · accent = light blue tint #EBF1F9 (trial banner, hovers) · secondary/muted = calm grey-blue #EEF2F7 (inputs, panels, "not yet")
+   · border #E6EBF1 · veil = grey-blue "not yet" outlines #8794A6 (3:1) · challenge icons + Day counter use the orange accent · spark = orange accent: decoration #E57D37, spark-strong #D07232 for the
    Day number and orange icons (3:1), spark-text #AD551A for orange text (AA) · success = green, completion ONLY
    · destructive = dark orange errors (with AlertCircle) on warning tint. Hex mirror: src/shared/const/theme.const.ts */
 :root {
@@ -80,10 +80,10 @@
   --primary-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
   --primary-strong: oklch(0.531 0.118 255.7); /* #3A6DAF */
   --primary-hover: oklch(0.464 0.104 255.5); /* #2E5A92 */
-  --secondary: oklch(0.956 0.013 255.5); /* #EBF1F9 */
+  --secondary: oklch(0.960 0.008 253.9); /* #EEF2F7 */
   --secondary-foreground: oklch(0.282 0.033 257.7); /* #1F2A3A */
-  --veil: oklch(0.635 0.091 255.3); /* #658DC1 */
-  --muted: oklch(0.956 0.013 255.5); /* #EBF1F9 */
+  --veil: oklch(0.662 0.031 256.5); /* #8794A6 */
+  --muted: oklch(0.960 0.008 253.9); /* #EEF2F7 */
   --muted-foreground: oklch(0.522 0.039 255.3); /* #5B6B80 */
   --accent: oklch(0.956 0.013 255.5); /* #EBF1F9 */
   --accent-foreground: oklch(0.282 0.033 257.7); /* #1F2A3A */
@@ -98,8 +98,8 @@
   --success-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
   --success-soft: oklch(0.947 0.022 149.7); /* #E4F2E6 */
   --success-strong: oklch(0.475 0.100 147.7); /* #2F6B3A */
-  --border: oklch(0.908 0.024 254.0); /* #D6E2F1 */
-  --input: oklch(0.635 0.091 255.3); /* #658DC1 */
+  --border: oklch(0.938 0.010 252.8); /* #E6EBF1 */
+  --input: oklch(0.662 0.031 256.5); /* #8794A6 */
   --ring: oklch(0.531 0.118 255.7); /* #3A6DAF */
   --chart-1: oklch(0.531 0.118 255.7); /* #3A6DAF */
   --chart-2: oklch(0.694 0.152 51.2); /* #E57D37 */
@@ -112,7 +112,7 @@
   --sidebar-primary-foreground: oklch(1.000 0.000 0); /* #FFFFFF */
   --sidebar-accent: oklch(0.956 0.013 255.5); /* #EBF1F9 */
   --sidebar-accent-foreground: oklch(0.282 0.033 257.7); /* #1F2A3A */
-  --sidebar-border: oklch(0.908 0.024 254.0); /* #D6E2F1 */
+  --sidebar-border: oklch(0.938 0.010 252.8); /* #E6EBF1 */
   --sidebar-ring: oklch(0.531 0.118 255.7); /* #3A6DAF */
   --radius: 1rem;
 }

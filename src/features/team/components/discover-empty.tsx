@@ -14,7 +14,7 @@ export const DiscoverEmpty = ({ onReset }: DiscoverEmptyProps) => {
 
   return (
     <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed bg-card px-6 py-12 text-center animate-rise">
-      <div className="flex size-14 items-center justify-center rounded-full bg-accent text-brand">
+      <div className="flex size-14 items-center justify-center rounded-full bg-spark-soft text-spark-strong">
         <Sparkles className="size-7" aria-hidden />
       </div>
       <div>

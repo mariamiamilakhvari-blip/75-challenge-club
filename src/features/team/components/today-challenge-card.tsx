@@ -55,9 +55,7 @@ export const TodayChallengeCard = ({ row, todayIndex, members, latest, onOpen }:
         className="flex w-full flex-col gap-3 rounded-2xl bg-card p-4 text-left shadow-sm transition-transform active:scale-98"
       >
         <span className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent" aria-hidden>
-            <ChallengeIcon challengeKey={row.key} />
-          </span>
+          <ChallengeIcon challengeKey={row.key} className="size-10" />
           <span className="min-w-0 flex-1 pt-0.5">
             <span className="flex items-start gap-1.5">
               <span className="line-clamp-2 font-semibold leading-snug">{title}</span>
@@ -81,7 +79,7 @@ export const TodayChallengeCard = ({ row, todayIndex, members, latest, onOpen }:
               <MemberAvatar key={m.userId} name={nameOf(m.userId)} status={m.status} />
             ))}
           </span>
-          <span className={cn('font-mono text-sm font-semibold', allDone ? 'text-primary-strong' : 'text-muted-foreground')}>
+          <span className={cn('font-mono text-sm font-semibold', allDone ? 'text-success-strong' : 'text-muted-foreground')}>
             {done}/{total}
           </span>
         </span>

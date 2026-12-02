@@ -68,7 +68,7 @@ export const HomePage = () => {
                   key={item.step}
                   className={cn('animate-rise flex gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm', STAGGER[index])}
                 >
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-brand">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-spark-soft text-spark-strong">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>

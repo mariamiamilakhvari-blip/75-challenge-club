@@ -40,10 +40,10 @@ export const DayCounter = ({
   const percent = Math.round((day / CHALLENGE_LENGTH_DAYS) * 100);
 
   return (
-    <Card className="gap-4 rounded-2xl border-0 bg-accent px-6 py-6 shadow-none animate-rise animate-rise-1">
+    <Card className="gap-4 rounded-2xl border-0 bg-spark-soft px-6 py-6 shadow-none animate-rise animate-rise-1">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary-strong">{t('common.day')}</p>
+          <p className="text-sm font-semibold uppercase tracking-wide text-spark-text">{t('common.day')}</p>
           <p className="font-mono text-7xl font-bold leading-none text-spark-strong">{day}</p>
         </div>
         <div className="flex flex-col items-end gap-2">
@@ -56,7 +56,12 @@ export const DayCounter = ({
           </p>
         </div>
       </div>
-      <Progress value={percent} aria-label={t('common.dayOfTotal', { day, total: CHALLENGE_LENGTH_DAYS })} className="h-3" />
+      <Progress
+        value={percent}
+        aria-label={t('common.dayOfTotal', { day, total: CHALLENGE_LENGTH_DAYS })}
+        className="h-3 bg-card"
+        indicatorClassName="bg-spark"
+      />
       {completed && (
         <div className="flex items-center gap-2 rounded-xl bg-success-soft px-4 py-3 text-sm font-bold text-success-strong">
           <Trophy className="size-4" />

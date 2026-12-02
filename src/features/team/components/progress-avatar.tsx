@@ -32,7 +32,7 @@ export const ProgressAvatar = ({ name, done, total, highlight = false }: Progres
       <span
         className={cn(
           'flex size-12 items-center justify-center rounded-full text-base font-bold',
-          highlight ? 'bg-primary text-primary-foreground' : 'bg-accent text-primary-strong'
+          highlight ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'
         )}
       >
         {initials(name)}

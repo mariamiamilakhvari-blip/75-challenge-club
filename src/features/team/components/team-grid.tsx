@@ -61,7 +61,7 @@ export const TeamGrid = ({ rows, members, todayIndex, onOpenChallenge, onOpenCel
                       onClick={() => onOpenChallenge(row.key)}
                       className="flex w-full items-center gap-2 py-2.5 pr-1 pl-3 text-left transition-colors hover:bg-muted/50 active:bg-muted"
                     >
-                      <ChallengeIcon challengeKey={row.key} />
+                      <ChallengeIcon challengeKey={row.key} size="sm" />
                       <span className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug">{title}</span>
                       {needsVote && <span className="size-2 shrink-0 rounded-full bg-spark" aria-label={t('team.grid.voteNeeded')} />}
                     </button>

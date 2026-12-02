@@ -33,11 +33,19 @@ const ICONS: Record<ChallengeIconId, LucideIcon> = {
 
 type ChallengeIconProps = {
   challengeKey: string;
+  // sm: chips, grid rows and sheet titles · md: lists and cards
+  size?: 'sm' | 'md';
   className?: string;
 };
 
-// one look everywhere: size-5, stroke 2, blue (brand) by default
-export const ChallengeIcon = ({ challengeKey, className }: ChallengeIconProps) => {
+const CIRCLE_SIZE = { sm: 'size-7', md: 'size-9' } as const;
+
+// one look everywhere: orange icon (stroke 2) inside a light orange circle
+export const ChallengeIcon = ({ challengeKey, size = 'md', className }: ChallengeIconProps) => {
   const Icon = ICONS[challengeIconId(challengeKey)];
-  return <Icon aria-hidden="true" strokeWidth={2} className={cn('size-5 shrink-0 text-brand', className)} />;
+  return (
+    <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-full bg-spark-soft', CIRCLE_SIZE[size], className)}>
+      <Icon strokeWidth={2} className={cn('shrink-0 text-spark', size === 'sm' ? 'size-4' : 'size-5')} />
+    </span>
+  );
 };

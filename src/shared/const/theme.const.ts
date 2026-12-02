@@ -5,9 +5,12 @@ export const PALETTE = {
   blue: '#3A6DAF',
   blueHover: '#2E5A92',
   blueTint: '#EBF1F9',
-  blueBorder: '#D6E2F1',
-  // "not yet" outlines and input borders (3:1)
   blueOutline: '#658DC1',
+  // calm neutrals: panels, inputs, "not yet" avatars, inactive borders
+  calm: '#EEF2F7',
+  border: '#E6EBF1',
+  // "not yet" outlines and input borders (3:1)
+  outline: '#8794A6',
   orange: '#E57D37',
   // Day number, orange icons (3:1 on white and the blue tint)
   orangeStrong: '#D07232',

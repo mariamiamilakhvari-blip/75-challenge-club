@@ -17,8 +17,8 @@ export const BonusBadges = ({ badges, className }: BonusBadgesProps) => {
     <ul className={cn('flex flex-wrap gap-2', className)} aria-label={t('badges')}>
       {badges.map((badge) => (
         <li key={badge.key} className="flex items-center gap-2 rounded-full border border-border bg-card py-1 pr-3 pl-1 text-xs font-semibold">
-          <span className="flex size-8 items-center justify-center rounded-full bg-success-soft">
-            <BonusIcon icon={badge.icon} className="text-success-strong" />
+          <span className="flex size-8 items-center justify-center rounded-full bg-spark-soft">
+            <BonusIcon icon={badge.icon} />
           </span>
           {badge.title}
         </li>

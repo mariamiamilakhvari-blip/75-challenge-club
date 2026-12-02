@@ -28,7 +28,7 @@ export const CellSheet = ({ row, dayIndex, members, onClose }: CellSheetProps) =
       <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-3xl pb-8">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2 text-xl font-extrabold">
-            {row && <ChallengeIcon challengeKey={row.key} />}
+            {row && <ChallengeIcon challengeKey={row.key} size="sm" />}
             {row ? text.title(row.key, row.title) : ''}
           </SheetTitle>
           <SheetDescription>
