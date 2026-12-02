@@ -244,9 +244,9 @@
     "use": "{noun, select, drink {Use monthly drink} other {Use monthly cheat}}",
     "available": "{noun, select, drink {Drink available this month} other {Cheat available this month}}",
     "used": "{noun, select, drink {Drink used this month — another one resets your counter} other {Cheat used this month — another one resets your counter}}",
-    "extra": "{noun, select, drink {Extra drink logged — your counter restarts at Day 1 tomorrow} other {Extra cheat logged — your counter restarts at Day 1 tomorrow}}",
+    "extra": "{noun, select, drink {Extra drink logged — the challenge starts over from Day 1 tomorrow} other {Extra cheat logged — the challenge starts over from Day 1 tomorrow}}",
     "dialogTitle": "{noun, select, drink {Use another drink?} other {Use another cheat?}}",
-    "dialogDescription": "This is your 2nd exception this month. It counts as a miss and your counter will restart at Day 1 tomorrow.",
+    "dialogDescription": "This is your 2nd exception this month. It counts as a miss and the challenge will start over from Day 1 tomorrow.",
     "stayClean": "Stay clean",
     "logAnyway": "Log it anyway"
   },
@@ -340,7 +340,7 @@
   },
   "today": {
     "title": "Today",
-    "rule": "Miss a scheduled challenge by midnight and your counter restarts at Day 1",
+    "rule": "Miss a scheduled challenge by midnight and the challenge starts over from Day 1",
     "loadFailed": "Could not load today.",
     "checkInFailed": "Could not save that check-in. Try again.",
     "uncheckFailed": "Could not undo that check-in. Try again.",
