@@ -4,7 +4,7 @@
     "pages": {
       "home": {
         "title": "75 Challenge Club — 75 days, your habits, your team",
-        "description": "Pick the habits you want to build, match with people on the same schedule, and keep each other going until day 75."
+        "description": "Pick the habits you want to build, match with people on the same schedule, and take on the 75-day challenge together."
       },
       "signIn": {
         "title": "Sign in",
@@ -87,7 +87,7 @@
     "titleLead": "75 days",
     "titleMiddle": "Your habits",
     "titleAccent": "Your team",
-    "description": "Pick the habits you want to build, match with people on the same schedule, and keep each other going until day 75.",
+    "description": "Pick the habits you want to build, match with people on the same schedule, and take on the 75-day challenge together.",
     "signUpFree": "Sign up — it's free",
     "haveAccount": "I already have an account",
     "howItWorks": "How it works",
@@ -99,11 +99,11 @@
       },
       "team": {
         "title": "Find your team",
-        "description": "Swipe through people with overlapping habits and form a crew of up to 6."
+        "description": "Find people with similar habits and form a team of up to 6."
       },
       "checkin": {
         "title": "Check in daily",
-        "description": "Tick off today, cheer teammates on, and watch your streak climb to 75."
+        "description": "Tick off today's completed challenge, cheer teammates on, and watch how you grow together over 75 days."
       }
     }
   },
