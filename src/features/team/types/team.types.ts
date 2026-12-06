@@ -1,6 +1,6 @@
 import { BonusBadge, TeamBonus } from '@/features/bonus/types/bonus.types';
 import { PublicJourneyPhoto } from '@/features/journey/types/journey.types';
-import { UserChallenge } from '@/features/profile/types/profile.types';
+import { Profile, UserChallenge } from '@/features/profile/types/profile.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 import { MatchLabel, SharedChallenge } from '@/shared/utils/match';
 import { PlanDetails } from '@/shared/utils/plan-rules';
@@ -157,3 +157,24 @@ export type TeamBoard = {
 };
 
 export type BoardView = 'today' | 'week';
+
+export type InviteLink = {
+  code: string;
+  url: string;
+};
+
+// what a friend sees on /invite/{code}
+export type InvitePreview = {
+  code: string;
+  inviterName: string;
+  // the inviter's team (or just the inviter when they have no team yet)
+  members: { id: string; name: string }[];
+  hasTeam: boolean;
+  full: boolean;
+};
+
+// joined: in the inviter's team now · full: team was 6/6 · own: opened their own link
+export type InviteOutcome = 'joined' | 'full' | 'own';
+
+// publish response: the profile plus how a remembered invite was settled and where to go next
+export type PublishResult = Profile & { invite: InviteOutcome | null; next: string };

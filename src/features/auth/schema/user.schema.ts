@@ -37,6 +37,8 @@ const UserSchema = new Schema(
     streakStart: { type: String, required: false, default: '' },
     lastEvaluated: { type: String, required: false, default: '' },
     skipped: { type: [Schema.Types.ObjectId], required: true, default: [] },
+    // personal invite link code (/invite/{code}); created the first time the user opens "Invite a friend"
+    inviteCode: { type: String, required: false, index: { unique: true, sparse: true } },
     // Profile → Settings → Celebrations (confetti, day-complete card, milestone screens)
     celebrations: { type: Boolean, required: false, default: true },
     milestonesSeen: { type: [SeenMilestoneSchema], required: true, default: [] },

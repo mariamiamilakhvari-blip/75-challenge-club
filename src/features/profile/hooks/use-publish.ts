@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { useProfileStore } from '@/features/profile/hooks/useProfileStore';
-import { Profile } from '@/features/profile/types/profile.types';
+import { PublishResult } from '@/features/team/types/team.types';
 import { http } from '@/shared/lib/http';
 
 // API error code → message key (picker.*)
@@ -17,11 +17,11 @@ export const usePublish = () => {
   const [publishing, setPublishing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const publish = async (): Promise<Profile | null> => {
+  const publish = async (): Promise<PublishResult | null> => {
     setPublishing(true);
     setError(null);
     try {
-      const data = await http.post<Profile>('/profile/publish');
+      const data = await http.post<PublishResult>('/profile/publish');
       setProfile(data);
       return data;
     } catch (err) {

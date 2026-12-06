@@ -122,7 +122,8 @@ export const ChallengePicker = () => {
       return;
     }
     const result = await publish();
-    if (result) router.push('/discover');
+    // /team when an invite put them in a team, /discover otherwise (with a note if that team was full)
+    if (result) router.push(result.next);
   };
 
   if (loading && !profile) {

@@ -2,6 +2,7 @@ import { Compass, Users } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
+import { InviteButton } from '@/features/team/components/invite-button';
 import { Button } from '@/shared/components/ui/button';
 
 export const NoTeamState = () => {
@@ -22,6 +23,7 @@ export const NoTeamState = () => {
           {t('cta')}
         </Link>
       </Button>
+      <InviteButton variant="outline" />
     </div>
   );
 };

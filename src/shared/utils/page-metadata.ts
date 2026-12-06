@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 
 import type { Metadata } from 'next';
 
-export type MetadataPage = 'home' | 'signIn' | 'signUp' | 'onboarding' | 'today' | 'team' | 'discover' | 'profile' | 'plans' | 'offline';
+export type MetadataPage = 'home' | 'signIn' | 'signUp' | 'onboarding' | 'today' | 'team' | 'discover' | 'profile' | 'plans' | 'offline' | 'invite';
 
 /** Title + description for a page in the visitor's language (messages → meta.pages.<page>). */
 export async function pageMetadata(page: MetadataPage): Promise<Metadata> {

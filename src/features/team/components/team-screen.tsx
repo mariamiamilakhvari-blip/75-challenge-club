@@ -8,6 +8,7 @@ import { BoardViewToggle } from '@/features/team/components/board-view-toggle';
 import { CellSheet } from '@/features/team/components/cell-sheet';
 import { ChallengeSheet } from '@/features/team/components/challenge-sheet';
 import { DayCompleteNotes } from '@/features/team/components/day-complete-notes';
+import { InviteButton } from '@/features/team/components/invite-button';
 import { LeaveTeamButton } from '@/features/team/components/leave-team-button';
 import { MemberDaySheet } from '@/features/team/components/member-day-sheet';
 import { NoTeamState } from '@/features/team/components/no-team-state';
@@ -70,6 +71,7 @@ export const TeamScreen = () => {
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} onSelect={setViewingMember} />
         <TeamNews news={board.news} />
+        {board.members.length < MAX_TEAM_SIZE && <InviteButton variant="outline" className="w-full" />}
         <DayCompleteNotes members={board.members} />
         {board.teamBadges.length > 0 && <TeamBadges badges={board.teamBadges} />}
         {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}

@@ -50,6 +50,17 @@ export const profileRepository = {
     await UserModel.updateMany({ _id: { $in: ids } }, { $set: { teamId } });
   },
 
+  async findByInviteCode(code: string): Promise<UserDocument | null> {
+    await mongo.connect();
+    return UserModel.findOne({ inviteCode: code }).lean<UserDocument>().exec();
+  },
+
+  // sets the code only if the user has none yet (two tabs opening the sheet keep one code)
+  async setInviteCodeIfMissing(id: string, code: string): Promise<void> {
+    await mongo.connect();
+    await UserModel.updateOne({ _id: id, inviteCode: { $exists: false } }, { $set: { inviteCode: code } });
+  },
+
   async addSkipped(id: string, skippedId: string): Promise<void> {
     await mongo.connect();
     await UserModel.updateOne({ _id: id }, { $addToSet: { skipped: skippedId } });

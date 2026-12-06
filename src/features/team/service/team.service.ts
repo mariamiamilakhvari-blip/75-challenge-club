@@ -13,7 +13,7 @@ import { subscriptionGuard } from '@/shared/utils/access';
  * bonuses, badges, photos) lives on the user, so nothing else changes. The rest of
  * the team gets a "left" notice; a team with nobody left is deleted.
  */
-async function leaveCurrentTeam(user: UserDocument, teamId: string): Promise<void> {
+export async function leaveCurrentTeam(user: UserDocument, teamId: string): Promise<void> {
   const userId = user._id.toString();
   const team = await teamRepository.findById(teamId);
   await profileRepository.setTeamForUsers([userId], null);
@@ -28,7 +28,7 @@ async function leaveCurrentTeam(user: UserDocument, teamId: string): Promise<voi
   await teamRepository.addEvent(teamId, { kind: 'left', userId, name: user.name, at: new Date() });
 }
 
-async function addToTeam(user: UserDocument, teamId: string): Promise<void> {
+export async function addToTeam(user: UserDocument, teamId: string): Promise<void> {
   const userId = user._id.toString();
   await teamRepository.addMember(teamId, userId);
   await profileRepository.setTeamForUsers([userId], teamId);

@@ -26,6 +26,7 @@ Required env vars (see `.env.example`):
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google OAuth
 - Translations: `messages/ka.json`, `messages/en.json` (see §20)
 - `CLOUDINARY_URL` — Cloudinary (journey photos; server-side signed uploads)
+- `NEXT_PUBLIC_APP_URL` — live site URL for personal invite links (`/invite/{code}`); never localhost
 
 ## Request Flow
 

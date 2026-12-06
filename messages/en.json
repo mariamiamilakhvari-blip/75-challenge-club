@@ -41,6 +41,10 @@
       "offline": {
         "title": "Offline",
         "description": "No internet connection."
+      },
+      "invite": {
+        "title": "You are invited",
+        "description": "A friend invited you to their team on 75 Challenge Club."
       }
     }
   },
@@ -772,11 +776,7 @@
     "empty": {
       "title": "No one else found",
       "text": "No one with your challenges yet. Try later or invite a friend.",
-      "reset": "See skipped people",
-      "invite": "Invite a friend",
-      "inviteText": "Join me on 75 Challenge Club — 75 days, one habit stack, a team that shows up.",
-      "inviteCopied": "Link copied — send it to a friend.",
-      "inviteFailed": "Could not share the link. Try again."
+      "reset": "See skipped people"
     },
     "card": {
       "interests": "Interests",
@@ -796,6 +796,36 @@
       "teamSwipeLabel": "Team with {names}. Swipe right to join, left to skip."
     },
     "bothInTeams": "You're both in teams already"
+  },
+  "invite": {
+    "button": "Invite a friend",
+    "title": "Invite a friend to your team",
+    "description": "Copy your personal link and send it to a friend.",
+    "steps": {
+      "copy": "Copy the link",
+      "send": "Send it to your friend in any app – WhatsApp, Messenger, Viber, Instagram",
+      "join": "When your friend signs up, they join your team automatically"
+    },
+    "linkLabel": "Your invite link",
+    "loading": "Getting your link",
+    "loadFailed": "Could not get your link. Try again.",
+    "retry": "Try again",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "copiedMessage": "Link copied! Now paste it in a message to your friend.",
+    "copyFailed": "Could not copy. Press and hold the link to copy it.",
+    "teamFull": "The team is full – find another team in Discover",
+    "landing": {
+      "invitedYou": "{name} invited you to their team",
+      "membersLabel": "Team members",
+      "newTeam": "You'll start a new team together",
+      "fullHint": "This team is full right now. Sign up anyway and find another team in Discover.",
+      "join": "Join",
+      "joinFailed": "Could not join. Try again.",
+      "invalidTitle": "This invite link doesn't work",
+      "invalidText": "Ask your friend to copy it again, or sign up and find a team in Discover.",
+      "signUp": "Sign up"
+    }
   },
   "ai": {
     "fallbackReasons": {

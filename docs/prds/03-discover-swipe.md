@@ -33,7 +33,7 @@ Similar, not exact. The 5 required challenges are ignored as such (everyone has 
   - **Person card** → neither in a team: new team of two. One in a team: the other joins it if it has space (else "That team just filled up."). Both in different teams: 409 `BOTH_IN_TEAMS` → "You're both in teams already" (ka "ორივე უკვე გუნდში ხართ").
   - Max 6 per team (409 `TEAM_FULL`). Redirect to `/team`.
 - The rest of the team gets a notice on the team board: "{name} joined the team" / "{name} შემოუერთდა გუნდს" (see PRD 04).
-- Empty state (unchanged): "No one else found" + **See skipped people** (reset skips) and **Invite a friend** (share sheet with the app link, else copy).
+- Empty state (unchanged): "No one else found" + **See skipped people** (reset skips) and **Invite a friend** (copy-link sheet with the personal invite link, PRD 13).
 
 ## Progress belongs to the user
 Joining, leaving or switching teams only changes `User.teamId` and `Team.members`. Day (`streakStart`), check-ins, monthly allowances, bonuses, badges and photos are stored per user and are never touched.
