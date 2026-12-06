@@ -11,6 +11,7 @@ import { http } from '@/shared/lib/http';
 const JOIN_ERRORS: Record<string, string> = {
   TEAM_FULL: 'teamFull',
   NOT_FOUND: 'unavailable',
+  BOTH_IN_TEAMS: 'bothInTeams',
 };
 
 export const useSwipeActions = (advance: () => void) => {
@@ -23,7 +24,7 @@ export const useSwipeActions = (advance: () => void) => {
     setMessage(null);
     advance();
     try {
-      await http.post('/discover/skip', { userId: card.id });
+      await http.post('/discover/skip', { kind: card.kind, id: card.id });
     } catch {
       setMessage(t('skipFailed'));
     }
@@ -33,7 +34,8 @@ export const useSwipeActions = (advance: () => void) => {
     setMessage(null);
     setPending(true);
     try {
-      await http.post<{ teamId: string }>('/teams/join', { userId: card.id });
+      // instant: no request to accept — the team exists as soon as this returns
+      await http.post<{ teamId: string }>('/teams/join', { kind: card.kind, id: card.id });
       router.push('/team');
     } catch (err) {
       const code = err instanceof Error ? err.message : 'UNKNOWN';

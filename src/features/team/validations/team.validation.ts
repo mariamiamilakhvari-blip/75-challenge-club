@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
-export const UserIdSchema = z.object({
-  userId: z.string().min(24).max(24),
+// a Discover card: a person (user id) or a team (team id)
+export const DiscoverTargetSchema = z.object({
+  kind: z.enum(['person', 'team']),
+  id: z.string().min(24).max(24),
 });
 
-export type UserIdType = z.infer<typeof UserIdSchema>;
+export type DiscoverTargetType = z.infer<typeof DiscoverTargetSchema>;
 
 export const ObjectIdSchema = z.string().regex(/^[a-f0-9]{24}$/i);

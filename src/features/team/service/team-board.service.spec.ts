@@ -24,7 +24,7 @@ import { syncStreak } from '@/features/profile/service/streak.service';
 import { dayProposalRepository } from '@/features/team/repository/day-proposal.repository';
 import { planRepository } from '@/features/team/repository/plan.repository';
 import { teamRepository } from '@/features/team/repository/team.repository';
-import { cellStatus, getTeamBoardService, weekDatesFor } from '@/features/team/service/team-board.service';
+import { buildNews, cellStatus, getTeamBoardService, weekDatesFor } from '@/features/team/service/team-board.service';
 import { TeamBoard } from '@/features/team/types/team.types';
 
 const oid = (id: string) => ({ toString: () => id });
@@ -194,5 +194,35 @@ describe('getTeamBoardService', () => {
     ]);
     expect(checkInRepository.findByUsersBetween).toHaveBeenCalledWith(['me', 'mate'], '2026-11-01', '2026-11-29');
     expect(planRepository.findByTeamSince).toHaveBeenCalledWith('T', new Date('2026-11-18T12:00:00Z'));
+  });
+});
+
+describe('buildNews', () => {
+  const now = new Date('2026-11-25T12:00:00Z');
+  const ev = (id: string, kind: 'joined' | 'left', userId: string, at: string) => ({
+    _id: { toString: () => id },
+    kind,
+    userId: { toString: () => userId },
+    name: `N-${userId}`,
+    at: new Date(at),
+  });
+
+  it("shows others' recent joins and leaves, newest first, never the viewer's own", () => {
+    const team = {
+      events: [
+        ev('e1', 'joined', 'a', '2026-11-01T10:00:00Z'), // older than 14 days
+        ev('e2', 'joined', 'b', '2026-11-20T10:00:00Z'),
+        ev('e3', 'joined', 'me', '2026-11-21T10:00:00Z'),
+        ev('e4', 'left', 'c', '2026-11-24T10:00:00Z'),
+      ],
+    } as never;
+    expect(buildNews(team, 'me', now)).toEqual([
+      { id: 'e4', kind: 'left', name: 'N-c', at: '2026-11-24T10:00:00.000Z' },
+      { id: 'e2', kind: 'joined', name: 'N-b', at: '2026-11-20T10:00:00.000Z' },
+    ]);
+  });
+
+  it('handles teams without events', () => {
+    expect(buildNews({} as never, 'me', now)).toEqual([]);
   });
 });

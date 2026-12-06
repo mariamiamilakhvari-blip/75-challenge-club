@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type PointerEvent, useRef, useState } from 'react';
 
-import { ProfileCard } from '@/features/team/components/profile-card';
+import { DiscoverCardView } from '@/features/team/components/discover-card-view';
 import { DiscoverCard } from '@/features/team/types/team.types';
 import { Button } from '@/shared/components/ui/button';
 import { cn } from '@/shared/lib/utils';
@@ -82,13 +82,17 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
     <div className="flex flex-col gap-5">
       <div className="relative overflow-x-clip py-2">
         {next && (
-          <div className="pointer-events-none absolute inset-x-0 top-2 scale-95 opacity-50" aria-hidden>
-            <ProfileCard card={next} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-2 top-2 scale-95 overflow-hidden rounded-2xl opacity-50" aria-hidden>
+            <DiscoverCardView card={next} />
           </div>
         )}
         <div
           role="group"
-          aria-label={t('swipeLabel', { name: card.name })}
+          aria-label={
+            card.kind === 'team'
+              ? t('teamSwipeLabel', { names: card.members.map((m) => m.name).join(', ') })
+              : t('swipeLabel', { name: card.name })
+          }
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
@@ -99,7 +103,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
             motionClass
           )}
         >
-          <ProfileCard card={card} />
+          <DiscoverCardView card={card} />
           <span
             className={cn(
               'pointer-events-none absolute left-5 top-5 -rotate-12 rounded-lg border-4 border-brand px-3 py-1',
@@ -125,7 +129,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
 
       <div className="grid grid-cols-2 gap-3 animate-rise animate-rise-2">
         <Button variant="outline" size="lg" className="h-14 rounded-full text-base" onClick={() => commit('left')} disabled={locked}>
-          <X className="size-5" aria-hidden />
+          <X className="size-5 shrink-0" aria-hidden />
           {t('skip')}
         </Button>
         <Button
@@ -134,7 +138,7 @@ export const SwipeDeck = ({ card, next, disabled, onSkip, onJoin }: SwipeDeckPro
           onClick={() => commit('right')}
           disabled={locked}
         >
-          <Check className="size-5" aria-hidden />
+          <Check className="size-5 shrink-0" aria-hidden />
           {t('join')}
         </Button>
       </div>

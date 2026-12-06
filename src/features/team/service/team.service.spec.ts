@@ -14,6 +14,7 @@ vi.mock('@/features/team/repository/team.repository', () => ({
     create: vi.fn(),
     addMember: vi.fn(),
     removeMember: vi.fn(),
+    addEvent: vi.fn(),
     deleteById: vi.fn(),
   },
 }));
@@ -31,7 +32,7 @@ import { checkInRepository } from '@/features/checkin/repository/checkin.reposit
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { teamRepository } from '@/features/team/repository/team.repository';
 
-import { joinTeamService, leaveTeamService, loadTeamContext, toggleJoinService } from './team.service';
+import { joinService, leaveTeamService, loadTeamContext, toggleJoinService } from './team.service';
 
 const mockProfile = vi.mocked(profileRepository);
 const mockTeam = vi.mocked(teamRepository);
@@ -53,40 +54,107 @@ function fakeUser(id: string, teamId: string | null, challenges: { key: string; 
 
 const team = (id: string, members: string[]) => ({ _id: oid(id), members: members.map(oid) }) as never;
 
-describe('joinTeamService', () => {
+const person = (id: string) => ({ kind: 'person' as const, id });
+const teamTarget = (id: string) => ({ kind: 'team' as const, id });
+
+describe('joinService — team card', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('returns 409 TEAM_FULL when target team has 6 members', async () => {
-    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', 'T'));
+  it('joins the team at once and tells the others', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['a', 'b', 'c']));
+    const result = await joinService('me', teamTarget('T'));
+    expect(result).toEqual({ data: { teamId: 'T' }, status: 200 });
+    expect(mockTeam.addMember).toHaveBeenCalledWith('T', 'me');
+    expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['me'], 'T');
+    expect(mockTeam.addEvent).toHaveBeenCalledWith('T', expect.objectContaining({ kind: 'joined', userId: 'me', name: 'me' }));
+  });
+
+  it('refuses a full team (6/6)', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null));
     mockTeam.findById.mockResolvedValueOnce(team('T', ['a', 'b', 'c', 'd', 'e', 'f']));
-    const result = await joinTeamService('me', 't');
-    expect(result).toEqual({ data: { error: 'TEAM_FULL' }, status: 409 });
+    expect(await joinService('me', teamTarget('T'))).toEqual({ data: { error: 'TEAM_FULL' }, status: 409 });
     expect(mockTeam.addMember).not.toHaveBeenCalled();
   });
 
-  it('returns 404 when target is unpublished', async () => {
-    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', null, [], false));
-    expect((await joinTeamService('me', 't')).status).toBe(404);
+  it('switches teams: leaves the old one (others get "left") and keeps the old team for the rest', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'OLD'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['x'])).mockResolvedValueOnce(team('OLD', ['me', 'buddy']));
+    const result = await joinService('me', teamTarget('T'));
+    expect(mockTeam.removeMember).toHaveBeenCalledWith('OLD', 'me');
+    expect(mockTeam.deleteById).not.toHaveBeenCalled();
+    expect(mockTeam.addEvent).toHaveBeenCalledWith('OLD', expect.objectContaining({ kind: 'left', userId: 'me' }));
+    expect(mockTeam.addMember).toHaveBeenCalledWith('T', 'me');
+    expect(result.data).toEqual({ teamId: 'T' });
   });
 
-  it('creates a new team when target is solo', async () => {
+  it('never touches the user\'s own progress', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'OLD'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['x'])).mockResolvedValueOnce(team('OLD', ['me', 'buddy']));
+    await joinService('me', teamTarget('T'));
+    // the only profile write is the team link; Day/streak/check-ins have no write path here
+    // (the mocked repository offers no updateById, so any such write would throw)
+    for (const call of mockProfile.setTeamForUsers.mock.calls) expect(call[0]).toEqual(['me']);
+  });
+
+  it('returns 404 for a team that no longer exists', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null));
+    mockTeam.findById.mockResolvedValueOnce(null);
+    expect((await joinService('me', teamTarget('T'))).status).toBe(404);
+  });
+});
+
+describe('joinService — person card', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('creates a new team when neither has one', async () => {
     mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', null));
     mockTeam.create.mockResolvedValueOnce('NEW');
-    const result = await joinTeamService('me', 't');
+    const result = await joinService('me', person('t'));
     expect(mockTeam.create).toHaveBeenCalledWith(['t', 'me']);
     expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['t', 'me'], 'NEW');
+    expect(mockTeam.addEvent).toHaveBeenCalledWith('NEW', expect.objectContaining({ kind: 'joined', userId: 'me' }));
     expect(result).toEqual({ data: { teamId: 'NEW' }, status: 200 });
   });
 
-  it('leaves old team (deleting it when one member remains) and joins target team', async () => {
-    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'OLD')).mockResolvedValueOnce(fakeUser('t', 'T'));
-    mockTeam.findById.mockResolvedValueOnce(team('T', ['t', 'x'])).mockResolvedValueOnce(team('OLD', ['me', 'buddy']));
-    const result = await joinTeamService('me', 't');
-    expect(mockTeam.deleteById).toHaveBeenCalledWith('OLD');
-    expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['me', 'buddy'], null);
+  it('joins their team when only they have one', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', 'T'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['t', 'x']));
+    const result = await joinService('me', person('t'));
     expect(mockTeam.addMember).toHaveBeenCalledWith('T', 'me');
-    expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['me'], 'T');
     expect(result.data).toEqual({ teamId: 'T' });
+  });
+
+  it('brings them into my team when only I have one', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'MINE')).mockResolvedValueOnce(fakeUser('t', null));
+    mockTeam.findById.mockResolvedValueOnce(team('MINE', ['me', 'y']));
+    const result = await joinService('me', person('t'));
+    expect(mockTeam.addMember).toHaveBeenCalledWith('MINE', 't');
+    expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['t'], 'MINE');
+    expect(mockTeam.addEvent).toHaveBeenCalledWith('MINE', expect.objectContaining({ kind: 'joined', userId: 't', name: 't' }));
+    expect(result.data).toEqual({ teamId: 'MINE' });
+  });
+
+  it('refuses when both are in different teams', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'A')).mockResolvedValueOnce(fakeUser('t', 'B'));
+    expect(await joinService('me', person('t'))).toEqual({ data: { error: 'BOTH_IN_TEAMS' }, status: 409 });
+    expect(mockTeam.addMember).not.toHaveBeenCalled();
+  });
+
+  it('refuses when the team with space is actually full', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', 'T'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['a', 'b', 'c', 'd', 'e', 'f']));
+    expect(await joinService('me', person('t'))).toEqual({ data: { error: 'TEAM_FULL' }, status: 409 });
+  });
+
+  it('returns 404 when the person is unpublished', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null)).mockResolvedValueOnce(fakeUser('t', null, [], false));
+    expect((await joinService('me', person('t'))).status).toBe(404);
+  });
+
+  it('rejects teaming up with yourself', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', null));
+    expect((await joinService('me', person('me'))).status).toBe(400);
   });
 });
 
@@ -98,14 +166,31 @@ describe('leaveTeamService', () => {
     expect(await leaveTeamService('me')).toEqual({ data: { error: 'NO_TEAM' }, status: 404 });
   });
 
-  it('removes member when team keeps 2+ members', async () => {
+  it('removes the member and tells the rest of the team', async () => {
     mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'T'));
     mockTeam.findById.mockResolvedValueOnce(team('T', ['me', 'a', 'b']));
     const result = await leaveTeamService('me');
     expect(mockTeam.removeMember).toHaveBeenCalledWith('T', 'me');
+    expect(mockTeam.addEvent).toHaveBeenCalledWith('T', expect.objectContaining({ kind: 'left', userId: 'me', name: 'me' }));
     expect(mockTeam.deleteById).not.toHaveBeenCalled();
     expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['me'], null);
     expect(result.status).toBe(200);
+  });
+
+  it('keeps a team of one so the last member still sees who left', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'T'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['me', 'a']));
+    await leaveTeamService('me');
+    expect(mockTeam.deleteById).not.toHaveBeenCalled();
+    expect(mockProfile.setTeamForUsers).toHaveBeenCalledWith(['me'], null);
+  });
+
+  it('deletes the team when nobody is left', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser('me', 'T'));
+    mockTeam.findById.mockResolvedValueOnce(team('T', ['me']));
+    await leaveTeamService('me');
+    expect(mockTeam.deleteById).toHaveBeenCalledWith('T');
+    expect(mockTeam.addEvent).not.toHaveBeenCalled();
   });
 });
 

@@ -25,7 +25,7 @@ const mockValidate = vi.mocked(validateBody);
 const TARGET = 'b'.repeat(24);
 
 function makeRequest() {
-  return new NextRequest('http://localhost/api/discover/skip', { method: 'POST', body: JSON.stringify({ userId: TARGET }) });
+  return new NextRequest('http://localhost/api/discover/skip', { method: 'POST', body: JSON.stringify({ kind: 'person', id: TARGET }) });
 }
 
 describe('POST /api/discover/skip', () => {
@@ -44,7 +44,7 @@ describe('POST /api/discover/skip', () => {
 
   it('passes service errors through', async () => {
     mockSession.currentUserId.mockResolvedValueOnce('me');
-    mockValidate.mockResolvedValueOnce({ data: { userId: TARGET } });
+    mockValidate.mockResolvedValueOnce({ data: { kind: 'person', id: TARGET } });
     mockService.mockResolvedValueOnce({ data: { error: 'INVALID_TARGET' }, status: 400 });
     expect((await POST(makeRequest())).status).toBe(400);
     expect(mockService).toHaveBeenCalledWith('me', TARGET);
@@ -52,7 +52,7 @@ describe('POST /api/discover/skip', () => {
 
   it('returns skipped on success', async () => {
     mockSession.currentUserId.mockResolvedValueOnce('me');
-    mockValidate.mockResolvedValueOnce({ data: { userId: TARGET } });
+    mockValidate.mockResolvedValueOnce({ data: { kind: 'person', id: TARGET } });
     mockService.mockResolvedValueOnce({ data: { skipped: true }, status: 200 });
     const res = await POST(makeRequest());
     expect(await res.json()).toEqual({ skipped: true });

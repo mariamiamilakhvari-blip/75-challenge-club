@@ -39,6 +39,7 @@ export const TeamHeader = ({ members, onSelect }: TeamHeaderProps) => {
                 )}
               </span>
               <span className="w-full truncate text-sm font-semibold">{name}</span>
+              <span className="font-mono text-xs font-bold text-spark-text">{t('common.dayN', { day: m.day })}</span>
               <span className={cn('font-mono text-xs', complete ? 'font-semibold text-success-strong' : 'text-muted-foreground')}>
                 {t('team.header.today', { done: m.todayDone, total: m.todayTotal })}
               </span>

@@ -4,8 +4,14 @@
 See what the team does together this week, plan together, and agree on shared days.
 
 ## Header
-- Each member: avatar (initials) inside a **progress ring** (blue, green when complete), name ("You" for the viewer) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
+- Each member: avatar (initials) inside a **progress ring** (blue, green when complete), name ("You" for the viewer), their own **Day N** (orange, never affected by team changes) and **today's progress** ("3/5 today", own timezone, monthly allowance counts as done). Scrolls sideways for 5–6 members.
 - Tap an avatar → member's day sheet: Day N, today's progress, their shared challenges scheduled today (Done / Not yet + check-in comment) and their public journey photos.
+
+## Team news
+- Under the header: the last 14 days of joins and leaves by others (max 5, newest first): "{name} joined the team" / "{name} შემოუერთდა გუნდს" (UserPlus icon), "{name} left the team" / "{name} გავიდა გუნდიდან" (UserMinus icon), with the date. Stored on `Team.events`; the viewer's own events are not shown.
+
+## Leave team
+- "Leave team" / "გუნდიდან გასვლა" at the bottom, with a confirm dialog. The user keeps their Day and all progress and can join another team from Discover. The rest of the team sees "{name} left the team"; a team keeps going with one member and is deleted only when nobody is left.
 
 ## Board — toggle "Today" (default) | "This week"
 - Rows = challenges ALL members share. Title uses the preset title in the viewer's language, with a preset Lucide icon (`CHALLENGE_ICON` ids in `challenge.const.ts`, rendered by `<ChallengeIcon>` in `src/shared/components/ui/challenge-icon.tsx`). Titles wrap to 2 lines, never truncated to one.
@@ -45,7 +51,7 @@ See what the team does together this week, plan together, and agree on shared da
 - Accept → member's personal days for that challenge become the shared days (streak is synced first so past days are judged under the old schedule). Decline → recorded, schedule unchanged. Members can change their answer.
 
 ## API
-- `GET /api/teams/me` → `TeamBoard` (members with todayDone/todayTotal, grid rows with cells + proposal, weekDates, comments, plans) or 404 `NO_TEAM`.
+- `GET /api/teams/me` → `TeamBoard` (members with day/todayDone/todayTotal, news, grid rows with cells + proposal, weekDates, comments, plans) or 404 `NO_TEAM`.
 - `POST /api/teams/plans` `{challengeKey, place?, when?, activity?, book?, author?, note?}` → 201 · 400 `MISSING_FIELDS` / `NOT_YOUR_CHALLENGE`.
 - `DELETE /api/teams/plans/:id` (author only).
 - `POST /api/teams/plans/:id/replies` `{text}`.

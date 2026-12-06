@@ -15,6 +15,7 @@ import { PlanFeed } from '@/features/team/components/plan-feed';
 import { SharedEmpty } from '@/features/team/components/shared-empty';
 import { TeamGrid } from '@/features/team/components/team-grid';
 import { TeamHeader } from '@/features/team/components/team-header';
+import { TeamNews } from '@/features/team/components/team-news';
 import { TodayBoard } from '@/features/team/components/today-board';
 import { useDayProposalActions } from '@/features/team/hooks/use-day-proposal-actions';
 import { usePlanActions } from '@/features/team/hooks/use-plan-actions';
@@ -68,6 +69,7 @@ export const TeamScreen = () => {
       <PageHeader title={t('team.title')} subtitle={t('team.members', { count: board.members.length, max: MAX_TEAM_SIZE })} />
       <div className="flex flex-col gap-8">
         <TeamHeader members={board.members} onSelect={setViewingMember} />
+        <TeamNews news={board.news} />
         <DayCompleteNotes members={board.members} />
         {board.teamBadges.length > 0 && <TeamBadges badges={board.teamBadges} />}
         {board.bonuses.length > 0 && <TeamBonusSection bonuses={board.bonuses} members={board.members} />}

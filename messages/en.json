@@ -607,7 +607,7 @@
     "leave": {
       "button": "Leave team",
       "title": "Leave this team?",
-      "description": "Your streak stays. You can find a new team in Discover anytime.",
+      "description": "You keep your Day and all your progress. You can join another team in Discover anytime.",
       "stay": "Stay",
       "leaving": "Leaving…",
       "failed": "Could not leave the team. Try again."
@@ -616,6 +616,11 @@
       "membersLabel": "Team members",
       "today": "{done}/{total} today",
       "openDay": "See {name}'s day"
+    },
+    "news": {
+      "label": "Team news",
+      "joined": "{name} joined the team",
+      "left": "{name} left the team"
     },
     "grid": {
       "caption": "Who did each shared challenge on each day this week",
@@ -756,13 +761,13 @@
   },
   "discover": {
     "title": "Discover",
-    "subtitle": "Find people who share your challenges",
-    "loadingLabel": "Loading people",
-    "loadFailed": "Could not load people. Try again.",
-    "resetFailed": "Could not reset skipped people.",
+    "subtitle": "People and teams with challenges like yours",
+    "loadingLabel": "Loading matches",
+    "loadFailed": "Could not load matches. Try again.",
+    "resetFailed": "Could not bring back skipped people and teams.",
     "skipFailed": "Could not save that skip.",
     "teamFull": "That team just filled up.",
-    "unavailable": "That person is no longer available.",
+    "unavailable": "That person or team is no longer available.",
     "joinFailed": "Could not join. Try again.",
     "empty": {
       "title": "No one else found",
@@ -774,20 +779,23 @@
       "inviteFailed": "Could not share the link. Try again."
     },
     "card": {
-      "teamOf": "Team of {count}",
-      "solo": "Solo",
-      "overlap": "{challenges, plural, one {# challenge} other {# challenges}} · {days, plural, one {# day} other {# days}} match",
       "interests": "Interests",
-      "challenges": "Challenges",
-      "shared": "Shared"
+      "great": "Great match",
+      "good": "Good match",
+      "sharedTitle": "You share",
+      "nothingShared": "Only the 5 required challenges in common so far",
+      "team": "Team",
+      "membersTitle": "Members"
     },
     "deck": {
       "swipeLabel": "{name}. Swipe right to join, left to skip.",
       "joinStamp": "JOIN",
       "skipStamp": "SKIP",
       "skip": "Skip",
-      "join": "Join"
-    }
+      "join": "Join",
+      "teamSwipeLabel": "Team with {names}. Swipe right to join, left to skip."
+    },
+    "bothInTeams": "You're both in teams already"
   },
   "ai": {
     "fallbackReasons": {

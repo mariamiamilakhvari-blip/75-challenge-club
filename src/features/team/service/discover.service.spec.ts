@@ -4,6 +4,7 @@ vi.mock('@/features/profile/repository/profile.repository', () => ({
   profileRepository: {
     findById: vi.fn(),
     findPublishedExcept: vi.fn(),
+    findByIds: vi.fn(),
     addSkipped: vi.fn(),
     clearSkipped: vi.fn(),
   },
@@ -13,13 +14,19 @@ vi.mock('@/features/team/repository/team.repository', () => ({
   teamRepository: {
     findById: vi.fn(),
     findByIds: vi.fn(),
+    findWithSpaceExcept: vi.fn(),
   },
+}));
+
+vi.mock('@/features/journey/service/journey.service', () => ({
+  publicJourneysFor: vi.fn(async () => new Map()),
 }));
 
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { teamRepository } from '@/features/team/repository/team.repository';
+import { DiscoverCard, PersonCard, TeamCard } from '@/features/team/types/team.types';
 
-import { computeOverlap, getDiscoverDeckService, resetSkipsService, skipService } from './discover.service';
+import { getDiscoverDeckService, resetSkipsService, selectMatches, skipService } from './discover.service';
 
 const mockProfile = vi.mocked(profileRepository);
 const mockTeam = vi.mocked(teamRepository);
@@ -33,6 +40,7 @@ type FakeUserInput = {
   skipped?: string[];
   challenges?: { key: string; days: number[] }[];
   createdAt?: string;
+  streakStart?: string;
   subscriptionStatus?: string;
 };
 
@@ -47,35 +55,40 @@ function fakeUser(input: FakeUserInput) {
     teamId: input.teamId ? oid(input.teamId) : null,
     skipped: (input.skipped ?? []).map(oid),
     challenges: (input.challenges ?? []).map((c) => ({ ...c, title: c.key })),
+    timezone: 'UTC',
+    streakStart: input.streakStart ?? '',
     createdAt: new Date(input.createdAt ?? '2026-01-01'),
     subscriptionStatus: input.subscriptionStatus ?? 'active',
   } as never;
 }
 
-describe('computeOverlap', () => {
-  it('counts shared keys and weekdays scheduled for both', () => {
-    const result = computeOverlap(
-      [
-        { key: 'water', days: [0, 1, 2] },
-        { key: 'read', days: [5] },
-        { key: 'sleep', days: [6] },
-      ],
-      [
-        { key: 'water', days: [1, 2, 3] },
-        { key: 'read', days: [4] },
-      ]
-    );
-    expect(result.sharedChallengeKeys).toEqual(['water', 'read']);
-    expect(result.sharedDays).toBe(2);
-    expect(result.score).toBe(22);
+// the 5 required challenges (water, read, no-junk daily; workout, social scheduled)
+const REQUIRED = (workout: number[], social: number[]) => [
+  { key: 'water', days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'read', days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'no-junk', days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'workout', days: workout },
+  { key: 'social', days: social },
+];
+
+const team = (id: string, members: string[], createdAt = '2026-01-01') =>
+  ({ _id: oid(id), members: members.map(oid), createdAt: new Date(createdAt) }) as never;
+
+describe('selectMatches', () => {
+  const e = (score: number, createdAt = 0) => ({ score, createdAt });
+
+  it('keeps only good matches (50%+) when there are enough, best first', () => {
+    const picked = selectMatches([e(0.5), e(0.9), e(0.2), e(0.6), e(0.7), e(0.55)]);
+    expect(picked.map((x) => x.score)).toEqual([0.9, 0.7, 0.6, 0.55, 0.5]);
   });
 
-  it('returns zero when nothing is shared', () => {
-    expect(computeOverlap([{ key: 'a', days: [0] }], [{ key: 'b', days: [0] }])).toEqual({
-      sharedChallengeKeys: [],
-      sharedDays: 0,
-      score: 0,
-    });
+  it('tops up with the best of the rest when few reach 50%', () => {
+    const picked = selectMatches([e(0.1), e(0.8), e(0.3), e(0.2), e(0.05), e(0.4)]);
+    expect(picked.map((x) => x.score)).toEqual([0.8, 0.4, 0.3, 0.2, 0.1]);
+  });
+
+  it('breaks ties by newest', () => {
+    expect(selectMatches([e(0.5, 1), e(0.5, 3), e(0.5, 2)]).map((x) => x.createdAt)).toEqual([3, 2, 1]);
   });
 });
 
@@ -99,42 +112,67 @@ describe('getDiscoverDeckService', () => {
     expect(mockProfile.findPublishedExcept).not.toHaveBeenCalled();
   });
 
-  it('ignores legacy custom challenges when matching and on the card', async () => {
-    const legacy = { key: 'custom-walk-ab12', days: [0] };
-    mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me', challenges: [{ key: 'water', days: [1] }, legacy] }));
-    mockProfile.findPublishedExcept.mockResolvedValueOnce([fakeUser({ id: 'them', challenges: [{ key: 'water', days: [1] }, legacy] })]);
+  it('shows solo people and teams with space in one list, best match first', async () => {
+    mockProfile.findById.mockResolvedValueOnce(
+      fakeUser({ id: 'me', challenges: [...REQUIRED([0, 2, 4, 5], [5]), { key: 'sleep', days: [0, 1, 2, 3, 4] }, { key: 'meditate', days: [0, 1, 2, 3, 4, 5, 6] }] })
+    );
+    mockProfile.findPublishedExcept.mockResolvedValueOnce([
+      // same optional picks and days → great match
+      fakeUser({ id: 'twin', streakStart: '2026-01-01', challenges: [...REQUIRED([0, 2, 4, 5], [5]), { key: 'sleep', days: [0, 1, 2, 3, 4] }, { key: 'meditate', days: [0, 1, 2, 3, 4, 5, 6] }] }),
+      // nothing optional in common, different days → weak
+      fakeUser({ id: 'far', challenges: [...REQUIRED([1, 3, 5, 6], [0]), { key: 'no-alcohol', days: [0, 1, 2, 3, 4, 5, 6] }] }),
+      // in a team: shown through the team card, not on its own
+      fakeUser({ id: 'member', teamId: 'T1' }),
+    ]);
+    mockTeam.findWithSpaceExcept.mockResolvedValueOnce([team('T1', ['member', 'm2'])]);
+    mockProfile.findByIds.mockResolvedValueOnce([
+      fakeUser({ id: 'member', teamId: 'T1', challenges: [...REQUIRED([0, 2, 4, 6], [5]), { key: 'sleep', days: [0, 1, 2, 3, 4] }] }),
+      fakeUser({ id: 'm2', teamId: 'T1', challenges: [...REQUIRED([0, 2, 4, 5], [5]), { key: 'sleep', days: [0, 1, 2, 3, 6] }] }),
+    ]);
 
     const result = await getDiscoverDeckService('me');
-    const [card] = result.data as { sharedChallengeKeys: string[]; sharedDays: number; challenges: { key: string }[] }[];
-    expect(card.sharedChallengeKeys).toEqual(['water']);
-    expect(card.sharedDays).toBe(1);
-    expect(card.challenges.map((c) => c.key)).toEqual(['water']);
+    const cards = result.data as DiscoverCard[];
+    expect(cards.map((c) => `${c.kind}:${c.id}`)).toEqual(['person:twin', 'team:T1', 'person:far']);
+
+    const twin = cards[0] as PersonCard;
+    expect(twin).toMatchObject({ label: 'great', match: 100 });
+    expect(twin.day).toBeGreaterThan(1);
+    // required daily challenges are never listed as "shared"
+    expect(twin.shared.map((c) => c.key)).toEqual(['workout', 'social', 'sleep', 'meditate']);
+    expect(twin.shared.find((c) => c.key === 'workout')?.days).toEqual([0, 2, 4, 5]);
+
+    const t1 = cards[1] as TeamCard;
+    expect(t1.members.map((m) => m.id)).toEqual(['member', 'm2']);
+    expect(t1.shared.find((c) => c.key === 'sleep')?.days).toEqual([0, 1, 2, 3]);
+    expect(cards[2]).toMatchObject({ label: null });
   });
 
-  it('excludes self, skipped and teammates; drops full teams; ranks by score then newest', async () => {
-    mockProfile.findById.mockResolvedValueOnce(
-      fakeUser({ id: 'me', teamId: 't1', skipped: ['s1'], challenges: [{ key: 'water', days: [0, 1] }, { key: 'read', days: [2] }] })
-    );
-    mockTeam.findById.mockResolvedValueOnce({ _id: oid('t1'), members: [oid('me'), oid('mate')] } as never);
-    mockProfile.findPublishedExcept.mockResolvedValueOnce([
-      fakeUser({ id: 'low', challenges: [{ key: 'water', days: [5] }], createdAt: '2026-03-01' }),
-      fakeUser({ id: 'full', teamId: 't9', challenges: [{ key: 'water', days: [0] }] }),
-      fakeUser({ id: 'high', teamId: 't2', challenges: [{ key: 'water', days: [0] }, { key: 'read', days: [2] }] }),
-      fakeUser({ id: 'tieOld', challenges: [{ key: 'water', days: [6] }], createdAt: '2026-01-01' }),
-    ]);
-    mockTeam.findByIds.mockResolvedValueOnce([
-      { _id: oid('t9'), members: [1, 2, 3, 4, 5, 6].map((n) => oid(`m${n}`)) },
-      { _id: oid('t2'), members: [oid('high'), oid('x')] },
-    ] as never);
+  it('never shows the viewer, their own team, skipped people/teams or full teams', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me', teamId: 'MINE', skipped: ['s1', 'TS'] }));
+    mockProfile.findPublishedExcept.mockResolvedValueOnce([]);
+    mockTeam.findWithSpaceExcept.mockResolvedValueOnce([]);
 
-    const result = await getDiscoverDeckService('me');
+    await getDiscoverDeckService('me');
+    expect(mockProfile.findPublishedExcept).toHaveBeenCalledWith(['me', 's1', 'TS']);
+    expect(mockTeam.findWithSpaceExcept).toHaveBeenCalledWith(['MINE', 's1', 'TS'], 6);
+  });
 
-    expect(mockProfile.findPublishedExcept).toHaveBeenCalledWith(['me', 's1', 'me', 'mate']);
-    expect(result.status).toBe(200);
-    const cards = result.data as { id: string; teamSize: number; sharedChallenges: number; sharedDays: number }[];
-    expect(cards.map((c) => c.id)).toEqual(['high', 'low', 'tieOld']);
-    expect(cards[0]).toMatchObject({ teamSize: 2, sharedChallenges: 2, sharedDays: 2 });
-    expect(cards[1].teamSize).toBe(0);
+  it('skips a team the viewer is listed in even if their profile link is stale', async () => {
+    mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me' }));
+    mockProfile.findPublishedExcept.mockResolvedValueOnce([]);
+    mockTeam.findWithSpaceExcept.mockResolvedValueOnce([team('T', ['me', 'x'])]);
+    mockProfile.findByIds.mockResolvedValueOnce([fakeUser({ id: 'me' }), fakeUser({ id: 'x', teamId: 'T' })]);
+    expect((await getDiscoverDeckService('me')).data).toEqual([]);
+  });
+
+  it('ignores legacy custom challenges when matching', async () => {
+    const legacy = { key: 'custom-walk-ab12', days: [0] };
+    mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me', challenges: [...REQUIRED([0], [1]), legacy] }));
+    mockProfile.findPublishedExcept.mockResolvedValueOnce([fakeUser({ id: 'them', challenges: [...REQUIRED([0], [1]), legacy] })]);
+    mockTeam.findWithSpaceExcept.mockResolvedValueOnce([]);
+
+    const [card] = (await getDiscoverDeckService('me')).data as PersonCard[];
+    expect(card.shared.map((c) => c.key)).toEqual(['workout', 'social']);
   });
 });
 

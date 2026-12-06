@@ -7,6 +7,7 @@ import { profileRepository } from '@/features/profile/repository/profile.reposit
 import { syncStreak } from '@/features/profile/service/streak.service';
 import { dayProposalRepository } from '@/features/team/repository/day-proposal.repository';
 import { DayProposalDocument } from '@/features/team/schema/day-proposal.schema';
+import { TeamDocument } from '@/features/team/schema/team.schema';
 import { toUserChallenges } from '@/features/team/service/discover.service';
 import { buildComments, buildPlans } from '@/features/team/service/team-feed.service';
 import { loadTeamContext } from '@/features/team/service/team.service';
@@ -16,8 +17,10 @@ import {
   TeamBoard,
   TeamGridRow,
   TeamMember,
+  TeamNews,
 } from '@/features/team/types/team.types';
 import { ALL_DAYS } from '@/shared/const/challenge.const';
+import { MAX_TEAM_NEWS, TEAM_EVENT_DAYS } from '@/shared/const/discover.const';
 import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
 import { challengeKind, getPreset, keepPresets } from '@/shared/utils/challenge-rules';
@@ -97,6 +100,18 @@ export function buildGrid({ viewer, members, weekDates, today, doneByMember, com
     });
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Recent joins and leaves by others (not the viewer's own), newest first. */
+export function buildNews(team: TeamDocument, viewerId: string, now: Date): TeamNews[] {
+  const since = now.getTime() - TEAM_EVENT_DAYS * DAY_MS;
+  return [...(team.events ?? [])]
+    .filter((e) => e.userId.toString() !== viewerId && new Date(e.at).getTime() >= since)
+    .sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime())
+    .slice(0, MAX_TEAM_NEWS)
+    .map((e) => ({ id: e._id.toString(), kind: e.kind, name: e.name, at: new Date(e.at).toISOString() }));
+}
+
 function memberProgress(member: UserDocument, doneByMember: DoneByMember): Pick<TeamMember, 'todayDone' | 'todayTotal'> {
   const date = todayInTimezone(member.timezone);
   const scheduled = scheduledKeysFor(member.challenges, date);
@@ -107,7 +122,7 @@ function memberProgress(member: UserDocument, doneByMember: DoneByMember): Pick<
 export async function getTeamBoardService(userId: string, locale: Locale, now: Date = new Date()): Promise<ServiceResult<TeamBoard>> {
   const loaded = await loadTeamContext(userId);
   if (!loaded.ok) return loaded.error;
-  const { viewer, teamId, memberIds } = loaded.context;
+  const { viewer, team, teamId, memberIds } = loaded.context;
 
   const docs = await profileRepository.findByIds(memberIds);
   const synced = await Promise.all(docs.map((doc) => syncStreak(doc)));
@@ -148,6 +163,7 @@ export async function getTeamBoardService(userId: string, locale: Locale, now: D
     todayIndex: weekdayIndex(today),
     weekDates,
     comments,
+    news: buildNews(team, userId, now),
     plans: plans,
     bonuses: bonusData.bonuses,
     teamBadges: bonusData.teamBadges,

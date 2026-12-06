@@ -2,21 +2,54 @@ import { BonusBadge, TeamBonus } from '@/features/bonus/types/bonus.types';
 import { PublicJourneyPhoto } from '@/features/journey/types/journey.types';
 import { UserChallenge } from '@/features/profile/types/profile.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
+import { MatchLabel, SharedChallenge } from '@/shared/utils/match';
 import { PlanDetails } from '@/shared/utils/plan-rules';
 
-export type DiscoverCard = {
+// a member as shown on Discover cards: their own Day, whatever team they're in
+export type DiscoverMember = {
+  id: string;
+  name: string;
+  day: number;
+};
+
+type DiscoverMatch = {
+  // 0–100
+  match: number;
+  label: MatchLabel;
+  // what the viewer has in common with them (optional challenges + shared scheduled days)
+  shared: SharedChallenge[];
+};
+
+export type PersonCard = DiscoverMatch & {
+  kind: 'person';
   id: string;
   name: string;
   age: number | null;
   city: string;
   interests: string[];
-  challenges: UserChallenge[];
-  sharedChallengeKeys: string[];
-  sharedChallenges: number;
-  sharedDays: number;
-  teamSize: number;
+  day: number;
   // public before/after photos only
   journey: PublicJourneyPhoto[];
+};
+
+export type TeamCard = DiscoverMatch & {
+  kind: 'team';
+  id: string;
+  members: DiscoverMember[];
+};
+
+export type DiscoverCard = PersonCard | TeamCard;
+
+export type DiscoverKind = DiscoverCard['kind'];
+
+export type TeamEventKind = 'joined' | 'left';
+
+// someone joined or left, shown to the rest of the team
+export type TeamNews = {
+  id: string;
+  kind: TeamEventKind;
+  name: string;
+  at: string;
 };
 
 export type TeamMember = {
@@ -119,6 +152,8 @@ export type TeamBoard = {
   bonuses: TeamBonus[];
   // bonuses every member completed: shared team badges
   teamBadges: BonusBadge[];
+  // recent joins and leaves by others, newest first
+  news: TeamNews[];
 };
 
 export type BoardView = 'today' | 'week';

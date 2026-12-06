@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('@/features/team/service/team.service', () => ({
-  joinTeamService: vi.fn(),
+  joinService: vi.fn(),
 }));
 
 vi.mock('@/shared/lib/session', () => ({
@@ -13,19 +13,19 @@ vi.mock('@/shared/middleware/validate-body', () => ({
   validateBody: vi.fn(),
 }));
 
-import { joinTeamService } from '@/features/team/service/team.service';
+import { joinService } from '@/features/team/service/team.service';
 import { sessionReader } from '@/shared/lib/session';
 import { validateBody } from '@/shared/middleware/validate-body';
 
 import { POST } from './route';
 
-const mockService = vi.mocked(joinTeamService);
+const mockService = vi.mocked(joinService);
 const mockSession = vi.mocked(sessionReader);
 const mockValidate = vi.mocked(validateBody);
 const TARGET = 'b'.repeat(24);
 
 function makeRequest() {
-  return new NextRequest('http://localhost/api/teams/join', { method: 'POST', body: JSON.stringify({ userId: TARGET }) });
+  return new NextRequest('http://localhost/api/teams/join', { method: 'POST', body: JSON.stringify({ kind: 'team', id: TARGET }) });
 }
 
 describe('POST /api/teams/join', () => {
@@ -44,15 +44,15 @@ describe('POST /api/teams/join', () => {
 
   it('returns 409 when team is full', async () => {
     mockSession.currentUserId.mockResolvedValueOnce('me');
-    mockValidate.mockResolvedValueOnce({ data: { userId: TARGET } });
+    mockValidate.mockResolvedValueOnce({ data: { kind: 'team', id: TARGET } });
     mockService.mockResolvedValueOnce({ data: { error: 'TEAM_FULL' }, status: 409 });
     expect((await POST(makeRequest())).status).toBe(409);
-    expect(mockService).toHaveBeenCalledWith('me', TARGET);
+    expect(mockService).toHaveBeenCalledWith('me', { kind: 'team', id: TARGET });
   });
 
   it('returns teamId on success', async () => {
     mockSession.currentUserId.mockResolvedValueOnce('me');
-    mockValidate.mockResolvedValueOnce({ data: { userId: TARGET } });
+    mockValidate.mockResolvedValueOnce({ data: { kind: 'team', id: TARGET } });
     mockService.mockResolvedValueOnce({ data: { teamId: 'T' }, status: 200 });
     const res = await POST(makeRequest());
     expect(await res.json()).toEqual({ teamId: 'T' });
