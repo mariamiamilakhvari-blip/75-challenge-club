@@ -8,12 +8,13 @@ import { CreatePlanSchema, CreatePlanType } from '@/features/team/validations/pl
 import { Button } from '@/shared/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
-import { MAX_PLAN_FIELD_LENGTH, MAX_PLAN_NOTE_LENGTH, PlanFieldName, PlanPromptId } from '@/shared/const/plan.const';
+import { MAX_PLAN_FIELD_LENGTH, MAX_PLAN_NOTE_LENGTH, PlanFieldName, PlanPrompt, PlanPromptId } from '@/shared/const/plan.const';
 import { useZodErrors } from '@/shared/hooks/use-zod-errors';
-import { planPrompt } from '@/shared/utils/plan-rules';
 
 type PlanFormProps = {
   challengeKey: string;
+  // only workout / social / read have plans (see allowsNotes)
+  prompt: PlanPrompt;
   busy: boolean;
   onSubmit: (input: CreatePlanType) => Promise<boolean>;
 };
@@ -31,10 +32,9 @@ const emptyValues = (challengeKey: string): CreatePlanType => ({
 // message base for a field: the note is shared by every prompt
 const fieldPath = (id: PlanPromptId, name: PlanFieldName) => (name === 'note' ? 'team.planPrompts.note' : `team.planPrompts.${id}.${name}`);
 
-export const PlanForm = ({ challengeKey, busy, onSubmit }: PlanFormProps) => {
+export const PlanForm = ({ challengeKey, prompt, busy, onSubmit }: PlanFormProps) => {
   const t = useTranslations();
   const zodErrors = useZodErrors();
-  const prompt = planPrompt(challengeKey);
   const form = useForm<CreatePlanType>({ resolver: zodResolver(CreatePlanSchema, zodErrors), defaultValues: emptyValues(challengeKey) });
 
   useEffect(() => form.reset(emptyValues(challengeKey)), [challengeKey, form]);

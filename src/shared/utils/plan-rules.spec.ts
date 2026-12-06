@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
-import { isJoinablePlan, normalizePlanDetails, planPrompt } from '@/shared/utils/plan-rules';
+import { allowsNotes, isJoinablePlan, normalizePlanDetails, planPrompt } from '@/shared/utils/plan-rules';
 
 describe('plan rules', () => {
-  it('has a prompt per special challenge and a default for the rest', () => {
-    expect(planPrompt('social').id).toBe('social');
-    expect(planPrompt('workout').id).toBe('workout');
-    expect(planPrompt('read').id).toBe('read');
-    expect(planPrompt('water').id).toBe('default');
+  it('allows notes and plans only on workout, social and read', () => {
+    for (const key of ['workout', 'social', 'read']) expect(allowsNotes(key)).toBe(true);
+    for (const key of ['water', 'no-junk', 'doomscroll', 'meditate', 'sleep', 'skill', 'no-alcohol']) expect(allowsNotes(key)).toBe(false);
+  });
+
+  it('has a prompt per note challenge and none for the rest', () => {
+    expect(planPrompt('social')?.id).toBe('social');
+    expect(planPrompt('workout')?.id).toBe('workout');
+    expect(planPrompt('read')?.id).toBe('read');
+    expect(planPrompt('water')).toBeNull();
   });
 
   it('allows "I\'m in" only on social and workout plans', () => {
@@ -25,7 +30,6 @@ describe('plan rules', () => {
     expect(normalizePlanDetails('read', { author: 'Haig' })).toBeNull();
     expect(normalizePlanDetails('read', { book: 'Dune' })?.book).toBe('Dune');
     expect(normalizePlanDetails('social', { place: '  ' })).toBeNull();
-    expect(normalizePlanDetails('water', { note: '' })).toBeNull();
-    expect(normalizePlanDetails('water', { note: 'Bottle on desk' })?.note).toBe('Bottle on desk');
+    expect(normalizePlanDetails('water', { note: 'Bottle on desk' })).toBeNull();
   });
 });

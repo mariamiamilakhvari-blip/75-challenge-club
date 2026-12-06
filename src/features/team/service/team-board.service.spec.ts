@@ -108,12 +108,26 @@ describe('getTeamBoardService', () => {
       checkIn('mate', '2026-11-25', 'no-junk', 'Pizza', true),
     ] as never);
     vi.mocked(checkInRepository.findCommentedByUsersSince).mockResolvedValueOnce([
-      { ...checkIn('mate', '2026-11-25', 'water', 'Park 7pm'), joiners: [oid('me')] },
+      { ...checkIn('mate', '2026-11-25', 'workout', 'Park 7pm'), joiners: [oid('me')] },
+      // old note on a one-tap challenge: stays in the DB, never shown
+      checkIn('me', '2026-11-25', 'water', 'Hydrated'),
     ] as never);
     vi.mocked(dayProposalRepository.findByTeam).mockResolvedValueOnce([
       { _id: oid('p1'), challengeKey: 'workout', proposerId: oid('mate'), days: [6, 0, 2, 4], accepted: [oid('mate')], declined: [] },
     ] as never);
     vi.mocked(planRepository.findByTeamSince).mockResolvedValueOnce([
+      {
+        _id: oid('old-water-plan'),
+        userId: oid('me'),
+        challengeKey: 'water',
+        place: '',
+        activity: '',
+        when: '',
+        note: 'Bottle on desk',
+        createdAt: new Date('2026-11-24T08:00:00Z'),
+        joiners: [],
+        replies: [],
+      },
       {
         _id: oid('plan1'),
         userId: oid('mate'),
@@ -149,7 +163,8 @@ describe('getTeamBoardService', () => {
       { userId: 'mate', status: 'missed', comment: '' },
     ]);
     expect(water.cells[2].members).toEqual([
-      { userId: 'me', status: 'done', comment: 'Hydrated' },
+      // notes on one-tap challenges (water) are hidden
+      { userId: 'me', status: 'done', comment: '' },
       { userId: 'mate', status: 'done', comment: '' },
     ]);
     expect(water.cells[3].members.map((m) => m.status)).toEqual(['upcoming', 'upcoming']);

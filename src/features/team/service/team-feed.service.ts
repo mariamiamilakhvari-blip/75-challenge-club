@@ -6,7 +6,7 @@ import { TeamComment, TeamPlan } from '@/features/team/types/team.types';
 import { Locale } from '@/shared/const/locale.const';
 import { PLAN_FEED_DAYS } from '@/shared/const/plan.const';
 import { i18n } from '@/shared/lib/i18n';
-import { isJoinablePlan } from '@/shared/utils/plan-rules';
+import { allowsNotes, isJoinablePlan } from '@/shared/utils/plan-rules';
 
 const MS_PER_DAY = 86_400_000;
 
@@ -29,9 +29,9 @@ export async function buildComments(viewerId: string, members: UserDocument[], s
   const extra = unknownJoiners.length > 0 ? await profileRepository.findByIds(unknownJoiners) : [];
   extra.forEach((u) => nameById.set(u._id.toString(), u.name));
 
-  // exceptions (monthly cheat / drink) are never shown in the feed
+  // exceptions (monthly cheat / drink) and notes on one-tap challenges (kept in the DB) are never shown
   return checkIns
-    .filter((c) => !c.exception)
+    .filter((c) => !c.exception && allowsNotes(c.challengeKey))
     .map((c) => {
       const ownerId = c.userId.toString();
       const joinerIds = c.joiners.map((j) => j.toString());
@@ -56,7 +56,8 @@ export async function buildPlans(viewerId: string, teamId: string, members: User
   const nameById = new Map(members.map((m) => [m._id.toString(), m.name]));
   const nameOf = (id: string) => nameById.get(id) ?? i18n.text(locale, 'team.formerTeammate');
 
-  return plans.map((plan) => {
+  // older plans on challenges without notes stay stored but are no longer shown
+  return plans.filter((plan) => allowsNotes(plan.challengeKey)).map((plan) => {
     const ownerId = plan.userId.toString();
     const joinerIds = plan.joiners.map((j) => j.toString());
     return {

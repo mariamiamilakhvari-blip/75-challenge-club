@@ -9,6 +9,7 @@ import { allowanceUsed, TodayItem } from '@/features/checkin/components/today-it
 import { UncheckDialog } from '@/features/checkin/components/uncheck-dialog';
 import { TodayItem as TodayItemType } from '@/features/checkin/types/checkin.types';
 import { Card } from '@/shared/components/ui/card';
+import { allowsNotes } from '@/shared/utils/plan-rules';
 
 type TodayListProps = {
   items: TodayItemType[];
@@ -38,7 +39,9 @@ export const TodayList = ({ items, onCheckIn, onUncheck }: TodayListProps) => {
       if (item.checkInId) setUndoing(item);
       return;
     }
-    setChecking(item);
+    // note only where it helps teammates (workout, social, read); everything else is one tap
+    if (allowsNotes(item.key)) setChecking(item);
+    else onCheckIn(item.key);
   };
   const logException = (item: TodayItemType) => {
     // first exception of the month is free; a further one needs explicit confirmation

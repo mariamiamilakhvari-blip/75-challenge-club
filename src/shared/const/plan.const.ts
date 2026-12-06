@@ -6,7 +6,8 @@ export type PlanField = {
 };
 
 // texts: messages/*.json → team.planPrompts.<id> (the note field: team.planPrompts.note)
-export type PlanPromptId = 'social' | 'workout' | 'read' | 'default';
+// one prompt per NOTE_CHALLENGE_KEYS entry; other challenges have no plans
+export type PlanPromptId = 'social' | 'workout' | 'read';
 
 export type PlanPrompt = {
   id: PlanPromptId;
@@ -44,10 +45,4 @@ export const PLAN_PROMPTS: Record<string, PlanPrompt> = {
     joinable: false,
     fields: [{ name: 'book', required: true }, { name: 'author' }, NOTE_FIELD],
   },
-};
-
-export const DEFAULT_PLAN_PROMPT: PlanPrompt = {
-  id: 'default',
-  joinable: false,
-  fields: [{ ...NOTE_FIELD, required: true }],
 };

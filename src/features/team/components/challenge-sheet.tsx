@@ -1,6 +1,7 @@
 'use client';
 import { useTranslations } from 'next-intl';
 
+
 import { CheckInCommentCard } from '@/features/team/components/checkin-comment-card';
 import { MemberStatusList } from '@/features/team/components/member-status-list';
 import { PlanCard } from '@/features/team/components/plan-card';
@@ -13,6 +14,7 @@ import { ChallengeIcon } from '@/shared/components/ui/challenge-icon';
 import { ErrorNote } from '@/shared/components/ui/error-note';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/components/ui/sheet';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
+import { planPrompt } from '@/shared/utils/plan-rules';
 import { doneCount } from '@/shared/utils/team-view';
 
 type ChallengeSheetProps = {
@@ -33,6 +35,8 @@ export const ChallengeSheet = ({ board, challengeKey, plans, proposals, joinPend
   const comments = board.comments.filter((c) => c.challengeKey === challengeKey);
   const error = plans.error ?? proposals.error;
   const todayCell = row?.cells[board.todayIndex];
+  // plans and comments only for workout / social / read; other challenges are one-tap
+  const prompt = row ? planPrompt(row.key) : null;
 
   return (
     <Sheet open={row !== null} onOpenChange={(open) => !open && onClose()}>
@@ -64,30 +68,33 @@ export const ChallengeSheet = ({ board, challengeKey, plans, proposals, joinPend
                 onRespond={(id, accept) => void proposals.respond(id, accept)}
               />
             )}
-            <section className="flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-muted-foreground">{t('plansComments')}</h3>
-              <PlanForm challengeKey={row.key} busy={plans.pending === 'create'} onSubmit={plans.createPlan} />
-              {error && <ErrorNote>{error}</ErrorNote>}
-              {challengePlans.length + comments.length === 0 ? (
-                <p className="text-center text-sm text-muted-foreground">{t('sheet.empty')}</p>
-              ) : (
-                <ul className="flex flex-col gap-3">
-                  {challengePlans.map((plan) => (
-                    <PlanCard
-                      key={plan.id}
-                      plan={plan}
-                      pending={plans.pending}
-                      onToggleJoin={(id) => void plans.toggleJoin(id)}
-                      onReply={plans.reply}
-                      onDelete={(id) => void plans.removePlan(id)}
-                    />
-                  ))}
-                  {comments.map((c) => (
-                    <CheckInCommentCard key={c.id} comment={c} today={board.today} pending={joinPendingId === c.id} onToggle={onToggleCheckInJoin} />
-                  ))}
-                </ul>
-              )}
-            </section>
+            {prompt && (
+              <section className="flex flex-col gap-3">
+                <h3 className="text-sm font-semibold text-muted-foreground">{t('plansComments')}</h3>
+                <PlanForm challengeKey={row.key} prompt={prompt} busy={plans.pending === 'create'} onSubmit={plans.createPlan} />
+                {error && <ErrorNote>{error}</ErrorNote>}
+                {challengePlans.length + comments.length === 0 ? (
+                  <p className="text-center text-sm text-muted-foreground">{t('sheet.empty')}</p>
+                ) : (
+                  <ul className="flex flex-col gap-3">
+                    {challengePlans.map((plan) => (
+                      <PlanCard
+                        key={plan.id}
+                        plan={plan}
+                        pending={plans.pending}
+                        onToggleJoin={(id) => void plans.toggleJoin(id)}
+                        onReply={plans.reply}
+                        onDelete={(id) => void plans.removePlan(id)}
+                      />
+                    ))}
+                    {comments.map((c) => (
+                      <CheckInCommentCard key={c.id} comment={c} today={board.today} pending={joinPendingId === c.id} onToggle={onToggleCheckInJoin} />
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+            {!prompt && error && <ErrorNote>{error}</ErrorNote>}
           </div>
         )}
       </SheetContent>

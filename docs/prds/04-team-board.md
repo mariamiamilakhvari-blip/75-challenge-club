@@ -33,12 +33,13 @@ See what the team does together this week, plan together, and agree on shared da
 - Today: who is scheduled and who is done (with comments), shared-days planning (scheduled presets), then plans & comments with "I'm in".
 
 ## Plans (posted from the board, not only at check-in)
+Only Work out, Social activity and Read have plans and comments (`allowsNotes()`); other challenges show who's done but no plan form or notes. Older plans/notes on them stay stored and are filtered out of `/api/teams/me`.
+
 | Challenge | Question | Fields (* required) | "I'm in" |
 |---|---|---|---|
 | Social activity | Where are you planning to go? | place*, day/time, note | yes |
 | Work out 45 min | Where and what are you training? | place*, workout type*, day/time, note | yes |
 | Read 10 pages | What are you reading? | book title*, author, note | no |
-| Any other | Share a note with your team | note* | no |
 
 - Config: `PLAN_PROMPTS` in `src/shared/const/plan.const.ts` (fields only); questions, labels and placeholders in `messages/*.json` → `team.planPrompts`. Server keeps only the prompt's fields (`normalizePlanDetails`).
 - Teammates reply (≤140 chars) and tap "I'm in" on joinable plans; authors can delete their plan.
@@ -52,7 +53,7 @@ See what the team does together this week, plan together, and agree on shared da
 
 ## API
 - `GET /api/teams/me` → `TeamBoard` (members with day/todayDone/todayTotal, news, grid rows with cells + proposal, weekDates, comments, plans) or 404 `NO_TEAM`.
-- `POST /api/teams/plans` `{challengeKey, place?, when?, activity?, book?, author?, note?}` → 201 · 400 `MISSING_FIELDS` / `NOT_YOUR_CHALLENGE`.
+- `POST /api/teams/plans` `{challengeKey, place?, when?, activity?, book?, author?, note?}` → 201 · 400 `MISSING_FIELDS` / `NOT_YOUR_CHALLENGE` / `NOT_PLANNABLE` (challenge without plans).
 - `DELETE /api/teams/plans/:id` (author only).
 - `POST /api/teams/plans/:id/replies` `{text}`.
 - `POST /api/teams/plans/:id/join` toggles "I'm in" (not own, joinable only).

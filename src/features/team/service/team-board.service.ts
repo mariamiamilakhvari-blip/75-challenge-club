@@ -25,6 +25,7 @@ import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
 import { challengeKind, getPreset, keepPresets } from '@/shared/utils/challenge-rules';
 import { addDays, todayInTimezone, weekdayIndex } from '@/shared/utils/date';
+import { allowsNotes } from '@/shared/utils/plan-rules';
 import { buildDoneByDate, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
 type DoneByMember = Map<string, Map<string, Set<string>>>;
@@ -143,9 +144,9 @@ export async function getTeamBoardService(userId: string, locale: Locale, now: D
     publicJourneysFor(memberIds),
   ]);
   const doneByMember = buildDoneByMember(memberIds, checkIns);
-  const commentMap = new Map(
-    checkIns.filter((c) => !c.exception && c.comment).map((c) => [commentKey(c.userId.toString(), c.date, c.challengeKey), c.comment ?? ''])
-  );
+  // exceptions and notes on one-tap challenges (kept in the DB) are never shown
+  const shownNotes = checkIns.filter((c) => !c.exception && c.comment && allowsNotes(c.challengeKey));
+  const commentMap = new Map(shownNotes.map((c) => [commentKey(c.userId.toString(), c.date, c.challengeKey), c.comment ?? '']));
 
   const board: TeamBoard = {
     teamId,

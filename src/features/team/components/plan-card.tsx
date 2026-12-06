@@ -31,7 +31,8 @@ export const PlanCard = ({ plan, pending, onToggleJoin, onReply, onDelete }: Pla
   const t = useTranslations();
   const dates = useDateText();
   const title = planHeadline(plan, (author) => t('team.plan.byAuthor', { author }));
-  const question = t(`team.planPrompts.${planPrompt(plan.challengeKey).id}.question`);
+  const prompt = planPrompt(plan.challengeKey);
+  const question = prompt ? t(`team.planPrompts.${prompt.id}.question`) : undefined;
   const postedAt = dates.weekdayTime(new Date(plan.createdAt), deviceTimeZone());
 
   return (

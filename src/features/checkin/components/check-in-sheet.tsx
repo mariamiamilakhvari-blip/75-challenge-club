@@ -14,6 +14,7 @@ import { MAX_COMMENT_LENGTH } from '@/shared/const/challenge.const';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
+// only opened for workout / social / read (allowsNotes); other challenges check off with one tap
 type CheckInSheetProps = {
   item: TodayItem | null;
   onClose: () => void;
@@ -64,7 +65,7 @@ export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => 
                     <Textarea
                       rows={3}
                       maxLength={MAX_COMMENT_LENGTH}
-                      placeholder={t('placeholder')}
+                      placeholder={item ? t(`placeholders.${item.key}`) : ''}
                       className="rounded-2xl"
                       {...field}
                     />
@@ -79,7 +80,7 @@ export const CheckInSheet = ({ item, onClose, onSubmit }: CheckInSheetProps) => 
               )}
             />
             <Button type="submit" size="lg" className="w-full rounded-full font-bold">
-              {item?.kind === 'monthly' ? t('stayedClean') : t('checkOff')}
+              {t('checkOff')}
             </Button>
             <Button type="button" variant="ghost" size="lg" className="w-full rounded-full" onClick={submitWithoutNote}>
               {t('checkOffNoNote')}

@@ -56,6 +56,13 @@ describe('createPlanService', () => {
     expect(result).toEqual({ data: { error: 'NOT_YOUR_CHALLENGE' }, status: 400 });
   });
 
+  it('rejects plans on one-tap challenges', async () => {
+    inTeam();
+    const result = await createPlanService('me', { challengeKey: 'water', note: 'Bottle on desk' });
+    expect(result).toEqual({ data: { error: 'NOT_PLANNABLE' }, status: 400 });
+    expect(planRepository.create).not.toHaveBeenCalled();
+  });
+
   it('rejects plans missing required fields', async () => {
     inTeam();
     const result = await createPlanService('me', { challengeKey: 'workout', place: 'Gym' });

@@ -15,6 +15,7 @@ import { ServiceResult } from '@/shared/types/common';
 import { subscriptionGuard } from '@/shared/utils/access';
 import { challengeKind, isMonthly, keepPresets } from '@/shared/utils/challenge-rules';
 import { todayInTimezone, weekdayIndex } from '@/shared/utils/date';
+import { allowsNotes } from '@/shared/utils/plan-rules';
 import { buildDoneByDate, exceptionsUsedInMonth, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
 const OBJECT_ID_PATTERN = /^[a-f0-9]{24}$/i;
@@ -49,7 +50,8 @@ function buildItems(user: UserDocument, today: string, monthCheckIns: CheckInDoc
         done: Boolean(checkIn),
         exception: Boolean(checkIn?.exception),
         checkInId: checkIn ? checkIn._id.toString() : null,
-        comment: checkIn?.comment ?? '',
+        // notes only on workout / social / read; older notes on other challenges stay stored but hidden
+        comment: allowsNotes(c.key) ? (checkIn?.comment ?? '') : '',
       };
       if (!isMonthly(c.key)) return item;
       return {
@@ -148,7 +150,7 @@ export async function createCheckInService(
     teamId: user.teamId ? user.teamId.toString() : null,
     date: today,
     challengeKey: input.challengeKey,
-    comment: (input.comment ?? '').trim(),
+    comment: allowsNotes(input.challengeKey) ? (input.comment ?? '').trim() : '',
     // a 2nd+ exception in the same month is still stored; the streak sync counts it as a miss
     exception,
   });

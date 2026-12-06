@@ -370,10 +370,13 @@
     "tapClean": "{noun, select, drink {Tap when you stayed clean today} other {Tap when you stayed clean today}}",
     "sheet": {
       "description": "Add a note so teammates can join you — or just tick it off.",
-      "placeholder": "Where / what? e.g. Pilates at FitHub 18:00 — teammates can join",
-      "stayedClean": "Stayed clean today",
       "checkOff": "Check off",
-      "checkOffNoNote": "Check off without note"
+      "checkOffNoNote": "Check off without note",
+      "placeholders": {
+        "workout": "Where / what? e.g. Pilates at FitHub 18:00 — teammates can join",
+        "social": "Where / when? e.g. Dinner in Vake, Sat 19:00",
+        "read": "Which book? e.g. The Midnight Library"
+      }
     },
     "uncheck": {
       "title": "Undo check-in?",
@@ -713,9 +716,6 @@
           "label": "Author (optional)",
           "placeholder": "Matt Haig"
         }
-      },
-      "default": {
-        "question": "Share a note with your team"
       },
       "note": {
         "label": "Note",

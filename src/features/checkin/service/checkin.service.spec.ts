@@ -100,7 +100,8 @@ describe('checkin.service', () => {
         completed: false,
         teammates: [],
         items: [
-          { key: 'water', kind: 'daily', done: true, exception: false, checkInId: done._id.toString(), comment: 'Gym' },
+          // an old note on a one-tap challenge stays stored but is not shown
+          { key: 'water', kind: 'daily', done: true, exception: false, checkInId: done._id.toString(), comment: '' },
           { key: 'read', kind: 'daily', done: false, checkInId: null, comment: '' },
           { key: 'no-junk', title: 'Old junk title', kind: 'monthly', done: false, exceptionsUsed: 0, exceptionsAllowed: 1 },
         ],
@@ -261,6 +262,14 @@ describe('checkin.service', () => {
         comment: 'Pilates 18:00',
         exception: false,
       });
+    });
+
+    it('drops a note sent for a one-tap challenge', async () => {
+      vi.mocked(profileRepository.findById).mockResolvedValue(user);
+      vi.mocked(checkInRepository.findByUserAndDate).mockResolvedValue([]);
+      vi.mocked(checkInRepository.create).mockResolvedValue('abc');
+      await createCheckInService(userId.toString(), { challengeKey: 'water', comment: 'Bottle on desk' });
+      expect(checkInRepository.create).toHaveBeenCalledWith(expect.objectContaining({ challengeKey: 'water', comment: '' }));
     });
 
     it('returns 400 NOT_MONTHLY for an exception on a non-monthly challenge', async () => {

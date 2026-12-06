@@ -23,6 +23,10 @@ export const MAX_COMMENT_LENGTH = 140;
 
 export const MONTHLY_EXCEPTIONS_ALLOWED = 1;
 
+// the only challenges with an optional note / team plan (teammates can join, or it says which book);
+// every other challenge is checked off with one tap. Old notes on other challenges stay stored but hidden.
+export const NOTE_CHALLENGE_KEYS = ['workout', 'social', 'read'];
+
 export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 export const CHALLENGES: PresetChallenge[] = [
