@@ -7,3 +7,10 @@ export const InviteCodeSchema = z.object({
 });
 
 export type InviteCodeType = z.infer<typeof InviteCodeSchema>;
+
+// answer to "Leave your current team and join {name}'s team?"
+export const InviteConfirmSchema = z.object({
+  join: z.boolean(),
+});
+
+export type InviteConfirmType = z.infer<typeof InviteConfirmSchema>;

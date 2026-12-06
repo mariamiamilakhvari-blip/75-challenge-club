@@ -174,7 +174,15 @@ export type InvitePreview = {
 };
 
 // joined: in the inviter's team now · full: team was 6/6 · own: opened their own link
-export type InviteOutcome = 'joined' | 'full' | 'own';
+// confirm: friend is in another team — ask before switching
+export type InviteOutcome = 'joined' | 'full' | 'own' | 'confirm';
+
+// next step after a remembered invite is looked at: go somewhere, ask to switch teams, or nothing
+export type InviteStep = {
+  next: string | null;
+  // inviter's name when the friend must confirm leaving their current team
+  confirmName: string | null;
+};
 
 // publish response: the profile plus how a remembered invite was settled and where to go next
 export type PublishResult = Profile & { invite: InviteOutcome | null; next: string };

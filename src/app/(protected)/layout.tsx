@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { type ReactNode } from 'react';
 
+import { PendingInvite } from '@/features/team/components/pending-invite';
 import { AppShell } from '@/shared/components/layout/app-shell';
 import { LocaleSync } from '@/shared/components/layout/locale-sync';
 import { auth } from '@/shared/lib/auth';
@@ -18,6 +19,7 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
     <SessionProvider>
       <StoreProvider>
         <LocaleSync saved={user?.language ?? ''} />
+        <PendingInvite />
         <AppShell>{children}</AppShell>
       </StoreProvider>
     </SessionProvider>

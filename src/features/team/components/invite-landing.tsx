@@ -1,7 +1,8 @@
 'use client';
-import { Info, UserPlus, Users } from 'lucide-react';
+import { Info, LogIn, UserPlus, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { InviteSwitchDialog } from '@/features/team/components/invite-switch-dialog';
 import { useStartInvite } from '@/features/team/hooks/use-start-invite';
 import { InvitePreview } from '@/features/team/types/team.types';
 import { Button } from '@/shared/components/ui/button';
@@ -16,7 +17,7 @@ type InviteLandingProps = {
 /** What a friend sees on /invite/{code}: who invited them, the team, and "Join". */
 export const InviteLanding = ({ preview }: InviteLandingProps) => {
   const t = useTranslations();
-  const { start, pending, error } = useStartInvite(preview.code);
+  const { start, pending, error, confirmName, closeConfirm } = useStartInvite(preview.code);
 
   return (
     <div className="flex flex-col items-center gap-6 rounded-2xl border bg-card px-5 py-8 text-center shadow-sm animate-rise">
@@ -54,7 +55,12 @@ export const InviteLanding = ({ preview }: InviteLandingProps) => {
         <UserPlus className="size-5 shrink-0" aria-hidden />
         {t('invite.landing.join')}
       </Button>
+      <Button variant="ghost" className="-mt-3 rounded-full text-primary-strong" disabled={pending} onClick={() => void start('existing')}>
+        <LogIn className="size-4 shrink-0" aria-hidden />
+        {t('invite.landing.haveAccount')}
+      </Button>
       {error && <ErrorNote>{error}</ErrorNote>}
+      <InviteSwitchDialog name={confirmName} onClose={closeConfirm} />
     </div>
   );
 };

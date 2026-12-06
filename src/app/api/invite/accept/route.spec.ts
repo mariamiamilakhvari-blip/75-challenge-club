@@ -25,19 +25,21 @@ describe('POST /api/invite/accept', () => {
   it('works without a session: remembers the code and sends the friend to sign up', async () => {
     vi.mocked(validateBody).mockResolvedValueOnce({ data: { code: CODE } });
     vi.mocked(sessionReader.currentUserId).mockResolvedValueOnce(null);
-    vi.mocked(startInviteService).mockResolvedValueOnce({ data: { remember: true, next: '/sign-up' }, status: 200 });
+    vi.mocked(startInviteService).mockResolvedValueOnce({ data: { remember: true, next: '/sign-up', confirmName: null }, status: 200 });
     const res = await POST(makeRequest());
     expect(startInviteService).toHaveBeenCalledWith(null, CODE);
-    expect(await res.json()).toEqual({ remember: true, next: '/sign-up' });
+    expect(await res.json()).toEqual({ remember: true, next: '/sign-up', confirmName: null });
     const cookie = res.cookies.get('invite_code');
     expect(cookie?.value).toBe(CODE);
     expect(cookie?.httpOnly).toBe(true);
+    // readable flag so the signed-in app knows to settle it after sign-in
+    expect(res.cookies.get('invite_pending')?.value).toBe('1');
   });
 
   it('does not set the cookie when the invite was settled right away', async () => {
     vi.mocked(validateBody).mockResolvedValueOnce({ data: { code: CODE } });
     vi.mocked(sessionReader.currentUserId).mockResolvedValueOnce('me');
-    vi.mocked(startInviteService).mockResolvedValueOnce({ data: { remember: false, next: '/team' }, status: 200 });
+    vi.mocked(startInviteService).mockResolvedValueOnce({ data: { remember: false, next: '/team', confirmName: null }, status: 200 });
     const res = await POST(makeRequest());
     expect(res.cookies.get('invite_code')).toBeUndefined();
   });

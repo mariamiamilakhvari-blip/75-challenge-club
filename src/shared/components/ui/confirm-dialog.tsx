@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
+import { ErrorNote } from '@/shared/components/ui/error-note';
 
 type ConfirmDialogProps = {
   open: boolean;
@@ -17,6 +18,8 @@ type ConfirmDialogProps = {
   cancelLabel?: string;
   destructive?: boolean;
   busy?: boolean;
+  // shown inside the dialog, e.g. when the confirm action failed
+  error?: string | null;
   onCancel: () => void;
   onConfirm: () => void;
   // closing via overlay / Escape; defaults to onCancel
@@ -31,6 +34,7 @@ export const ConfirmDialog = ({
   cancelLabel = 'Cancel',
   destructive = false,
   busy = false,
+  error = null,
   onCancel,
   onConfirm,
   onDismiss,
@@ -41,8 +45,9 @@ export const ConfirmDialog = ({
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
+      {error && <ErrorNote>{error}</ErrorNote>}
       <DialogFooter className="gap-2">
-        <Button variant="outline" className="rounded-full" onClick={onCancel}>
+        <Button variant="outline" className="rounded-full" disabled={busy} onClick={onCancel}>
           {cancelLabel}
         </Button>
         <Button variant={destructive ? 'destructive' : 'default'} className="rounded-full" disabled={busy} onClick={onConfirm}>

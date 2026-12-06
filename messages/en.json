@@ -824,7 +824,15 @@
       "joinFailed": "Could not join. Try again.",
       "invalidTitle": "This invite link doesn't work",
       "invalidText": "Ask your friend to copy it again, or sign up and find a team in Discover.",
-      "signUp": "Sign up"
+      "signUp": "Sign up",
+      "haveAccount": "I already have an account – Sign in"
+    },
+    "switch": {
+      "title": "Leave your current team and join {name}'s team?",
+      "description": "You keep your Day and all your progress.",
+      "confirm": "Leave and join",
+      "cancel": "Stay in my team",
+      "failed": "Could not switch teams. Try again."
     }
   },
   "ai": {
