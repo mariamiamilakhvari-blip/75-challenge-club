@@ -40,3 +40,9 @@ export const CelebrationsSchema = z.object({
 });
 
 export type CelebrationsType = z.infer<typeof CelebrationsSchema>;
+
+export const ConsentSchema = z.object({
+  accepted: z.literal(true),
+});
+
+export type ConsentType = z.infer<typeof ConsentSchema>;

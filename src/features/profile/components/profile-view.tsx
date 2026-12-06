@@ -9,7 +9,6 @@ import { BonusBadges } from '@/features/bonus/components/bonus-badges';
 import { useBonusBadges } from '@/features/bonus/hooks/use-bonus-badges';
 import { JourneySection } from '@/features/journey/components/journey-section';
 import { DayLetters } from '@/features/profile/components/day-letters';
-import { DeleteAccountButton } from '@/features/profile/components/delete-account-button';
 import { SettingsSection } from '@/features/profile/components/settings-section';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
 import { Button } from '@/shared/components/ui/button';
@@ -140,7 +139,6 @@ export const ProfileView = () => {
         <LogOut className="size-4" />
         {t('profile.signOut')}
       </Button>
-      <DeleteAccountButton />
     </div>
   );
 };

@@ -44,6 +44,7 @@ export function toProfile(user: UserDocument, day: number): Profile {
     needsChallengeFix: needsChallengeFix(user),
     billing: billingSummary(user),
     celebrations: user.celebrations ?? true,
+    needsConsent: !user.termsAcceptedAt,
   };
 }
 
@@ -138,5 +139,16 @@ export async function updateAboutService(
 
   await profileRepository.setAbout(userId, about);
   const updated: UserDocument = { ...user, ...about };
+  return { data: toProfile(updated, currentDay(updated)), status: 200 };
+}
+
+/** Saves the Terms of Use + Privacy Policy consent date (kept from the first time). */
+export async function acceptTermsService(userId: string, now: Date = new Date()): Promise<ServiceResult<Profile>> {
+  const user = await profileRepository.findById(userId);
+  if (!user) return { data: { error: 'NOT_FOUND' }, status: 404 };
+  if (user.termsAcceptedAt) return { data: toProfile(user, currentDay(user)), status: 200 };
+
+  await profileRepository.updateById(userId, { termsAcceptedAt: now });
+  const updated: UserDocument = { ...user, termsAcceptedAt: now };
   return { data: toProfile(updated, currentDay(updated)), status: 200 };
 }

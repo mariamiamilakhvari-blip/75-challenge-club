@@ -43,8 +43,27 @@ export const planRepository = {
     await PlanModel.findByIdAndDelete(id);
   },
 
+  async findByUser(userId: string): Promise<PlanDocument[]> {
+    await mongo.connect();
+    return PlanModel.find({ userId }).sort({ createdAt: 1 }).lean<PlanDocument[]>().exec();
+  },
+
+  async findRepliedByUser(userId: string): Promise<PlanDocument[]> {
+    await mongo.connect();
+    return PlanModel.find({ 'replies.userId': userId }).sort({ createdAt: 1 }).lean<PlanDocument[]>().exec();
+  },
+
   async deleteByUser(userId: string): Promise<void> {
     await mongo.connect();
     await PlanModel.deleteMany({ userId });
+  },
+
+  // replies and joins the user left on other people's plans
+  async removeUserTraces(userId: string): Promise<void> {
+    await mongo.connect();
+    await PlanModel.updateMany(
+      { $or: [{ joiners: userId }, { 'replies.userId': userId }] },
+      { $pull: { joiners: userId, replies: { userId } } }
+    );
   },
 };

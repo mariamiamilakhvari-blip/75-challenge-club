@@ -46,6 +46,12 @@ export const teamRepository = {
     await TeamModel.updateOne({ _id: teamId }, { $push: { events: { $each: [event], $slice: -MAX_TEAM_EVENTS } } });
   },
 
+  // "{name} joined / left the team" notices that carry the user's name
+  async removeEventsByUser(userId: string): Promise<void> {
+    await mongo.connect();
+    await TeamModel.updateMany({ 'events.userId': userId }, { $pull: { events: { userId } } });
+  },
+
   async deleteById(teamId: string): Promise<void> {
     await mongo.connect();
     await TeamModel.findByIdAndDelete(teamId);

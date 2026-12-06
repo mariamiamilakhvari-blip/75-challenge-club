@@ -42,6 +42,8 @@ const UserSchema = new Schema(
     // Profile → Settings → Celebrations (confetti, day-complete card, milestone screens)
     celebrations: { type: Boolean, required: false, default: true },
     milestonesSeen: { type: [SeenMilestoneSchema], required: true, default: [] },
+    // when the user agreed to the Terms of Use and Privacy Policy (sign-up checkbox or the one-time prompt)
+    termsAcceptedAt: { type: Date, required: false, default: null },
     // billing (Dodo Payments); the in-app trial runs from createdAt
     subscriptionStatus: {
       type: String,

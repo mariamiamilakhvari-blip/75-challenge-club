@@ -70,8 +70,19 @@ export const checkInRepository = {
     await CheckInModel.updateOne({ _id: id }, { $pull: { joiners: userId } });
   },
 
+  async findByUser(userId: string): Promise<CheckInDocument[]> {
+    await mongo.connect();
+    return CheckInModel.find({ userId }).sort({ date: 1 }).lean<CheckInDocument[]>().exec();
+  },
+
   async deleteByUser(userId: string): Promise<void> {
     await mongo.connect();
     await CheckInModel.deleteMany({ userId });
+  },
+
+  // "join" taps the user left on other people's check-ins
+  async removeJoinerEverywhere(userId: string): Promise<void> {
+    await mongo.connect();
+    await CheckInModel.updateMany({ joiners: userId }, { $pull: { joiners: userId } });
   },
 };

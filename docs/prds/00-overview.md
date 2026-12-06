@@ -14,6 +14,7 @@ Mobile-first web app (Next.js 16, MongoDB, NextAuth credentials). Max width ~`ma
 5. Daily view: check off, streak counter, comments, "I'm in" → PRD 05
 6. AI challenge suggestions during onboarding → PRD 06
 7. Georgian (default) and English UI → PRD 10
+8. Privacy Policy, Terms of Use, consent and "My data" → PRD 14
 
 ## Decisions (locked)
 - Auth: email + password, plus Google OAuth. Google users missing age/city/interests get an "About you" step at onboarding start.

@@ -3,6 +3,7 @@ import { Languages } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { CelebrationsToggle } from '@/features/profile/components/celebrations-toggle';
+import { MyDataSection } from '@/features/profile/components/my-data-section';
 import { LanguageSwitcher } from '@/shared/components/layout/language-switcher';
 
 /** Profile → Settings. The language is saved on the profile, so it follows the user to every device. */
@@ -25,6 +26,7 @@ export const SettingsSection = () => {
         <LanguageSwitcher className="shrink-0" showError />
       </div>
       <CelebrationsToggle />
+      <MyDataSection />
     </section>
   );
 };

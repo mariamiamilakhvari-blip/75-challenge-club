@@ -31,7 +31,7 @@ The minutes log (5 AM, neuro board) and the neuro-board team-session plan were r
 - 48-hour bonuses: open on the unlock day and the next day (user timezone).
 - 5 AM bonus: 7 consecutive days; check off today only. Completed at 7/7. A skipped morning ends it (missed).
 - Missing a bonus never touches the day counter.
-- Done with an optional comment (≤140) and photo. The photo is resized in the browser (max 1280 px JPEG) and stored in MongoDB (`BonusPhoto`), max 2.5 MB.
+- Done with an optional comment (≤140). No photos on bonus challenges: photos exist only for the optional Before & After (Day 1 / Day 75, see `09-journey-photos.md`).
 - Bonus check-ins are behind the same paywall as daily check-ins (402).
 
 ## Reflections & journal (private)
@@ -43,13 +43,12 @@ The minutes log (5 AM, neuro board) and the neuro-board team-session plan were r
 - When every current member (≥2) has completed a bonus (any attempt), the team gets a shared badge, shown on the team board under "Team badges": a circle with the bonus's Lucide icon and its short title.
 
 ## UI
-- Today: highlighted card at the top while open: icon + title + one-line description, the note / safety note (if any, always visible), then a **More** button (KA "მეტი", collapsed by default) that expands three short lines: Tip (`Sparkles`, "რჩევა"), Grow (`Sprout`, "განვითარება"), Question (`MessageCircle`, "კითხვა"). Below: tracker (5 AM), Day 15 letter (Day 75), the deadline ("Open until Dec 8" / "ღიაა 8 დეკემბრამდე", worded from `messages/*.json` → `dates`, see `useDateText`), comment, photo and the done button. The first view per attempt on a device plays a "Bonus challenge unlocked!" pop reveal (`localStorage`, reduced-motion safe). After completion it shows "Bonus complete — badge earned!" and the reflection form until the window closes.
-- Team board: team badges; open bonuses of the viewer only. Each member shows Done / Not yet / Missed / n/7 with comment + photo; members who haven't reached it show "Not unlocked yet" with no details.
+- Today: highlighted card at the top while open: icon + title + one-line description, the note / safety note (if any, always visible), then a **More** button (KA "მეტი", collapsed by default) that expands three short lines: Tip (`Sparkles`, "რჩევა"), Grow (`Sprout`, "განვითარება"), Question (`MessageCircle`, "კითხვა"). Below: tracker (5 AM), Day 15 letter (Day 75), the deadline ("Open until Dec 8" / "ღიაა 8 დეკემბრამდე", worded from `messages/*.json` → `dates`, see `useDateText`), comment and the done button. The first view per attempt on a device plays a "Bonus challenge unlocked!" pop reveal (`localStorage`, reduced-motion safe). After completion it shows "Bonus complete — badge earned!" and the reflection form until the window closes.
+- Team board: team badges; open bonuses of the viewer only. Each member shows Done / Not yet / Missed / n/7 with the comment; members who haven't reached it show "Not unlocked yet" with no details.
 - Profile (streak card) and the Day 75 "Challenge complete" card: one badge per completed bonus.
 
 ## API
-- `POST /api/bonuses/:key/check-in` `{comment?, photo?: data:image/(jpeg|png|webp);base64,…}` → updated bonus · 404 / 409 `ALREADY_DONE` / 409 `BONUS_MISSED` / 413 `PHOTO_TOO_LARGE` / 402.
-- `GET /api/bonuses/photos/:id` → image, only for the owner and their teammates (others 404), `Cache-Control: private`.
+- `POST /api/bonuses/:key/check-in` `{comment?}` → updated bonus · 404 / 409 `ALREADY_DONE` / 409 `BONUS_MISSED` / 402.
 - `PUT /api/bonuses/:key/journal` `{reflection?, letter?, goal?}` → updated bonus · 404 (unknown / not unlocked) / 409 `NOT_COMPLETED` / 402.
 - `GET /api/bonuses/badges` → completed bonus badges.
 - `GET /api/today` → `bonus: { attemptId, open[], nextInDays, badges[], journal | null }`.

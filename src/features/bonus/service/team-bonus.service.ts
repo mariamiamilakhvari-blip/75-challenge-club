@@ -1,7 +1,7 @@
 import { UserDocument } from '@/features/auth/schema/user.schema';
 import { bonusRepository } from '@/features/bonus/repository/bonus.repository';
 import { BonusCompletionDocument } from '@/features/bonus/schema/bonus-completion.schema';
-import { photoUrl, textOf, toProgress } from '@/features/bonus/service/bonus.service';
+import { textOf, toProgress } from '@/features/bonus/service/bonus.service';
 import { BonusBadge, TeamBonusData } from '@/features/bonus/types/bonus.types';
 import { BONUS_CHALLENGES } from '@/shared/const/bonus.const';
 import { Locale } from '@/shared/const/locale.const';
@@ -40,14 +40,13 @@ export async function buildTeamBonuses(viewer: TeamMemberInput, members: TeamMem
     members: members.map(({ user, today }) => {
       const id = user._id.toString();
       const start = user.streakStart ?? '';
-      if (!isUnlocked(start, today, bonus)) return { userId: id, status: 'locked' as const, progress: 0, comment: '', photoUrl: null };
+      if (!isUnlocked(start, today, bonus)) return { userId: id, status: 'locked' as const, progress: 0, comment: '' };
       const doc = docs.find((d) => d.userId.toString() === id && d.attemptStart === start && d.bonusKey === bonus.key);
       return {
         userId: id,
         status: bonusState(bonus, start, today, toProgress(doc)),
         progress: bonus.kind === 'streak' ? (doc?.dates.length ?? 0) : doc?.completedAt ? 1 : 0,
         comment: doc?.comment ?? '',
-        photoUrl: photoUrl(doc?.photoId),
       };
     }),
   }));

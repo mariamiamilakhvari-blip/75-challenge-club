@@ -8,6 +8,7 @@ import { BillingStatusLine } from '@/features/billing/components/billing-status-
 import { ManageSubscriptionButton } from '@/features/billing/components/manage-subscription-button';
 import { PlanOptions } from '@/features/billing/components/plan-options';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
+import { LegalLinks } from '@/shared/components/layout/legal-links';
 import { PageHeader } from '@/shared/components/layout/page-header';
 import { CHECKOUT_SUCCESS_PARAM } from '@/shared/const/billing.const';
 
@@ -63,6 +64,7 @@ export const PlansScreen = () => {
             )}
           </>
         )}
+        <LegalLinks />
       </div>
     </>
   );

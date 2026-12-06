@@ -6,8 +6,6 @@ vi.mock('@/features/bonus/repository/bonus.repository', () => ({
     findByUsers: vi.fn(),
     findOne: vi.fn(),
     upsert: vi.fn(),
-    createPhoto: vi.fn(),
-    findPhoto: vi.fn(),
   },
 }));
 vi.mock('@/features/profile/repository/profile.repository', () => ({ profileRepository: { findById: vi.fn() } }));
@@ -37,7 +35,7 @@ const user = (overrides: Record<string, unknown> = {}) =>
   }) as never;
 
 const doc = (overrides: Record<string, unknown> = {}) =>
-  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', photoId: null, ...overrides }) as never;
+  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', ...overrides }) as never;
 
 describe('buildTeamBonuses', () => {
   beforeEach(() => vi.clearAllMocks());
@@ -76,15 +74,15 @@ describe('buildTeamBonuses', () => {
     const mate = member('mate', START, '2026-11-15');
     const late = member('late', '2026-11-10', '2026-11-15');
     vi.mocked(bonusRepository.findByUsers).mockResolvedValueOnce([
-      doc({ userId: oid('mate'), completedAt: NOW, comment: 'Lake day', photoId: oid('c'.repeat(24)) }),
+      doc({ userId: oid('mate'), completedAt: NOW, comment: 'Lake day' }),
     ]);
     const { bonuses } = await buildTeamBonuses(me, [me, mate, late], 'en');
     expect(bonuses).toHaveLength(1);
     expect(bonuses[0]).toMatchObject({ key: 'digital-detox', requiredCount: 1 });
     expect(bonuses[0].members).toEqual([
-      { userId: 'me', status: 'active', progress: 0, comment: '', photoUrl: null },
-      { userId: 'mate', status: 'completed', progress: 1, comment: 'Lake day', photoUrl: `/api/bonuses/photos/${'c'.repeat(24)}` },
-      { userId: 'late', status: 'locked', progress: 0, comment: '', photoUrl: null },
+      { userId: 'me', status: 'active', progress: 0, comment: '' },
+      { userId: 'mate', status: 'completed', progress: 1, comment: 'Lake day' },
+      { userId: 'late', status: 'locked', progress: 0, comment: '' },
     ]);
   });
 });

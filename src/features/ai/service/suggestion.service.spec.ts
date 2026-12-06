@@ -119,10 +119,13 @@ describe('suggestion.service', () => {
     expect(second.data).toMatchObject({ source: 'ai' });
   });
 
-  it('builds a prompt listing preset keys and the user profile', () => {
+  it('builds a prompt listing preset keys and only the user interests', () => {
     const [, user] = buildPrompt(baseUser, 'en');
     expect(user.content).toContain('Yoga, Books');
-    expect(user.content).toContain('Tbilisi');
+    expect(user.content).not.toContain('Tbilisi');
+    expect(user.content).not.toContain('27');
+    expect(user.content).not.toContain(baseUser.name);
+    expect(user.content).not.toContain(baseUser.email);
     expect(user.content).toContain('no-alcohol: No alcohol');
     expect(user.content).toContain('exactly 4 weekdays');
     expect(user.content).toContain('Pick 2 extra optional challenges');

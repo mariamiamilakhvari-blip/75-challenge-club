@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { type ReactNode } from 'react';
 
+import { ConsentPrompt } from '@/features/legal/components/consent-prompt';
 import { PendingInvite } from '@/features/team/components/pending-invite';
 import { AppShell } from '@/shared/components/layout/app-shell';
 import { LocaleSync } from '@/shared/components/layout/locale-sync';
@@ -20,6 +21,7 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
       <StoreProvider>
         <LocaleSync saved={user?.language ?? ''} />
         <PendingInvite />
+        <ConsentPrompt />
         <AppShell>{children}</AppShell>
       </StoreProvider>
     </SessionProvider>

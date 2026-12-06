@@ -18,6 +18,7 @@ import {
   FormMessage,
 } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
+import { MIN_AGE } from '@/shared/const/legal.const';
 import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 type AboutYouFormProps = {
@@ -68,7 +69,7 @@ export const AboutYouForm = ({ profile }: AboutYouFormProps) => {
                   <Input
                     type="number"
                     inputMode="numeric"
-                    min={13}
+                    min={MIN_AGE}
                     max={100}
                     placeholder={t('auth.placeholders.age')}
                     className="h-12 rounded-xl px-4"

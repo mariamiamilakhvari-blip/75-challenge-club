@@ -15,5 +15,6 @@ export const JOURNEY_START_LAST_DAY = 3;
 export const JOURNEY_FINISH_DAY = CHALLENGE_LENGTH_DAYS;
 
 export const JOURNEY_PHOTO_MAX_DIMENSION = 1280;
-export const JOURNEY_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
+// after resizing; kept well under Vercel's 4.5 MB request body limit (base64 adds a third)
+export const JOURNEY_PHOTO_MAX_BYTES = 3 * 1024 * 1024;
 export const JOURNEY_ACCEPTED_TYPES = 'image/jpeg,image/png,image/webp';

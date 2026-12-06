@@ -6,8 +6,6 @@ vi.mock('@/features/bonus/repository/bonus.repository', () => ({
     findByUsers: vi.fn(),
     findOne: vi.fn(),
     upsert: vi.fn(),
-    createPhoto: vi.fn(),
-    findPhoto: vi.fn(),
   },
 }));
 vi.mock('@/features/profile/repository/profile.repository', () => ({ profileRepository: { findById: vi.fn() } }));
@@ -43,7 +41,7 @@ const user = (overrides: Record<string, unknown> = {}) =>
   }) as never;
 
 const doc = (overrides: Record<string, unknown> = {}) =>
-  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', photoId: null, ...overrides }) as never;
+  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', ...overrides }) as never;
 
 function sync(today: string, overrides: Record<string, unknown> = {}) {
   const u = user(overrides);
@@ -161,20 +159,17 @@ describe('checkInBonusService', () => {
     expect((await checkInBonusService(USER, 'digital-detox', {}, 'en', NOW)).status).toBe(404);
   });
 
-  it('completes a one-day bonus with a comment and photo', async () => {
+  it('completes a one-day bonus with a comment', async () => {
     sync('2026-11-16');
     vi.mocked(bonusRepository.findOne).mockResolvedValueOnce(null);
-    vi.mocked(bonusRepository.createPhoto).mockResolvedValueOnce('b'.repeat(24));
-    const photo = `data:image/jpeg;base64,${Buffer.from('jpegbytes').toString('base64')}`;
-    const result = await checkInBonusService(USER, 'digital-detox', { comment: ' Phone in a drawer ', photo }, 'en', NOW);
+    const result = await checkInBonusService(USER, 'digital-detox', { comment: ' Phone in a drawer ' }, 'en', NOW);
     expect(result.status).toBe(200);
-    expect(result.data).toMatchObject({ state: 'completed', comment: 'Phone in a drawer', photoUrl: `/api/bonuses/photos/${'b'.repeat(24)}` });
-    expect(bonusRepository.createPhoto).toHaveBeenCalledWith(USER, 'image/jpeg', Buffer.from('jpegbytes'));
+    expect(result.data).toMatchObject({ state: 'completed', comment: 'Phone in a drawer' });
+    expect(result.data).not.toHaveProperty('photoUrl');
     expect(bonusRepository.upsert).toHaveBeenCalledWith(USER, START, 'digital-detox', {
       dates: [],
       completedAt: NOW,
       comment: 'Phone in a drawer',
-      photoId: 'b'.repeat(24),
     });
   });
 

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UserDocument } from '@/features/auth/schema/user.schema';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import {
+  acceptTermsService,
   getMyProfileService,
   publishService,
   toProfile,
@@ -286,6 +287,28 @@ describe('profile.service', () => {
         timezone: 'Asia/Tbilisi',
         needsAbout: false,
       });
+    });
+  });
+
+  describe('acceptTermsService', () => {
+    it('saves the consent date once and clears needsConsent', async () => {
+      vi.mocked(profileRepository.findById).mockResolvedValueOnce({ ...baseUser, termsAcceptedAt: null } as UserDocument);
+      const now = new Date('2026-12-07T10:00:00Z');
+      const result = await acceptTermsService(userId, now);
+      expect(result.status).toBe(200);
+      expect(profileRepository.updateById).toHaveBeenCalledWith(userId, { termsAcceptedAt: now });
+      expect(result.data).toMatchObject({ needsConsent: false });
+    });
+
+    it('keeps the first consent date', async () => {
+      const first = new Date('2026-12-01T10:00:00Z');
+      vi.mocked(profileRepository.findById).mockResolvedValueOnce({ ...baseUser, termsAcceptedAt: first } as UserDocument);
+      expect((await acceptTermsService(userId)).status).toBe(200);
+      expect(profileRepository.updateById).not.toHaveBeenCalled();
+    });
+
+    it('flags accounts without consent', () => {
+      expect(toProfile({ ...baseUser, termsAcceptedAt: null } as UserDocument, 0).needsConsent).toBe(true);
     });
   });
 });

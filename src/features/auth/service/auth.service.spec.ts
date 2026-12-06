@@ -31,6 +31,7 @@ const signUpInput = {
   city: 'Tbilisi',
   interests: ['Yoga', 'Books', 'Yoga'],
   timezone: 'Asia/Tbilisi',
+  acceptTerms: true as const,
 };
 
 describe('registerService', () => {
@@ -49,6 +50,13 @@ describe('registerService', () => {
     const result = await registerService(signUpInput);
     expect(result.status).toBe(201);
     expect(result.data).toEqual({ message: 'Account created' });
+  });
+
+  it('saves the Terms/Privacy consent date', async () => {
+    mockRepo.findByEmail.mockResolvedValueOnce(null);
+    mockRepo.create.mockResolvedValueOnce('507f1f77bcf86cd799439011');
+    await registerService(signUpInput);
+    expect(mockRepo.create).toHaveBeenCalledWith(expect.objectContaining({ termsAcceptedAt: expect.any(Date) }));
   });
 
   it('creates user with default role "user"', async () => {

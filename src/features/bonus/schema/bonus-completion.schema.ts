@@ -10,7 +10,6 @@ const BonusCompletionSchema = new Schema(
     dates: { type: [String], required: true, default: [] },
     completedAt: { type: Date, required: false, default: null },
     comment: { type: String, required: false, default: '' },
-    photoId: { type: Schema.Types.ObjectId, ref: 'BonusPhoto', required: false, default: null },
     // private journal: never sent to teammates
     reflection: { type: String, required: false, default: '' },
     letter: { type: String, required: false, default: '' },

@@ -45,6 +45,14 @@
       "invite": {
         "title": "You are invited",
         "description": "A friend invited you to their team on 75 Challenge Club."
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "description": "What 75 Challenge Club collects, why, who sees it and how you stay in control."
+      },
+      "terms": {
+        "title": "Terms of Use",
+        "description": "The rules for using 75 Challenge Club: age, subscription, behavior and health."
       }
     }
   },
@@ -459,7 +467,6 @@
     "unlocked": "Bonus challenge unlocked!",
     "dayBonus": "Day {day} bonus",
     "complete": "Bonus complete — badge earned!",
-    "yourPhoto": "Your bonus photo",
     "lastDay": "Last day — finish by midnight",
     "untilTomorrow": "Open until tomorrow, midnight",
     "until": "Open until {month, select, m0 {Jan} m1 {Feb} m2 {Mar} m3 {Apr} m4 {May} m5 {Jun} m6 {Jul} m7 {Aug} m8 {Sep} m9 {Oct} m10 {Nov} m11 {Dec} other {}} {day}",
@@ -469,10 +476,6 @@
     "placeholderStreak": "How did it go? (optional)",
     "placeholderSingle": "Where / how did it go? (optional)",
     "commentLabel": "Comment (optional)",
-    "selectedPhoto": "Selected photo",
-    "removePhoto": "Remove photo",
-    "addPhoto": "Add a photo (optional)",
-    "photoReadFailed": "Could not read that photo.",
     "teaser": "Next surprise in {count, plural, one {<b>#</b> day} other {<b>#</b> days}}",
     "mornings": "Mornings",
     "morningsDone": "{done} of {required} mornings done",
@@ -480,15 +483,13 @@
     "badges": "Bonus badges",
     "alreadyDone": "Already checked off.",
     "closed": "This bonus is closed.",
-    "photoTooLarge": "That photo is too large. Try another one.",
     "saveFailed": "Could not save. Try again.",
     "team": {
       "heading": "Bonus challenge",
       "notYet": "Not yet",
       "done": "Done",
       "missed": "Missed",
-      "locked": "Not unlocked yet",
-      "photoAlt": "{name}'s bonus photo"
+      "locked": "Not unlocked yet"
     },
     "growLabel": "Grow",
     "safetyLabel": "Safety first",
@@ -555,7 +556,10 @@
     "upload": {
       "description": "Choose who can see it. You can change this any time.",
       "uploading": "Uploading…",
-      "save": "Save photo"
+      "save": "Save photo",
+      "preparing": "Preparing photo…",
+      "privateNote": "Only you can see private photos.",
+      "privacyLink": "Privacy Policy"
     },
     "public": {
       "stripLabel": "{name}'s journey photos",
@@ -575,13 +579,14 @@
       "shareNow": "Share"
     },
     "errors": {
-      "tooLarge": "That photo is larger than 5 MB. Try another one.",
-      "invalidImage": "Only JPEG, PNG or WEBP photos work.",
+      "tooLarge": "That photo is too large, even after resizing. Try another one.",
+      "invalidImage": "That file isn't a photo we can read. Try a JPEG, PNG or WEBP photo.",
       "windowClosed": "This photo can no longer be added for this attempt.",
       "notConfigured": "Photo uploads are not available right now.",
-      "uploadFailed": "Could not upload. Try again.",
+      "uploadFailed": "Couldn't upload the photo. Check your connection and try again.",
       "loadFailed": "Could not load your photos.",
-      "saveFailed": "Could not save. Try again."
+      "saveFailed": "Could not save. Try again.",
+      "heicUnsupported": "This browser can't open HEIC photos. On iPhone, upload from Safari, or set Settings → Camera → Formats → Most Compatible and try again."
     },
     "diary": {
       "title": "My journal",
@@ -929,6 +934,163 @@
     "offline": {
       "title": "No internet connection",
       "text": "Check your connection and try again."
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {date}",
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Use",
+    "navLabel": "Legal",
+    "otherPrivacy": "Read the Privacy Policy",
+    "otherTerms": "Read the Terms of Use",
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "75 Challenge Club helps you take on a 75-day habit challenge with a small team. Here is, in plain words, what we collect, why, who can see it and how you stay in control.",
+      "sections": {
+        "collect": {
+          "title": "What we collect",
+          "items": {
+            "a": "Account: your name and email. If you sign up with a password, it is stored only as a secure hash.",
+            "b": "About you: age, city and interests.",
+            "c": "Your challenge: the challenges you picked, their schedule and your Day counter.",
+            "d": "Activity: check-ins and comments, team plans and replies, bonus challenge notes and private journal answers.",
+            "e": "Optional Before & After photos (Day 1 and Day 75). No other photos are uploaded.",
+            "f": "Team membership.",
+            "g": "Settings: your language preference.",
+            "h": "The date you agreed to the Terms of Use and this Privacy Policy.",
+            "i": "Subscription status (trial, active, cancelled). Card details stay with Dodo Payments."
+          }
+        },
+        "why": {
+          "title": "Why we use it",
+          "items": {
+            "a": "To run your challenge: your Day counter, check-ins and progress.",
+            "b": "To match you with people and teams who picked similar challenges.",
+            "c": "To show your team's progress to your teammates.",
+            "d": "To process your subscription.",
+            "e": "To keep the service secure and fix problems."
+          },
+          "text": "We don't sell your data and we don't use it for advertising."
+        },
+        "visibility": {
+          "title": "Who sees what",
+          "items": {
+            "a": "Your teammates: your name, initials avatar, Day, check-ins and comments, and your team plans and replies.",
+            "b": "People in Discover: your name, age, city, interests and challenges.",
+            "c": "Before & After photos are private by default: only you can see them. If you make one public, it shows on your profile to teammates and people who see you in Discover. You can make it private again or delete it any time.",
+            "d": "Your journal answers stay private unless you choose to share them."
+          }
+        },
+        "services": {
+          "title": "Services we use",
+          "text": "Each service gets only what it needs to do its job:",
+          "items": {
+            "a": "Google: sign-in with Google, only if you choose it.",
+            "b": "MongoDB Atlas: the database where your account and activity are stored.",
+            "c": "Cloudinary: storage for Before & After photos. Private photos are opened only through signed links given to you.",
+            "d": "Vercel: hosting of the app.",
+            "e": "Dodo Payments: subscriptions and payments. They process your card; we never see or store card details.",
+            "f": "OpenRouter: AI challenge suggestions. Only your interests are sent, never your photos, name, email, age or city."
+          }
+        },
+        "cookies": {
+          "title": "Cookies",
+          "text": "We use only necessary cookies: your sign-in session and your language choice, plus a short-lived one that remembers an invite link while you sign up. No advertising or tracking cookies."
+        },
+        "retention": {
+          "title": "How long we keep data",
+          "text": "We keep your data while your account exists. When you delete your account, your profile, check-ins, comments, plans, bonus notes, team membership and photos (including the files in Cloudinary) are deleted right away. Dodo Payments may keep payment records as the law requires."
+        },
+        "control": {
+          "title": "Your data, your control",
+          "text": "In Profile → Settings → My data you can download a copy of your data (a JSON file) and delete your account with all its data, including photos, at any time."
+        },
+        "rights": {
+          "title": "Your rights",
+          "items": {
+            "a": "Access: see and download the data we hold about you.",
+            "b": "Correction: edit your details in Profile, or ask us to fix them.",
+            "c": "Deletion: delete your account and all its data at any time.",
+            "d": "Withdraw consent: make photos private, delete them or delete your account. This does not affect what was done before.",
+            "e": "Complain to the Personal Data Protection Service of Georgia or, in the EU, to your local data protection authority."
+          }
+        },
+        "age": {
+          "title": "{minAge}+ only",
+          "text": "75 Challenge Club is only for people aged {minAge} and over. We don't knowingly collect data from anyone younger."
+        },
+        "law": {
+          "title": "Legal basis",
+          "text": "We process personal data in line with the Law of Georgia on Personal Data Protection and, for users in the European Union, the GDPR: based on your consent and on what is needed to provide the service you signed up for."
+        },
+        "contact": {
+          "title": "Contact",
+          "text": "Questions or requests about your data: {email}"
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "intro": "These terms apply when you use 75 Challenge Club. By creating an account you agree to them.",
+      "sections": {
+        "age": {
+          "title": "{minAge}+ only",
+          "text": "You must be at least {minAge} years old to use 75 Challenge Club."
+        },
+        "subscription": {
+          "title": "Subscription",
+          "text": "Every new account starts with a {trialDays}-day free trial. After that, full access costs {monthly} per month or {yearly} per year.",
+          "items": {
+            "a": "Payments are handled by Dodo Payments. We never see or store your card details.",
+            "b": "Cancel any time from the Plans page (Manage subscription). You keep access until the end of the period you paid for.",
+            "c": "Prices may change; we will tell you before a change affects your subscription."
+          }
+        },
+        "behavior": {
+          "title": "Be respectful",
+          "items": {
+            "a": "No harassment, hate or bullying.",
+            "b": "No inappropriate photos or comments.",
+            "c": "No spam, fake accounts or pretending to be someone else."
+          },
+          "text": "We may remove content or accounts that break these rules."
+        },
+        "content": {
+          "title": "Your content",
+          "text": "You are responsible for what you post. Comments are visible to your teammates, and photos you make public are visible to other users. Don't post anything you don't have the right to share."
+        },
+        "health": {
+          "title": "Health",
+          "text": "This is not medical advice. Check with a doctor before starting new physical activities or diets, especially if you have a health condition."
+        },
+        "liability": {
+          "title": "Limitation of liability",
+          "text": "75 Challenge Club is provided as is. To the extent the law allows, we are not liable for indirect losses, for injuries from activities you choose to do, or for content posted by other users."
+        },
+        "changes": {
+          "title": "Changes to these terms",
+          "text": "We may update these terms. If a change is important, we will let you know in the app before it applies. The date at the top shows the latest version."
+        },
+        "contact": {
+          "title": "Contact",
+          "text": "Questions about these terms: {email}"
+        }
+      }
+    },
+    "consent": {
+      "agree": "I agree to the <terms>Terms of Use</terms> and <privacy>Privacy Policy</privacy>",
+      "required": "Please agree to the Terms of Use and Privacy Policy to continue.",
+      "promptTitle": "One quick thing",
+      "promptText": "Please read and accept our Terms of Use and Privacy Policy to keep using 75 Challenge Club.",
+      "continue": "Continue",
+      "saveFailed": "Could not save. Try again."
+    },
+    "myData": {
+      "title": "My data",
+      "hint": "Download a copy of everything we store about you, or delete your account and all its data, including photos.",
+      "download": "Download my data",
+      "downloading": "Preparing…",
+      "downloadFailed": "Could not download your data. Try again."
     }
   }
 }

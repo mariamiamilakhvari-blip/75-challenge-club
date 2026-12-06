@@ -11,6 +11,7 @@ import { PasswordInput } from '@/features/auth/components/password-input';
 import { useRegister } from '@/features/auth/hooks/use-register';
 import { useAuthStore } from '@/features/auth/hooks/useAuthStore';
 import { SignUpSchema, SignUpType } from '@/features/auth/validations/auth.validation';
+import { ConsentCheckbox } from '@/features/legal/components/consent-checkbox';
 import { Button } from '@/shared/components/ui/button';
 import { ErrorNote } from '@/shared/components/ui/error-note';
 import {
@@ -22,6 +23,7 @@ import {
   FormMessage,
 } from '@/shared/components/ui/form';
 import { Input } from '@/shared/components/ui/input';
+import { MIN_AGE } from '@/shared/const/legal.const';
 import { useZodErrors } from '@/shared/hooks/use-zod-errors';
 
 const browserTimezone = (): string => {
@@ -48,6 +50,7 @@ export const SignUpForm = () => {
       city: '',
       interests: [],
       timezone: 'UTC',
+      acceptTerms: undefined,
     },
   });
 
@@ -131,7 +134,7 @@ export const SignUpForm = () => {
                     <Input
                       type="number"
                       inputMode="numeric"
-                      min={13}
+                      min={MIN_AGE}
                       max={100}
                       placeholder={t('placeholders.age')}
                       className="h-12 rounded-xl px-4"
@@ -169,6 +172,19 @@ export const SignUpForm = () => {
                 <InterestPicker value={field.value} onChange={field.onChange} />
                 <FormMessage />
               </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="acceptTerms"
+            render={({ field, fieldState }) => (
+              <ConsentCheckbox
+                id="accept-terms"
+                checked={field.value === true}
+                onChange={(checked) => field.onChange(checked ? true : undefined)}
+                invalid={Boolean(fieldState.error)}
+              />
             )}
           />
 

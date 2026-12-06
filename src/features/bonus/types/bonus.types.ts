@@ -26,7 +26,6 @@ export type UnlockedBonus = {
   tracker: boolean[];
   checkedToday: boolean;
   comment: string;
-  photoUrl: string | null;
   // private answers (owner only)
   journal: { reflection: string; letter: string; goal: string };
   journalFields: BonusJournalField[];
@@ -63,7 +62,6 @@ export type TeamBonusMember = {
   status: 'locked' | 'active' | 'completed' | 'missed';
   progress: number;
   comment: string;
-  photoUrl: string | null;
 };
 
 export type TeamBonus = {

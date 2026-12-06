@@ -6,8 +6,6 @@ vi.mock('@/features/bonus/repository/bonus.repository', () => ({
     findByUsers: vi.fn(),
     findOne: vi.fn(),
     upsert: vi.fn(),
-    createPhoto: vi.fn(),
-    findPhoto: vi.fn(),
   },
 }));
 vi.mock('@/features/profile/repository/profile.repository', () => ({ profileRepository: { findById: vi.fn() } }));
@@ -38,7 +36,7 @@ const user = (overrides: Record<string, unknown> = {}) =>
   }) as never;
 
 const doc = (overrides: Record<string, unknown> = {}) =>
-  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', photoId: null, ...overrides }) as never;
+  ({ userId: oid(USER), attemptStart: START, bonusKey: 'digital-detox', dates: [], completedAt: null, comment: '', ...overrides }) as never;
 
 function sync(today: string, overrides: Record<string, unknown> = {}) {
   const u = user(overrides);

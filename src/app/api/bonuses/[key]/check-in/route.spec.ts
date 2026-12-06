@@ -24,7 +24,7 @@ describe('POST /api/bonuses/[key]/check-in', () => {
     expect((await call()).status).toBe(401);
   });
 
-  it('returns 400 for an invalid photo or comment', async () => {
+  it('returns 400 for an invalid comment', async () => {
     vi.mocked(sessionReader.currentUserId).mockResolvedValueOnce('me');
     vi.mocked(validateBody).mockResolvedValueOnce(NextResponse.json({ error: 'VALIDATION_ERROR' }, { status: 400 }));
     expect((await call()).status).toBe(400);

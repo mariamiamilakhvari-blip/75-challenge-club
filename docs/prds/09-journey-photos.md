@@ -15,7 +15,7 @@ Optional Day 1 and Day 75 photos per attempt. Private by default; the owner deci
 - The Today prompt is hidden when Cloudinary isn't configured.
 
 ## Visibility
-- Upload dialog: preview + "Private – only me" (Lock icon, pre-selected) / "Public – visible on my profile" (Globe icon), each with its explanation (`journey.visibility.*` in `messages/*.json`).
+- Upload dialog: preview + "Private – only me" (Lock icon, pre-selected) / "Public – visible on my profile" (Globe icon), each with its explanation (`journey.visibility.*` in `messages/*.json`), and the line "Only you can see private photos." / "პირად ფოტოებს მხოლოდ შენ ხედავ." with a link to `/privacy` (new tab). These are the only photos in the app (bonus challenges have no photos).
 - Choosing Public (at upload or later) asks: "Everyone who views your profile will see this photo. Continue?"
 - Every photo shows a "Private" (Lock) / "Public" (Globe) badge. Owners can switch either way, replace (inside the window) or delete at any time. Nothing becomes public automatically.
 - Others see only public photos: Discover card and Team header (avatar with a camera badge → sheet).
@@ -29,7 +29,7 @@ Optional Day 1 and Day 75 photos per attempt. Private by default; the owner deci
 - Uploads are server-side and signed with `CLOUDINARY_URL` (`src/shared/lib/cloudinary.ts`); the secret never reaches the browser.
 - Images are `authenticated` assets: viewable only through signed URLs (`f_auto,q_auto`) that the API hands out after checking visibility. Private photos are only returned to their owner.
 - Making a photo private moves it to a new public id (with CDN invalidation), so links seen while it was public stop working.
-- Browser resizes to max 1280 px JPEG; server checks the real file type (magic bytes: JPEG/PNG/WEBP) and max 5 MB.
+- Browser converts and resizes every photo to max 1280 px JPEG before upload (preview shows the converted image). iPhone: Safari hands over JPEG (or decodes HEIC itself); a browser that cannot read HEIC shows a clear "can't open HEIC" message instead of failing. Any other failure: "Couldn't upload the photo. Check your connection and try again." Server checks the real file type (magic bytes: JPEG/PNG/WEBP) and max 3 MB after resizing (Vercel caps request bodies at 4.5 MB).
 - Deleting a photo deletes the image in Cloudinary. Deleting the account deletes all journey images + the folder (and refuses if Cloudinary is unavailable, so nothing is orphaned).
 
 ## Account deletion (Profile → Delete account)

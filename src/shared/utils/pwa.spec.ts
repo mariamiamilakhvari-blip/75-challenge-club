@@ -18,7 +18,6 @@ describe('pwa fetch strategy', () => {
     expect(req('/api/auth/session')).toBe('network');
     expect(req('/api/billing/checkout', { method: 'POST' })).toBe('network');
     expect(req('/api/journey/photos/abc')).toBe('network');
-    expect(req('/api/bonuses/photos/abc')).toBe('network');
     expect(req('/checkout', { sameOrigin: false })).toBe('network');
     expect(req('/sign-in', { navigation: true })).toBe('network');
     expect(req('/sign-up', { navigation: true })).toBe('network');

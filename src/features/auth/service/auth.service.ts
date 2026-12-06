@@ -21,6 +21,7 @@ export async function registerService(
     city: input.city,
     interests,
     timezone: input.timezone,
+    termsAcceptedAt: new Date(),
   });
 
   return { data: { message: 'Account created' }, status: 201 };

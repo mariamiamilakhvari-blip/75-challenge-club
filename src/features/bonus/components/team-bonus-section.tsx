@@ -1,6 +1,5 @@
 'use client';
 import { CheckCircle2, Lock } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { BonusIcon } from '@/features/bonus/components/bonus-icon';
@@ -57,16 +56,6 @@ export const TeamBonusSection = ({ bonuses, members }: TeamBonusSectionProps) =>
                   )}
                 </div>
                 {m.comment && <p className="mt-1 text-sm text-muted-foreground">{tc('quoted', { text: m.comment })}</p>}
-                {m.photoUrl && (
-                  <Image
-                    src={m.photoUrl}
-                    alt={t('photoAlt', { name: nameOf(m.userId) })}
-                    width={240}
-                    height={160}
-                    unoptimized
-                    className="mt-2 h-40 w-full rounded-lg object-cover"
-                  />
-                )}
               </li>
             ))}
           </ul>

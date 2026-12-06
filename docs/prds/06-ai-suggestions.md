@@ -6,6 +6,8 @@ Help new users pick a good starter set of challenges and weekdays from their int
 ## Scope
 Onboarding only. No motivation messages, recaps, or chat.
 
+Privacy: the prompt contains only the user's interests (never name, email, age, city or photos), as promised in `/privacy`.
+
 ## Behaviour
 - 2–3 picks from the 5 optional preset challenges only (never required ones), each with a short reason tied to interests.
 - Shown as a "Suggested" badge (Sparkles icon) on matching optional cards (no separate panel, no auto-select).

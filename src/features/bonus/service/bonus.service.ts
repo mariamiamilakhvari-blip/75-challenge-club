@@ -5,7 +5,6 @@ import { BonusBadge, BonusJournal, TodayBonus, UnlockedBonus } from '@/features/
 import { BonusCheckInType } from '@/features/bonus/validations/bonus.validation';
 import { profileRepository } from '@/features/profile/repository/profile.repository';
 import { syncStreak } from '@/features/profile/service/streak.service';
-import { BONUS_PHOTO_MAX_BYTES } from '@/shared/const/bonus-limits.const';
 import { BONUS_CHALLENGES, BonusDefinition } from '@/shared/const/bonus.const';
 import { CHALLENGE_LENGTH_DAYS } from '@/shared/const/challenge.const';
 import { Locale } from '@/shared/const/locale.const';
@@ -26,11 +25,6 @@ import {
   windowDates,
 } from '@/shared/utils/bonus';
 import { dayNumber } from '@/shared/utils/streak';
-
-const DATA_URL_PATTERN = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/;
-
-export const photoUrl = (photoId: { toString(): string } | null | undefined): string | null =>
-  photoId ? `/api/bonuses/photos/${photoId.toString()}` : null;
 
 export const toProgress = (doc: BonusCompletionDocument | undefined | null): BonusProgress | null =>
   doc ? { completedAt: doc.completedAt ?? null, dates: [...doc.dates] } : null;
@@ -68,7 +62,6 @@ export function toUnlockedBonus(
     tracker: bonus.kind === 'streak' ? windowDates(streakStart, bonus).map((date) => dates.has(date)) : [],
     checkedToday: bonus.kind === 'streak' ? dates.has(today) : Boolean(doc?.completedAt),
     comment: doc?.comment ?? '',
-    photoUrl: photoUrl(doc?.photoId),
     journal: { reflection: doc?.reflection ?? '', letter: doc?.letter ?? '', goal: doc?.goal ?? '' },
     journalFields: [...bonus.journalFields],
     savedLetter: bonus.showsLetter ? savedLetter || null : null,
@@ -130,15 +123,6 @@ export async function getBadgesService(userId: string, locale: Locale): Promise<
   return { data: badgesFrom(await bonusRepository.findByUser(userId), locale), status: 200 };
 }
 
-async function savePhoto(userId: string, dataUrl: string | undefined): Promise<string | null | 'TOO_LARGE'> {
-  if (!dataUrl) return null;
-  const match = DATA_URL_PATTERN.exec(dataUrl);
-  if (!match) return null;
-  const data = Buffer.from(match[2], 'base64');
-  if (data.length > BONUS_PHOTO_MAX_BYTES) return 'TOO_LARGE';
-  return bonusRepository.createPhoto(userId, match[1], data);
-}
-
 export type OwnBonus = { streakStart: string; today: string; bonus: BonusDefinition; doc: BonusCompletionDocument | null };
 
 /**
@@ -180,7 +164,6 @@ export async function respond(
   locale: Locale
 ): Promise<ServiceResult<UnlockedBonus>> {
   await bonusRepository.upsert(userId, streakStart, bonus.key, update);
-  // a new photo id arrives as a string; the earlier one (if any) stays from `doc`
   const saved = { ...doc, ...update } as BonusCompletionDocument;
   const letter = await savedLetterFor(userId, streakStart, bonus);
   return { data: toUnlockedBonus(bonus, streakStart, today, saved, locale, letter), status: 200 };
@@ -202,16 +185,12 @@ export async function checkInBonusService(
   if (state === 'missed') return { data: { error: 'BONUS_MISSED' }, status: 409 };
   if (bonus.kind === 'streak' && doc?.dates.includes(today)) return { data: { error: 'ALREADY_DONE' }, status: 409 };
 
-  const photoId = await savePhoto(userId, input.photo);
-  if (photoId === 'TOO_LARGE') return { data: { error: 'PHOTO_TOO_LARGE' }, status: 413 };
-
   const dates = bonus.kind === 'streak' ? [...(doc?.dates ?? []), today] : [...(doc?.dates ?? [])];
   const finished = bonus.kind === 'single' || dates.length >= bonus.requiredCount;
   const update = {
     dates,
     completedAt: finished ? now : null,
     comment: input.comment?.trim() || doc?.comment || '',
-    ...(photoId ? { photoId } : {}),
   };
   return respond(userId, loaded.value, update, locale);
 }

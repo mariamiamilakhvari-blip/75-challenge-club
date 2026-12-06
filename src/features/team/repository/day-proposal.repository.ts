@@ -32,4 +32,17 @@ export const dayProposalRepository = {
     await mongo.connect();
     await DayProposalModel.updateOne({ _id: id }, { $addToSet: { declined: userId }, $pull: { accepted: userId } });
   },
+
+  async deleteByProposer(userId: string): Promise<void> {
+    await mongo.connect();
+    await DayProposalModel.deleteMany({ proposerId: userId });
+  },
+
+  async removeVotes(userId: string): Promise<void> {
+    await mongo.connect();
+    await DayProposalModel.updateMany(
+      { $or: [{ accepted: userId }, { declined: userId }] },
+      { $pull: { accepted: userId, declined: userId } }
+    );
+  },
 };

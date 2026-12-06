@@ -1,6 +1,5 @@
 'use client';
 import { CheckCircle2, Mail } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import { BonusDoneForm } from '@/features/bonus/components/bonus-done-form';
@@ -90,9 +89,6 @@ export const BonusCard = ({
             {t('complete')}
           </p>
           {bonus.comment && <p className="text-sm">{tc('quoted', { text: bonus.comment })}</p>}
-          {bonus.photoUrl && (
-            <Image src={bonus.photoUrl} alt={t('yourPhoto')} width={160} height={160} unoptimized className="size-40 rounded-xl object-cover" />
-          )}
           <BonusJournalForm bonus={bonus} busy={journalBusy} saved={journalSaved} onSave={(input) => onSaveJournal(bonus.key, input)} />
         </div>
       ) : (

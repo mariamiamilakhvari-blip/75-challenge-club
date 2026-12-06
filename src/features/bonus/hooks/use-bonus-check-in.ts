@@ -11,7 +11,6 @@ const ERROR_KEYS: Record<string, string> = {
   ALREADY_DONE: 'alreadyDone',
   BONUS_MISSED: 'closed',
   NOT_FOUND: 'closed',
-  PHOTO_TOO_LARGE: 'photoTooLarge',
 };
 
 export const useBonusCheckIn = (onDone: () => Promise<void> | void) => {

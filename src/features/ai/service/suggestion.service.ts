@@ -56,9 +56,8 @@ export function buildPrompt(user: UserDocument, locale: Locale): ChatMessage[] {
   ).join(
     '\n'
   );
+  // privacy: interests only — never name, email, age, city or photos (see /privacy)
   const interests = user.interests.length > 0 ? user.interests.join(', ') : 'not specified';
-  const age = user.age ?? 'unknown';
-  const city = user.city?.trim() || 'unknown';
 
   const system = [
     'You are a friendly habit coach for a 75-day group challenge app.',
@@ -66,7 +65,7 @@ export function buildPrompt(user: UserDocument, locale: Locale): ChatMessage[] {
   ].join(' ');
 
   const userPrompt = [
-    `User profile — interests: ${interests}; age: ${age}; city: ${city}.`,
+    `User profile — interests: ${interests}.`,
     '',
     `Every user already does these required challenges: ${required}. Do NOT suggest them.`,
     `Pick ${MIN_SUGGESTIONS} extra optional challenges for this user ` +

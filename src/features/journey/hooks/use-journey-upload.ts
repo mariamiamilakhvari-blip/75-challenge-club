@@ -1,15 +1,13 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import { JourneyPhoto } from '@/features/journey/types/journey.types';
 import { JOURNEY_PHOTO_MAX_BYTES, JOURNEY_PHOTO_MAX_DIMENSION, JourneyKind, JourneyVisibility } from '@/shared/const/journey.const';
 import { http } from '@/shared/lib/http';
-import { resizeImageToDataUrl } from '@/shared/utils/image';
+import { dataUrlBytes, isHeicFile, looksLikeImage, resizeImageToDataUrl } from '@/shared/utils/image';
 
-const ACCEPTED = new Set(['image/jpeg', 'image/png', 'image/webp']);
-
-// API error code → message key (journey.errors.*)
+// API error code → message key (journey.errors.*); anything else (offline, timeout, 5xx) → uploadFailed
 const ERROR_KEYS: Record<string, string> = {
   PHOTO_TOO_LARGE: 'tooLarge',
   INVALID_IMAGE: 'invalidImage',
@@ -17,27 +15,45 @@ const ERROR_KEYS: Record<string, string> = {
   PHOTOS_NOT_CONFIGURED: 'notConfigured',
 };
 
-// base64 data URL → approximate byte size
-const dataUrlBytes = (dataUrl: string) => Math.floor(((dataUrl.length - dataUrl.indexOf(',') - 1) * 3) / 4);
-
+/**
+ * Two steps: `prepare` converts the picked file in the browser (HEIC via Safari, any size → max 1280 px JPEG),
+ * so the preview shows exactly what will be uploaded; `upload` sends it.
+ */
 export const useJourneyUpload = (onUploaded: (photo: JourneyPhoto) => void) => {
   const t = useTranslations('journey.errors');
   const [busy, setBusy] = useState(false);
+  const [preparing, setPreparing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const upload = async (kind: JourneyKind, file: File, visibility: JourneyVisibility): Promise<boolean> => {
+  const prepare = useCallback(
+    async (file: File): Promise<string | null> => {
+      setError(null);
+      if (!looksLikeImage(file)) {
+        setError(t('invalidImage'));
+        return null;
+      }
+      setPreparing(true);
+      try {
+        const photo = await resizeImageToDataUrl(file, JOURNEY_PHOTO_MAX_DIMENSION, JOURNEY_PHOTO_MAX_BYTES);
+        if (dataUrlBytes(photo) > JOURNEY_PHOTO_MAX_BYTES) {
+          setError(t('tooLarge'));
+          return null;
+        }
+        return photo;
+      } catch {
+        setError(t(isHeicFile(file) ? 'heicUnsupported' : 'invalidImage'));
+        return null;
+      } finally {
+        setPreparing(false);
+      }
+    },
+    [t]
+  );
+
+  const upload = async (kind: JourneyKind, photo: string, visibility: JourneyVisibility): Promise<boolean> => {
     setError(null);
-    if (!ACCEPTED.has(file.type)) {
-      setError(t('invalidImage'));
-      return false;
-    }
     setBusy(true);
     try {
-      const photo = await resizeImageToDataUrl(file, JOURNEY_PHOTO_MAX_DIMENSION);
-      if (dataUrlBytes(photo) > JOURNEY_PHOTO_MAX_BYTES) {
-        setError(t('tooLarge'));
-        return false;
-      }
       onUploaded(await http.post<JourneyPhoto>('/journey/photos', { kind, visibility, photo }));
       return true;
     } catch (err) {
@@ -49,5 +65,5 @@ export const useJourneyUpload = (onUploaded: (photo: JourneyPhoto) => void) => {
     }
   };
 
-  return { upload, busy, error, clearError: () => setError(null) };
+  return { prepare, upload, busy, preparing, error, clearError: () => setError(null) };
 };
