@@ -10,8 +10,6 @@ import { getPreset, missingRequired, normalizeDays } from '@/shared/utils/challe
 import { todayInTimezone } from '@/shared/utils/date';
 import { displayDay } from '@/shared/utils/streak';
 
-const CUSTOM_PREFIX = 'custom-';
-
 function needsAbout(user: UserDocument): boolean {
   const ageMissing = user.age === null || user.age === undefined;
   const cityMissing = !user.city || user.city.trim() === '';
@@ -36,7 +34,6 @@ export function toProfile(user: UserDocument, day: number): Profile {
     challenges: user.challenges.map((challenge) => ({
       key: challenge.key,
       title: challenge.title,
-      custom: challenge.custom,
       days: [...challenge.days],
     })),
     published: user.published,
@@ -65,17 +62,16 @@ function normalizeChallenges(input: UpdateChallengesType): NormalizeResult {
   for (const challenge of input.challenges) {
     if (seen.has(challenge.key)) continue;
 
-    const preset = challenge.custom ? undefined : getPreset(challenge.key);
-    if (challenge.custom ? !challenge.key.startsWith(CUSTOM_PREFIX) : !preset) {
-      return { ok: false, error: 'INVALID_CHALLENGE' };
-    }
+    // only the fixed presets can be picked
+    const preset = getPreset(challenge.key);
+    if (!preset) return { ok: false, error: 'INVALID_CHALLENGE' };
 
     const days = normalizeDays(challenge.key, challenge.days);
     if (!days) return { ok: false, error: 'INVALID_DAYS' };
 
     // presets keep a canonical English title in the DB (the UI shows them by key, in the viewer's language)
-    const title = preset ? (i18n.challengeTitle('en', challenge.key) ?? challenge.title) : challenge.title;
-    challenges.push({ key: challenge.key, title, custom: !preset, days });
+    const title = i18n.challengeTitle('en', challenge.key) ?? challenge.title;
+    challenges.push({ key: challenge.key, title, days });
     seen.add(challenge.key);
   }
 

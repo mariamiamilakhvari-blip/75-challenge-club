@@ -60,7 +60,7 @@ export type DayProposalView = {
 export type TeamGridRow = {
   key: string;
   title: string;
-  kind: ChallengeKind | 'custom';
+  kind: ChallengeKind;
   // scheduled presets: exact day count a shared-days proposal must have
   requiredDays: number | null;
   cells: TeamCell[];

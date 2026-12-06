@@ -13,7 +13,7 @@ import { CHALLENGE_LENGTH_DAYS, MONTHLY_EXCEPTIONS_ALLOWED } from '@/shared/cons
 import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
 import { subscriptionGuard } from '@/shared/utils/access';
-import { challengeKind, isMonthly } from '@/shared/utils/challenge-rules';
+import { challengeKind, isMonthly, keepPresets } from '@/shared/utils/challenge-rules';
 import { todayInTimezone, weekdayIndex } from '@/shared/utils/date';
 import { buildDoneByDate, exceptionsUsedInMonth, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
@@ -37,13 +37,13 @@ async function loadPublishedUser(userId: string): Promise<PublishedUserResult> {
 function buildItems(user: UserDocument, today: string, monthCheckIns: CheckInDocument[]): TodayItem[] {
   const weekday = weekdayIndex(today);
   const byKey = new Map(monthCheckIns.filter((c) => c.date === today).map((c) => [c.challengeKey, c]));
-  return user.challenges
+  return keepPresets(user.challenges)
     .filter((c) => c.days.includes(weekday))
     .map((c) => {
       const checkIn = byKey.get(c.key);
       const item: TodayItem = {
         key: c.key,
-        // presets are shown by key in the viewer's language; custom titles as written
+        // shown by key in the viewer's language; the stored title is a fallback
         title: c.title,
         kind: challengeKind(c.key),
         done: Boolean(checkIn),
@@ -80,7 +80,7 @@ async function buildTeammates(user: UserDocument): Promise<TeammateProgress[]> {
   return members.map((member) => {
     const id = member._id.toString();
     const date = todayById.get(id) ?? '';
-    const scheduled = scheduledKeysFor(member.challenges, date);
+    const scheduled = scheduledKeysFor(keepPresets(member.challenges), date);
     const own = checkIns.filter((c) => c.userId.toString() === id && c.date >= firstOfMonth(date) && c.date <= date);
     const doneKeys = buildDoneByDate(own).get(date) ?? new Set<string>();
     return {

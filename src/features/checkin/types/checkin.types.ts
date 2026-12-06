@@ -3,7 +3,7 @@ import { TodayCelebrations } from '@/features/celebration/types/celebration.type
 import { TodayJourney } from '@/features/journey/types/journey.types';
 import { ChallengeKind } from '@/shared/const/challenge.const';
 
-export type TodayItemKind = ChallengeKind | 'custom';
+export type TodayItemKind = ChallengeKind;
 
 export type TodayItem = {
   key: string;

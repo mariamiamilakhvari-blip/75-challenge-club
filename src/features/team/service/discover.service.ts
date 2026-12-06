@@ -7,6 +7,7 @@ import { DiscoverCard } from '@/features/team/types/team.types';
 import { MAX_TEAM_SIZE } from '@/shared/const/challenge.const';
 import { ServiceResult } from '@/shared/types/common';
 import { subscriptionGuard } from '@/shared/utils/access';
+import { keepPresets } from '@/shared/utils/challenge-rules';
 
 type ScheduledChallenge = { key: string; days: number[] };
 
@@ -40,10 +41,9 @@ export function computeOverlap(mine: ScheduledChallenge[], theirs: ScheduledChal
 }
 
 export function toUserChallenges(user: UserDocument): UserChallenge[] {
-  return user.challenges.map((c) => ({
+  return keepPresets(user.challenges).map((c) => ({
     key: c.key,
     title: c.title,
-    custom: c.custom,
     days: [...c.days],
   }));
 }
@@ -71,7 +71,7 @@ export async function getDiscoverDeckService(userId: string): Promise<ServiceRes
   const ranked = candidates
     .map((candidate) => {
       const teamSize = candidate.teamId ? (sizeByTeam.get(candidate.teamId.toString()) ?? 0) : 0;
-      const overlap = computeOverlap(viewer.challenges, candidate.challenges);
+      const overlap = computeOverlap(keepPresets(viewer.challenges), keepPresets(candidate.challenges));
       return { candidate, teamSize, overlap };
     })
     .filter((entry) => entry.teamSize < MAX_TEAM_SIZE)

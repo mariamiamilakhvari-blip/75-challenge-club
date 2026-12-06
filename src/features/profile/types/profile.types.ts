@@ -3,7 +3,6 @@ import { BillingSummary } from '@/features/billing/types/billing.types';
 export type UserChallenge = {
   key: string;
   title: string;
-  custom: boolean;
   days: number[];
 };
 

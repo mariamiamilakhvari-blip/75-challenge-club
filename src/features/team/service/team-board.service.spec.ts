@@ -37,7 +37,7 @@ function fakeUser(id: string, teamId: string | null, challenges: { key: string; 
     timezone: 'UTC',
     published: true,
     teamId: teamId ? oid(teamId) : null,
-    challenges: challenges.map((c) => ({ ...c, title: `T-${c.key}`, custom: false })),
+    challenges: challenges.map((c) => ({ ...c, title: `T-${c.key}` })),
   } as never;
 }
 
@@ -88,13 +88,13 @@ describe('getTeamBoardService', () => {
       { key: 'read', days: EVERY },
       { key: 'workout', days: [0, 1, 2, 4] },
       { key: 'no-junk', days: EVERY },
-      { key: 'my-own', days: [0] },
+      { key: 'custom-my-own-ab12', days: [0] },
     ]);
     const mate = fakeUser('mate', 'T', [
       { key: 'water', days: EVERY },
       { key: 'workout', days: [1, 2, 4, 5] },
       { key: 'no-junk', days: EVERY },
-      { key: 'my-own', days: [0, 3] },
+      { key: 'custom-my-own-ab12', days: [0, 3] },
     ]);
     vi.mocked(profileRepository.findById).mockResolvedValueOnce(me);
     vi.mocked(teamRepository.findById).mockResolvedValueOnce({ _id: oid('T'), members: [oid('me'), oid('mate')] } as never);
@@ -139,7 +139,8 @@ describe('getTeamBoardService', () => {
       // the second no-junk exception still counts: it's the first one this month
       { id: 'mate', name: 'mate', day: 7, isMe: false, todayDone: 2, todayTotal: 3, journey: [] },
     ]);
-    expect(board.grid.map((row) => row.key)).toEqual(['water', 'workout', 'no-junk', 'my-own']);
+    // a legacy custom challenge both members still have is not a row
+    expect(board.grid.map((row) => row.key)).toEqual(['water', 'workout', 'no-junk']);
 
     const water = board.grid[0];
     expect(water).toMatchObject({ kind: 'daily', requiredDays: null, proposal: null });

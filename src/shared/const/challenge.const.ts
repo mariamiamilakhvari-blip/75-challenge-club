@@ -19,8 +19,6 @@ export const CHALLENGE_LENGTH_DAYS = 75;
 
 export const MAX_TEAM_SIZE = 6;
 
-export const MAX_CHALLENGES = 15;
-
 export const MAX_COMMENT_LENGTH = 140;
 
 export const MONTHLY_EXCEPTIONS_ALLOWED = 1;
@@ -43,7 +41,7 @@ export const CHALLENGES: PresetChallenge[] = [
 // every user must have these (cannot be unselected); order = "Required" section order
 export const REQUIRED_CHALLENGE_KEYS = ['water', 'workout', 'no-junk', 'read', 'social'];
 
-// icon ids per preset (mapped to Lucide icons in ChallengeIcon); custom challenges use the default
+// icon ids per preset (mapped to Lucide icons in ChallengeIcon)
 export type ChallengeIconId =
   | 'droplet'
   | 'book-open'
@@ -54,8 +52,7 @@ export type ChallengeIconId =
   | 'graduation-cap'
   | 'users'
   | 'salad'
-  | 'wine-off'
-  | 'target';
+  | 'wine-off';
 
 export const CHALLENGE_ICON: Record<string, ChallengeIconId> = {
   water: 'droplet',
@@ -69,5 +66,3 @@ export const CHALLENGE_ICON: Record<string, ChallengeIconId> = {
   'no-junk': 'salad',
   'no-alcohol': 'wine-off',
 };
-
-export const DEFAULT_CHALLENGE_ICON: ChallengeIconId = 'target';

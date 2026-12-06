@@ -4,7 +4,6 @@ const UserChallengeSchema = new Schema(
   {
     key: { type: String, required: true },
     title: { type: String, required: true },
-    custom: { type: Boolean, required: true, default: false },
     days: { type: [Number], required: true, default: [] },
   },
   { _id: false }

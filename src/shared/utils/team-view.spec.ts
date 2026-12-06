@@ -62,9 +62,9 @@ describe('team view', () => {
     expect(initials('a b c')).toBe('AB');
   });
 
-  it('maps presets to icon ids and falls back for custom challenges', () => {
+  it('maps presets to icon ids and has no icon for unknown keys', () => {
     expect(challengeIconId('water')).toBe('droplet');
-    expect(challengeIconId('custom-123')).toBe('target');
+    expect(challengeIconId('guitar')).toBeNull();
   });
 
   it('summarises a day for 2 to 6 members', () => {

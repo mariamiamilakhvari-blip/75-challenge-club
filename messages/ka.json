@@ -239,8 +239,7 @@
   "challengeKinds": {
     "daily": "ყოველდღიური",
     "scheduled": "განრიგით",
-    "monthly": "თვეში ერთი გამონაკლისით",
-    "custom": "საკუთარი"
+    "monthly": "თვეში ერთი გამონაკლისით"
   },
   "allowance": {
     "badge": "{noun, select, drink {გამონაკლისი} other {გამონაკლისი}}",
@@ -286,7 +285,6 @@
     "requiredDescription": "ამ ხუთს ყველა ასრულებს. სადაც საჭიროა, აირჩიე დღეები.",
     "optionalTitle": "დაამატე მეტი (არასავალდებულო)",
     "optionalDescription": "აირჩიე დამატებითი — ან არცერთი.",
-    "maxReached": "შეგიძლია აირჩიო მაქსიმუმ {max} გამოწვევა.",
     "addRequired": "დაამატე სავალდებულო გამოწვევები",
     "pickDaysFor": "აირჩიე დღეები: {title}",
     "saveChanges": "შენახვა",
@@ -294,14 +292,9 @@
     "selected": "არჩეულია <num>{count}</num>",
     "daysOfWeek": "კვირის დღეები",
     "pickDays": "აირჩიე {required} დღე ({picked}/{required})",
-    "pickAtLeastOne": "აირჩიე მინიმუმ 1 დღე",
     "requiredBadge": "სავალდებულო",
     "suggestedBadge": "გირჩევთ",
     "followEveryDay": "ყოველდღე · {hint}",
-    "customRemove": "საკუთარი · შეეხე წასაშლელად",
-    "addCustom": "დაამატე საკუთარი გამოწვევა",
-    "customPlaceholder": "მაგ.: ძაღლის გასეირნება",
-    "add": "დამატება",
     "fixTitle": "შენს გამოწვევებს განახლება სჭირდება",
     "fixAdded": "დაემატა სავალდებულო: {titles}.",
     "fixHint": "გადაამოწმე დღეები თითოეულ ბარათზე და შეინახე.",

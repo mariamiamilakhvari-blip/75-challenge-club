@@ -20,7 +20,7 @@ import {
 import { ALL_DAYS } from '@/shared/const/challenge.const';
 import { Locale } from '@/shared/const/locale.const';
 import { ServiceResult } from '@/shared/types/common';
-import { challengeKind, getPreset } from '@/shared/utils/challenge-rules';
+import { challengeKind, getPreset, keepPresets } from '@/shared/utils/challenge-rules';
 import { addDays, todayInTimezone, weekdayIndex } from '@/shared/utils/date';
 import { buildDoneByDate, firstOfMonth, scheduledKeysFor } from '@/shared/utils/streak';
 
@@ -72,7 +72,7 @@ export const commentKey = (userId: string, date: string, key: string) => `${user
 
 export function buildGrid({ viewer, members, weekDates, today, doneByMember, comments, proposals }: GridInput): TeamGridRow[] {
   const viewerId = viewer._id.toString();
-  return viewer.challenges
+  return keepPresets(viewer.challenges)
     .filter((c) => members.every((m) => m.challenges.some((mc) => mc.key === c.key)))
     .map((c) => {
       const preset = getPreset(c.key);

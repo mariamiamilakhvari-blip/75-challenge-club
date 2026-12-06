@@ -9,7 +9,7 @@ Check off today's challenges, see teammates' progress.
 - List of MY challenges scheduled today (by weekday in my tz). Each row: checkbox; when checking, optional comment sheet (≤140 chars, e.g. "Pilates at FitHub 18:00") → save. Uncheck allowed same day (deletes check-in).
 - Teammates strip: each member "Nino 3/5" with mini progress bar (their scheduled-today count vs done today in their tz).
 - If nothing scheduled today: "Rest day" (PartyPopper icon).
-- Each row carries a small muted kind tag: "Daily", "Scheduled", "Monthly allowance" or "Custom".
+- Each row carries a small muted kind tag: "Daily", "Scheduled" or "Monthly allowance".
 - Monthly rows (no-junk, no-alcohol): normal check-off = "Stayed clean today"; secondary action "Use monthly cheat" / "Use monthly drink" logs an exception check-in (no comment sheet). Status line: "Cheat available this month" or "Cheat used this month — another one resets your counter". When the allowance is already used, a confirm dialog warns: "This is your 2nd exception this month. It counts as a miss and your counter will restart at Day 1 tomorrow." Exception check-ins render done with a small "cheat"/"drink" badge.
 
 ## Monthly allowance

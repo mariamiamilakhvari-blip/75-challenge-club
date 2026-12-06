@@ -10,7 +10,6 @@ import { ChallengeSuggestion } from '@/features/ai/types/suggestion.types';
 import { ChallengeCard } from '@/features/profile/components/challenge-card';
 import { ChallengeFixNotice } from '@/features/profile/components/challenge-fix-notice';
 import { ChallengeSection } from '@/features/profile/components/challenge-section';
-import { CustomChallengeInput } from '@/features/profile/components/custom-challenge-input';
 import { PublishBar } from '@/features/profile/components/publish-bar';
 import { RequiredChallengesSection } from '@/features/profile/components/required-challenges-section';
 import { useMyProfile } from '@/features/profile/hooks/use-my-profile';
@@ -22,40 +21,22 @@ import {
   UpdateChallengesType,
 } from '@/features/profile/validations/profile.validation';
 import { ErrorNote } from '@/shared/components/ui/error-note';
-import {
-  ALL_DAYS,
-  CHALLENGES,
-  MAX_CHALLENGES,
-  PresetChallenge,
-} from '@/shared/const/challenge.const';
+import { CHALLENGES, PresetChallenge } from '@/shared/const/challenge.const';
 import { useChallengeText } from '@/shared/hooks/use-challenge-text';
 import { useZodErrors } from '@/shared/hooks/use-zod-errors';
-import { getPreset, initialDays, isRequired, missingRequired, normalizeDays } from '@/shared/utils/challenge-rules';
-
-const SLUG_MAX_LENGTH = 40;
+import { getPreset, initialDays, isRequired, keepPresets, missingRequired, normalizeDays } from '@/shared/utils/challenge-rules';
 
 const OPTIONAL_PRESETS = CHALLENGES.filter((preset) => !isRequired(preset.key));
 
-const customKey = (title: string): string => {
-  const slug =
-    title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, SLUG_MAX_LENGTH) || 'challenge';
-  const rand = Math.random().toString(36).slice(2, 6).padEnd(4, '0');
-  return `custom-${slug}-${rand}`;
-};
-
-// Saved challenges in line with the current rules (fixed days), plus any required ones the profile
-// is missing (added at the top). Scheduled challenges with an outdated day count are kept as-is so the
+// Saved preset challenges in line with the current rules (fixed days), plus any required ones the
+// profile is missing (added at the top). Anything that is not a preset is dropped. Scheduled challenges with an outdated day count are kept as-is so the
 // user can fix them. Preset titles are shown by key in the current language, and the server stores
 // its own canonical title, so the form only carries the key for them.
 const toFormChallenges = (saved: UserChallenge[]): UserChallenge[] => {
   const added = missingRequired(saved.map((challenge) => challenge.key)).flatMap((key) =>
-    getPreset(key) ? [{ key, title: key, custom: false, days: initialDays(key) }] : []
+    getPreset(key) ? [{ key, title: key, days: initialDays(key) }] : []
   );
-  const kept = saved.map((challenge) => ({ ...challenge, days: normalizeDays(challenge.key, challenge.days) ?? [...challenge.days] }));
+  const kept = keepPresets(saved).map((challenge) => ({ ...challenge, days: normalizeDays(challenge.key, challenge.days) ?? [...challenge.days] }));
   return [...added, ...kept];
 };
 
@@ -87,7 +68,7 @@ export const ChallengePicker = () => {
     resolver: zodResolver(UpdateChallengesSchema, zodErrors),
     defaultValues: { challenges: [] },
   });
-  const { fields, append, remove } = useFieldArray({ control: form.control, name: 'challenges' });
+  const { append, remove } = useFieldArray({ control: form.control, name: 'challenges' });
   const values = useWatch({ control: form.control, name: 'challenges' }) ?? [];
 
   useEffect(() => {
@@ -100,12 +81,8 @@ export const ChallengePicker = () => {
       .map((suggestion) => [suggestion.key, suggestion])
   );
   const published = profile?.published ?? false;
-  const full = fields.length >= MAX_CHALLENGES;
   const blocker = submitHint(values, text.title);
   const hint = blocker ? t(blocker.key, { title: blocker.title ?? '' }) : null;
-  const customFields = fields
-    .map((field, index) => ({ field, index }))
-    .filter(({ field }) => field.custom);
 
   const indexOfKey = (key: string) => values.findIndex((challenge) => challenge.key === key);
 
@@ -120,11 +97,9 @@ export const ChallengePicker = () => {
       remove(index);
       return;
     }
-    if (full) return;
     append({
       key: preset.key,
       title: preset.key,
-      custom: false,
       days: startingDays(preset, suggestionByKey.get(preset.key)),
     });
   };
@@ -137,11 +112,6 @@ export const ChallengePicker = () => {
     }
     if (max !== undefined && days.length >= max) return;
     setDays(index, [...days, day].sort((a, b) => a - b));
-  };
-
-  const addCustom = (title: string) => {
-    if (full) return;
-    append({ key: customKey(title), title: title.trim(), custom: true, days: [...ALL_DAYS] });
   };
 
   const onSubmit = async (data: UpdateChallengesType) => {
@@ -191,23 +161,8 @@ export const ChallengePicker = () => {
             />
           );
         })}
-        {customFields.map(({ field, index }) => (
-          <ChallengeCard
-            key={field.id}
-            challengeKey={field.key}
-            title={field.title}
-            kind="custom"
-            selected
-            days={values[index]?.days ?? []}
-            onToggleSelected={() => remove(index)}
-            onToggleDay={(day) => toggleDay(index, day)}
-            onSelectAllDays={() => setDays(index, [...ALL_DAYS])}
-          />
-        ))}
-        <CustomChallengeInput disabled={full} onAdd={addCustom} />
       </ChallengeSection>
 
-      {full && <p className="text-xs text-muted-foreground">{t('maxReached', { max: MAX_CHALLENGES })}</p>}
       {error && <ErrorNote>{error}</ErrorNote>}
 
       <PublishBar

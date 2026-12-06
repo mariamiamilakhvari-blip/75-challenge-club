@@ -36,7 +36,7 @@ Mobile-first web app (Next.js 16, MongoDB, NextAuth credentials). Max width ~`ma
 | `/profile` | protected | Own profile, edit, sign out |
 
 ## Data model
-- `User` — auth + profile: name, email, passwordHash, age, city, interests[], timezone, language ('' | ka | en), challenges[{key, title, custom, days[0-6]}], published, teamId, streakStart (YYYY-MM-DD), lastEvaluated (YYYY-MM-DD), skipped[userId].
+- `User` — auth + profile: name, email, passwordHash, age, city, interests[], timezone, language ('' | ka | en), challenges[{key, title, days[0-6]}] (preset keys only), published, teamId, streakStart (YYYY-MM-DD), lastEvaluated (YYYY-MM-DD), skipped[userId].
 - `Team` — members[userId] (≤6), createdAt.
 - `CheckIn` — userId, teamId?, date (YYYY-MM-DD), challengeKey, comment?, joiners[userId]. Unique (userId, date, challengeKey).
 

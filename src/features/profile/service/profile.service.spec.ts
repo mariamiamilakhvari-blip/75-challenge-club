@@ -21,21 +21,21 @@ const userId = '507f1f77bcf86cd799439011';
 const ALL = [0, 1, 2, 3, 4, 5, 6];
 
 const validChallenges: UserChallengeInput[] = [
-  { key: 'water', title: 'Water', custom: false, days: ALL },
-  { key: 'read', title: 'Read', custom: false, days: ALL },
-  { key: 'workout', title: 'Workout', custom: false, days: [0, 2, 4, 5] },
-  { key: 'no-junk', title: 'No junk', custom: false, days: ALL },
-  { key: 'social', title: 'Social', custom: false, days: [5] },
-  { key: 'custom-walk-ab12', title: 'Walk the dog', custom: true, days: [6] },
+  { key: 'water', title: 'Water', days: ALL },
+  { key: 'read', title: 'Read', days: ALL },
+  { key: 'workout', title: 'Workout', days: [0, 2, 4, 5] },
+  { key: 'no-junk', title: 'No junk', days: ALL },
+  { key: 'social', title: 'Social', days: [5] },
+  { key: 'meditate', title: 'Relax', days: ALL },
 ];
 
 const savedChallenges = [
-  { key: 'water', title: 'Drink 2 L of water', custom: false, days: ALL },
-  { key: 'read', title: 'Read 10 pages', custom: false, days: ALL },
-  { key: 'workout', title: 'Work out 45 min', custom: false, days: [0, 2, 4, 5] },
-  { key: 'no-junk', title: 'No junk food', custom: false, days: ALL },
-  { key: 'social', title: 'Social activity', custom: false, days: [5] },
-  { key: 'custom-walk-ab12', title: 'Walk the dog', custom: true, days: [6] },
+  { key: 'water', title: 'Drink 2 L of water', days: ALL },
+  { key: 'read', title: 'Read 10 pages', days: ALL },
+  { key: 'workout', title: 'Work out 45 min', days: [0, 2, 4, 5] },
+  { key: 'no-junk', title: 'No junk food', days: ALL },
+  { key: 'social', title: 'Social activity', days: [5] },
+  { key: 'meditate', title: 'Body relaxation 15 min', days: ALL },
 ];
 
 const baseUser = {
@@ -86,37 +86,31 @@ describe('profile.service', () => {
 
     it('rejects unknown preset keys', async () => {
       const result = await updateChallengesService(userId, {
-        challenges: withChallenge(0, { key: 'flying', title: 'Fly', custom: false, days: [0] }),
+        challenges: withChallenge(0, { key: 'flying', title: 'Fly', days: [0] }),
       });
       expect(result).toEqual({ data: { error: 'INVALID_CHALLENGE' }, status: 400 });
       expect(profileRepository.setChallenges).not.toHaveBeenCalled();
     });
 
-    it('rejects custom keys without custom- prefix', async () => {
+    it('rejects custom challenges (only the fixed presets can be picked)', async () => {
       const result = await updateChallengesService(userId, {
-        challenges: withChallenge(5, { key: 'walk-dog', title: 'Walk dog', custom: true, days: [0] }),
+        challenges: withChallenge(5, { key: 'custom-walk-ab12', title: 'Walk the dog', days: [6] }),
       });
       expect(result).toEqual({ data: { error: 'INVALID_CHALLENGE' }, status: 400 });
+      expect(profileRepository.setChallenges).not.toHaveBeenCalled();
     });
 
     it('rejects scheduled challenges without the exact number of days', async () => {
       const result = await updateChallengesService(userId, {
-        challenges: withChallenge(2, { key: 'workout', title: 'Workout', custom: false, days: [0, 2, 4] }),
+        challenges: withChallenge(2, { key: 'workout', title: 'Workout', days: [0, 2, 4] }),
       });
       expect(result).toEqual({ data: { error: 'INVALID_DAYS' }, status: 400 });
       expect(profileRepository.setChallenges).not.toHaveBeenCalled();
     });
 
-    it('rejects custom challenges with no days', async () => {
-      const result = await updateChallengesService(userId, {
-        challenges: withChallenge(5, { key: 'custom-walk-ab12', title: 'Walk', custom: true, days: [] }),
-      });
-      expect(result).toEqual({ data: { error: 'INVALID_DAYS' }, status: 400 });
-    });
-
     it('rejects when a required challenge is missing after dedupe', async () => {
       const result = await updateChallengesService(userId, {
-        challenges: withChallenge(1, { key: 'water', title: 'Water', custom: false, days: ALL }),
+        challenges: withChallenge(1, { key: 'water', title: 'Water', days: ALL }),
       });
       expect(result).toEqual({ data: { error: 'MISSING_REQUIRED' }, status: 400 });
       expect(profileRepository.setChallenges).not.toHaveBeenCalled();
@@ -126,8 +120,8 @@ describe('profile.service', () => {
       const result = await updateChallengesService(userId, {
         challenges: [
           ...validChallenges.filter((item) => item.key !== 'social'),
-          { key: 'sleep', title: 'Sleep', custom: false, days: [0, 1, 2, 3, 4] },
-          { key: 'meditate', title: 'Relax', custom: false, days: ALL },
+          { key: 'sleep', title: 'Sleep', days: [0, 1, 2, 3, 4] },
+          { key: 'meditate', title: 'Relax', days: ALL },
         ],
       });
       expect(result).toEqual({ data: { error: 'MISSING_REQUIRED' }, status: 400 });
@@ -151,13 +145,13 @@ describe('profile.service', () => {
       vi.mocked(profileRepository.findById).mockResolvedValueOnce(baseUser);
       const result = await updateChallengesService(userId, {
         challenges: [
-          { key: 'water', title: 'Hacked', custom: false, days: [1] },
-          { key: 'read', title: 'Read', custom: false, days: [] },
-          { key: 'workout', title: 'Workout', custom: false, days: [5, 4, 0, 2] },
-          { key: 'no-junk', title: 'No junk', custom: false, days: [3] },
-          { key: 'social', title: 'Hacked', custom: false, days: [5] },
-          { key: 'custom-walk-ab12', title: 'Walk the dog', custom: true, days: [6, 6] },
-          { key: 'read', title: 'Read', custom: false, days: [2] },
+          { key: 'water', title: 'Hacked', days: [1] },
+          { key: 'read', title: 'Read', days: [] },
+          { key: 'workout', title: 'Workout', days: [5, 4, 0, 2] },
+          { key: 'no-junk', title: 'No junk', days: [3] },
+          { key: 'social', title: 'Hacked', days: [5] },
+          { key: 'meditate', title: 'Hacked', days: [2] },
+          { key: 'read', title: 'Read', days: [2] },
         ],
       });
       expect(result.status).toBe(200);
@@ -224,8 +218,8 @@ describe('profile.service', () => {
       const old = {
         ...baseUser,
         challenges: [
-          { key: 'water', title: 'Drink 2 L of water', custom: false, days: ALL },
-          { key: 'sleep', title: 'Sleep before 12 AM', custom: false, days: [0, 1, 2, 3, 4] },
+          { key: 'water', title: 'Drink 2 L of water', days: ALL },
+          { key: 'sleep', title: 'Sleep before 12 AM', days: [0, 1, 2, 3, 4] },
         ],
       } as UserDocument;
       expect(toProfile(old, 1)).toMatchObject({

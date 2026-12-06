@@ -6,6 +6,7 @@ import {
   initialDays,
   isMonthly,
   isRequired,
+  keepPresets,
   missingRequired,
   normalizeDays,
 } from '@/shared/utils/challenge-rules';
@@ -15,7 +16,6 @@ describe('challenge rules', () => {
     expect(challengeKind('water')).toBe('daily');
     expect(challengeKind('workout')).toBe('scheduled');
     expect(challengeKind('no-junk')).toBe('monthly');
-    expect(challengeKind('custom-guitar-ab12')).toBe('custom');
     expect(isMonthly('no-alcohol')).toBe(true);
     expect(isMonthly('read')).toBe(false);
   });
@@ -35,9 +35,17 @@ describe('challenge rules', () => {
     expect(normalizeDays('skill', [1, 1, 2, 3])).toBeNull();
   });
 
-  it('requires at least one day for custom', () => {
-    expect(normalizeDays('custom-x', [3, 3])).toEqual([3]);
-    expect(normalizeDays('custom-x', [])).toBeNull();
+  it('rejects days for keys that are not a preset', () => {
+    expect(normalizeDays('custom-x', [3])).toBeNull();
+  });
+
+  it('keeps only the fixed presets', () => {
+    const list = [
+      { key: 'water', days: [0] },
+      { key: 'custom-walk-ab12', days: [6] },
+      { key: 'sleep', days: [1] },
+    ];
+    expect(keepPresets(list).map((c) => c.key)).toEqual(['water', 'sleep']);
   });
 
   it('names monthly exceptions', () => {
@@ -49,13 +57,12 @@ describe('challenge rules', () => {
     expect(initialDays('workout')).toHaveLength(4);
     expect(initialDays('social')).toHaveLength(1);
     expect(initialDays('water')).toHaveLength(7);
-    expect(initialDays('custom-x')).toHaveLength(7);
   });
 
   it('knows the five required challenges', () => {
     expect(['water', 'workout', 'no-junk', 'read', 'social'].every(isRequired)).toBe(true);
     expect(isRequired('sleep')).toBe(false);
-    expect(isRequired('custom-guitar-ab12')).toBe(false);
+    expect(isRequired('guitar')).toBe(false);
   });
 
   it('lists missing required keys in display order', () => {

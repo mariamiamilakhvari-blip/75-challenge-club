@@ -47,7 +47,7 @@ function fakeUser(id: string, teamId: string | null, challenges: { key: string; 
     timezone: 'UTC',
     published,
     teamId: teamId ? oid(teamId) : null,
-    challenges: challenges.map((c) => ({ ...c, title: `T-${c.key}`, custom: false })),
+    challenges: challenges.map((c) => ({ ...c, title: `T-${c.key}` })),
   } as never;
 }
 

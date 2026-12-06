@@ -45,7 +45,7 @@ describe('i18n catalog', () => {
         expect(i18n.challengeHint(locale, challenge.key), `${locale}: ${challenge.key}`).toBeTruthy();
       }
     }
-    expect(i18n.challengeTitle('ka', 'custom-walk-1234')).toBeNull();
+    expect(i18n.challengeTitle('ka', 'guitar')).toBeNull();
   });
 
   it('reads plain messages by path', () => {

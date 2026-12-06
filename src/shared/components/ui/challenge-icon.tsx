@@ -7,7 +7,6 @@ import {
   Moon,
   Salad,
   Smartphone,
-  Target,
   Users,
   Wind,
   WineOff,
@@ -28,7 +27,6 @@ const ICONS: Record<ChallengeIconId, LucideIcon> = {
   users: Users,
   salad: Salad,
   'wine-off': WineOff,
-  target: Target,
 };
 
 type ChallengeIconProps = {
@@ -42,7 +40,9 @@ const CIRCLE_SIZE = { sm: 'size-7', md: 'size-9' } as const;
 
 // one look everywhere: orange icon (stroke 2) inside a light orange circle
 export const ChallengeIcon = ({ challengeKey, size = 'md', className }: ChallengeIconProps) => {
-  const Icon = ICONS[challengeIconId(challengeKey)];
+  const iconId = challengeIconId(challengeKey);
+  if (!iconId) return null;
+  const Icon = ICONS[iconId];
   return (
     <span aria-hidden className={cn('flex shrink-0 items-center justify-center rounded-full bg-spark-soft', CIRCLE_SIZE[size], className)}>
       <Icon strokeWidth={2} className={cn('shrink-0 text-spark', size === 'sm' ? 'size-4' : 'size-5')} />

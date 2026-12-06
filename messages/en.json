@@ -239,8 +239,7 @@
   "challengeKinds": {
     "daily": "Daily",
     "scheduled": "Scheduled",
-    "monthly": "Monthly allowance",
-    "custom": "Custom"
+    "monthly": "Monthly allowance"
   },
   "allowance": {
     "badge": "{noun, select, drink {drink} other {cheat}}",
@@ -286,7 +285,6 @@
     "requiredDescription": "Everyone does these five. Set the days where asked.",
     "optionalTitle": "Add more (optional)",
     "optionalDescription": "Pick any extras — or none.",
-    "maxReached": "You can pick up to {max} challenges.",
     "addRequired": "Add the required challenges",
     "pickDaysFor": "Pick days for {title}",
     "saveChanges": "Save changes",
@@ -294,14 +292,9 @@
     "selected": "<num>{count}</num> selected",
     "daysOfWeek": "Days of the week",
     "pickDays": "{required, plural, one {Pick # day} other {Pick # days}} ({picked}/{required})",
-    "pickAtLeastOne": "Pick at least 1 day",
     "requiredBadge": "Required",
     "suggestedBadge": "Suggested",
     "followEveryDay": "Follow every day · {hint}",
-    "customRemove": "Custom · tap to remove",
-    "addCustom": "Add custom challenge",
-    "customPlaceholder": "e.g. Walk the dog",
-    "add": "Add",
     "fixTitle": "Your challenges need an update",
     "fixAdded": "Added required: {titles}.",
     "fixHint": "Check the days on each card, then save.",

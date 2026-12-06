@@ -40,11 +40,12 @@ const user = {
   streakStart: '2026-11-20',
   lastEvaluated: '2026-11-26',
   challenges: [
-    { key: 'water', title: 'Drink water', custom: false, days: [0, 1, 2, 3, 4, 5, 6] },
-    { key: 'read', title: 'Read', custom: false, days: [4] },
-    { key: 'social', title: 'Social', custom: false, days: [5] },
-    { key: 'no-junk', title: 'Old junk title', custom: false, days: [0, 1, 2, 3, 4, 5, 6] },
-    { key: 'yoga-x', title: 'Yoga', custom: true, days: [4] },
+    { key: 'water', title: 'Drink water', days: [0, 1, 2, 3, 4, 5, 6] },
+    { key: 'read', title: 'Read', days: [4] },
+    { key: 'social', title: 'Social', days: [5] },
+    { key: 'no-junk', title: 'Old junk title', days: [0, 1, 2, 3, 4, 5, 6] },
+    // legacy custom challenge: no longer offered, never shown
+    { key: 'custom-yoga-ab12', title: 'Yoga', days: [4] },
   ],
 } as UserDocument;
 
@@ -54,8 +55,8 @@ const mate = {
   timezone: 'UTC',
   published: true,
   challenges: [
-    { key: 'water', title: 'Water', custom: false, days: [4] },
-    { key: 'sleep', title: 'Sleep', custom: false, days: [4] },
+    { key: 'water', title: 'Water', days: [4] },
+    { key: 'sleep', title: 'Sleep', days: [4] },
   ],
 } as UserDocument;
 
@@ -102,7 +103,6 @@ describe('checkin.service', () => {
           { key: 'water', kind: 'daily', done: true, exception: false, checkInId: done._id.toString(), comment: 'Gym' },
           { key: 'read', kind: 'daily', done: false, checkInId: null, comment: '' },
           { key: 'no-junk', title: 'Old junk title', kind: 'monthly', done: false, exceptionsUsed: 0, exceptionsAllowed: 1 },
-          { key: 'yoga-x', title: 'Yoga', kind: 'custom', done: false },
         ],
       });
       expect(checkInRepository.findByUserBetween).toHaveBeenCalledWith(userId.toString(), '2026-11-01', TODAY);
@@ -180,8 +180,8 @@ describe('checkin.service', () => {
       const monthlyMate = {
         ...mate,
         challenges: [
-          { key: 'no-junk', title: 'No junk', custom: false, days: [0, 1, 2, 3, 4, 5, 6] },
-          { key: 'no-alcohol', title: 'No alcohol', custom: false, days: [0, 1, 2, 3, 4, 5, 6] },
+          { key: 'no-junk', title: 'No junk', days: [0, 1, 2, 3, 4, 5, 6] },
+          { key: 'no-alcohol', title: 'No alcohol', days: [0, 1, 2, 3, 4, 5, 6] },
         ],
       } as UserDocument;
       vi.mocked(profileRepository.findById).mockResolvedValue(teamed);

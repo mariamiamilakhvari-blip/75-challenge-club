@@ -10,8 +10,14 @@ export function getPreset(key: string): PresetChallenge | undefined {
   return CHALLENGES.find((c) => c.key === key);
 }
 
-export function challengeKind(key: string): ChallengeKind | 'custom' {
-  return getPreset(key)?.kind ?? 'custom';
+// only the fixed presets exist; an unknown key is never saved (see keepPresets)
+export function challengeKind(key: string): ChallengeKind {
+  return getPreset(key)?.kind ?? 'daily';
+}
+
+/** Drops challenges that are not one of the fixed presets (e.g. legacy custom ones). */
+export function keepPresets<T extends { key: string }>(challenges: T[]): T[] {
+  return challenges.filter((challenge) => getPreset(challenge.key) !== undefined);
 }
 
 export function isMonthly(key: string): boolean {
@@ -43,12 +49,12 @@ export function initialDays(key: string): number[] {
  * requested days break the challenge's rule.
  * daily / monthly → always all 7 days (input ignored)
  * scheduled → exactly requiredDays unique weekdays
- * custom → at least 1 unique weekday
+ * unknown key → null
  */
 export function normalizeDays(key: string, days: number[]): number[] | null {
   const unique = [...new Set(days)].filter((d) => Number.isInteger(d) && d >= 0 && d <= 6).sort((a, b) => a - b);
   const preset = getPreset(key);
-  if (preset && preset.kind !== 'scheduled') return [...ALL_DAYS];
-  if (preset?.kind === 'scheduled') return unique.length === preset.requiredDays ? unique : null;
-  return unique.length >= 1 ? unique : null;
+  if (!preset) return null;
+  if (preset.kind !== 'scheduled') return [...ALL_DAYS];
+  return unique.length === preset.requiredDays ? unique : null;
 }

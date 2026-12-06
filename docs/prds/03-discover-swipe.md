@@ -5,7 +5,7 @@ Find teammates with most overlap.
 
 ## Ranking
 For viewer V and candidate C:
-- sharedChallenges = keys in both (custom keys only match exact key — effectively never; ok).
+- sharedChallenges = preset keys in both (non-preset keys are ignored).
 - sharedDays = count of weekdays where at least one shared challenge is scheduled for both.
 - score = sharedChallenges * 10 + sharedDays. Sort desc, tie → newest.
 Exclude: self, unpublished, skipped by V, members of V's team, candidates whose team is full (6).

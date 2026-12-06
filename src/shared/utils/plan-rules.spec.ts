@@ -14,7 +14,7 @@ describe('plan rules', () => {
     expect(isJoinablePlan('social')).toBe(true);
     expect(isJoinablePlan('workout')).toBe(true);
     expect(isJoinablePlan('read')).toBe(false);
-    expect(isJoinablePlan('custom-guitar-ab12')).toBe(false);
+    expect(isJoinablePlan('guitar')).toBe(false);
   });
 
   it('requires the prompt fields and drops fields the prompt does not ask for', () => {

@@ -46,7 +46,7 @@ function fakeUser(input: FakeUserInput) {
     published: input.published ?? true,
     teamId: input.teamId ? oid(input.teamId) : null,
     skipped: (input.skipped ?? []).map(oid),
-    challenges: (input.challenges ?? []).map((c) => ({ ...c, title: c.key, custom: false })),
+    challenges: (input.challenges ?? []).map((c) => ({ ...c, title: c.key })),
     createdAt: new Date(input.createdAt ?? '2026-01-01'),
     subscriptionStatus: input.subscriptionStatus ?? 'active',
   } as never;
@@ -97,6 +97,18 @@ describe('getDiscoverDeckService', () => {
     mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me', subscriptionStatus: 'expired' }));
     expect(await getDiscoverDeckService('me')).toEqual({ data: { error: 'SUBSCRIPTION_REQUIRED' }, status: 402 });
     expect(mockProfile.findPublishedExcept).not.toHaveBeenCalled();
+  });
+
+  it('ignores legacy custom challenges when matching and on the card', async () => {
+    const legacy = { key: 'custom-walk-ab12', days: [0] };
+    mockProfile.findById.mockResolvedValueOnce(fakeUser({ id: 'me', challenges: [{ key: 'water', days: [1] }, legacy] }));
+    mockProfile.findPublishedExcept.mockResolvedValueOnce([fakeUser({ id: 'them', challenges: [{ key: 'water', days: [1] }, legacy] })]);
+
+    const result = await getDiscoverDeckService('me');
+    const [card] = result.data as { sharedChallengeKeys: string[]; sharedDays: number; challenges: { key: string }[] }[];
+    expect(card.sharedChallengeKeys).toEqual(['water']);
+    expect(card.sharedDays).toBe(1);
+    expect(card.challenges.map((c) => c.key)).toEqual(['water']);
   });
 
   it('excludes self, skipped and teammates; drops full teams; ranks by score then newest', async () => {

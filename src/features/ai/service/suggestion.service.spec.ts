@@ -27,7 +27,7 @@ const baseUser = {
   timezone: 'UTC',
   published: false,
   teamId: null,
-  challenges: [{ key: 'water', title: 'Drink 2 L of water', custom: false, days: [0, 1, 2] }],
+  challenges: [{ key: 'water', title: 'Drink 2 L of water', days: [0, 1, 2] }],
   streakStart: '',
   lastEvaluated: '',
 } as UserDocument;
